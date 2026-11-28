@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["spider"] = {
   "id": "spider",
-  "version": "0.3.6-preview.10",
+  "version": "0.3.6-preview.11",
   "name": {
     "key": "spider.meta.name"
   },
@@ -39,7 +39,9 @@
   "viewApi": 3,
   "tileTheme": "green",
   "tags": [
-    "cards"
+    "solitaire",
+    "cards",
+    "combinations"
   ],
   "playModes": [
     {
@@ -321,10 +323,10 @@
   },
   "releases": [
     {
-      "version": "0.3.6-preview.10",
+      "version": "0.3.6-preview.11",
       "changes": [
         {
-          "key": "release.rule-art-parity"
+          "key": "release.catalog-tags"
         }
       ]
     }

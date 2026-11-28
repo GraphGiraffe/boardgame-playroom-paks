@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["klondike"] = {
   "id": "klondike",
-  "version": "0.3.6-preview.10",
+  "version": "0.3.6-preview.11",
   "name": {
     "key": "klondike.meta.name"
   },
@@ -38,7 +38,9 @@
   "viewApi": 3,
   "tileTheme": "green",
   "tags": [
-    "cards"
+    "solitaire",
+    "cards",
+    "logic"
   ],
   "playModes": [
     {
@@ -408,10 +410,10 @@
   },
   "releases": [
     {
-      "version": "0.3.6-preview.10",
+      "version": "0.3.6-preview.11",
       "changes": [
         {
-          "key": "release.rule-art-parity"
+          "key": "release.catalog-tags"
         }
       ]
     }

@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["fleet-grid"] = {
   "id": "fleet-grid",
-  "version": "0.4.6-preview.21",
+  "version": "0.4.6-preview.22",
   "name": {
     "key": "battleship.meta.name"
   },
@@ -49,7 +49,8 @@
   "viewApi": 3,
   "tileTheme": "blue",
   "tags": [
-    "board"
+    "board",
+    "logic"
   ],
   "playModes": [
     {
@@ -208,10 +209,10 @@
   ],
   "releases": [
     {
-      "version": "0.4.6-preview.21",
+      "version": "0.4.6-preview.22",
       "changes": [
         {
-          "key": "release.naval-rule-art"
+          "key": "release.catalog-tags"
         }
       ]
     }

@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["gofish"] = {
   "id": "gofish",
-  "version": "0.4.6-preview.8",
+  "version": "0.4.6-preview.9",
   "name": {
     "key": "gofish.meta.name"
   },
@@ -107,7 +107,8 @@
   "tileTheme": "blue",
   "tags": [
     "cards",
-    "combinations"
+    "combinations",
+    "memory"
   ],
   "playModes": [
     {
@@ -147,10 +148,10 @@
   ],
   "releases": [
     {
-      "version": "0.4.6-preview.8",
+      "version": "0.4.6-preview.9",
       "changes": [
         {
-          "key": "release.rulebook-review"
+          "key": "release.catalog-tags"
         }
       ]
     }

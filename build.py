@@ -113,6 +113,11 @@ def main():
     packs = sorted(path.parent for path in (ROOT / "packs").glob("*/manifest.json"))
     if not packs:
         parser.error("В packs/ не найдено manifest.json")
+    for pack in packs:
+        # Published games must declare catalog tags. The compiler checks IDs,
+        # uniqueness and a game type within the three-tag limit.
+        if not read_manifest(pack).get("tags"):
+            parser.error(f"{pack.name}: укажите вид игры и до двух механик в manifest.json (tags)")
     if args.include_examples:
         packs += sorted(path.parent for path in (ROOT / "examples").glob("*/manifest.json"))
     if args.include_sdk_examples:

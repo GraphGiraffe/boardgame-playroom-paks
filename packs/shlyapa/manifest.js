@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["shlyapa"] = {
   "id": "shlyapa",
-  "version": "0.1.0-preview.21",
+  "version": "0.1.0-preview.22",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -1106,10 +1106,10 @@
   ],
   "releases": [
     {
-      "version": "0.1.0-preview.21",
+      "version": "0.1.0-preview.22",
       "changes": [
         {
-          "key": "release.rulebook"
+          "key": "release.catalog-tags"
         }
       ]
     }
@@ -1216,6 +1216,11 @@
       "minTeams": 2,
       "minTeamSize": 2
     }
-  }
+  },
+  "tags": [
+    "words",
+    "association",
+    "reaction"
+  ]
 };
 })(globalThis);
