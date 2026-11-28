@@ -1,11 +1,14 @@
 {
   "contractVersion": 1,
+  "eventInputs": "facts",
   "rules": [
     "domain/board.js",
     "domain/game.js",
     "rules.js"
   ],
   "presentation": [
+    "shared/presentation/asset.js",
+    "shared/presentation/token-asset.js",
     "presentation/scene.js"
   ],
   "helpers": [

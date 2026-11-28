@@ -1,6 +1,6 @@
 # Mage Brawl: arena cover
 
-Current approved cover: **v8**, palette variant 3 accepted by owner on 2026-10-24 ("3 вариант"). Master: `arena-v8-preview.png`. Runtime: `packs/mage-brawl/assets/covers/arena-v8.webp`. Earlier entries below are iteration history.
+Current approved cover: **v8**, palette variant 3 accepted by owner on 2026-10-24 ("3 вариант"). Master: `arena-v8-preview.png`. Runtime: `packs/mage-brawl/assets/cover.webp`. Earlier entries below are iteration history.
 
 Built-in imagegen, 2026-10-23. Owner selected “Battle on the arena”. Reference: current Mage Brawl gameplay art. Original generated PNG preserved here; runtime uses only assets/covers/arena-v1.webp. Previous placeholder preserved separately.
 

@@ -1,0 +1,7 @@
+{
+  "assets/cover.webp": {
+    "license": "Existing PlayRoom artwork; see repository LICENSING.md",
+    "source": "Existing PlayRoom artwork on the catalog template. Master: docs/design/catalog-covers/ludo.svg",
+    "sha256": "7a8edf1fdb09965da25fafd7502e8d8d07345bbc98063e022eb94aadb67c79a1"
+  }
+}

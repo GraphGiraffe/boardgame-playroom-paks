@@ -1,0 +1,187 @@
+{
+  "id": "one-oh-one",
+  "version": "0.1.1-preview.18",
+  "category": "cards",
+  "tagline": {
+    "key": "manifest.tagline"
+  },
+  "capabilities": {
+    "hands": true,
+    "surfaces": [
+      "combined",
+      "table",
+      "player"
+    ]
+  },
+  "rules": "rules.js",
+  "view": "view.js",
+  "sharedUi": true,
+  "styles": "styles.css",
+  "settings": "settings.json",
+  "name": {
+    "key": "mau.meta.name"
+  },
+  "engineApi": 4,
+  "stateVersion": 1,
+  "sounds": "sounds.js",
+  "viewApi": 3,
+  "tags": [
+    "cards",
+    "shedding"
+  ],
+  "playModes": [
+    {
+      "id": "individual",
+      "players": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "teams": false
+    }
+  ],
+  "sourceModules": {
+    "rules": [
+      "domain/game.js",
+      "presentation/scene.js"
+    ],
+    "view": [
+      "presentation/scene.js",
+      "presentation/rule-illustrations.js"
+    ],
+    "locales": {
+      "ru": [
+        "lang/ru.json"
+      ],
+      "en": [
+        "lang/en.json"
+      ]
+    }
+  },
+  "skinFamilies": [
+    "card-back"
+  ],
+  "releases": [
+    { "version": "0.1.1-preview.18", "changes": [{ "key": "release.suit-art" }] },
+    { "version": "0.1.1-preview.17", "changes": [{ "key": "release.duel-eight" }] },
+    {
+      "version": "0.1.1-preview.16",
+      "changes": [{ "key": "release.voluntary-draw" }]
+    },
+    {
+      "version": "0.1.1-preview.15",
+      "changes": [{ "key": "release.rulebook-review" }]
+    },
+    {
+      "version": "0.1.1-preview.14",
+      "changes": [{ "key": "release.parameter-print" }]
+    },
+    {
+      "version": "0.1.1-preview.13",
+      "changes": [
+        {
+          "key": "release.standard-ending"
+        }
+      ]
+    },
+    {
+      "version": "0.1.1-preview.9",
+      "changes": [
+        {
+          "key": "release.balanced-deck"
+        }
+      ]
+    },
+    {
+      "version": "0.1.1-preview.8",
+      "changes": [
+        {
+          "key": "release.cover-and-deck-count"
+        }
+      ]
+    },
+    {
+      "version": "0.1.1-preview.7",
+      "changes": [
+        {
+          "key": "release.authoring"
+        }
+      ]
+    },
+    {
+      "version": "0.1.1-preview.6",
+      "changes": [
+        {
+          "key": "release.opening-suit"
+        }
+      ]
+    },
+    {
+      "version": "0.1.1-preview.5",
+      "changes": [
+        {
+          "key": "release.suit-picker"
+        }
+      ]
+    },
+    {
+      "version": "0.1.1-preview.4",
+      "changes": [
+        {
+          "key": "release.hand-caption"
+        }
+      ]
+    },
+    {
+      "version": "0.1.1-preview.3",
+      "changes": [
+        {
+          "key": "release.rulebook-elements"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "changes": [
+        {
+          "key": "release.first"
+        }
+      ]
+    }
+  ],
+  "sdkFeatures": [
+    "parameter-illustrations-v1",
+    "local-input-v1",
+    "turn-order-v1",
+    "standard-parameter-ui-v1",
+    "concurrent-reactions-v1",
+    "isolated-execution-v1",
+    "elemental-deck-v1",
+    "parameter-preview-large-counts-v1",
+    "parameter-stock-back-v1",
+    "match-series-default-mode-v1",
+    "parameter-groups-v1"
+  ],
+  "execution": "isolated-v1",
+  "defaultLanguage": "ru",
+  "estimatedDurationMin": [
+    10,
+    20
+  ],
+  "replaces": [
+    "uno"
+  ],
+  "sharedAssetPacks": [
+    "standard-deck",
+    "mini-split-deck",
+    "elemental-deck"
+  ],
+  "matchSeries": {
+    "scoreMetric": "points",
+    "defaultTarget": 101,
+    "defaultMode": "games",
+    "scoreByRules": true
+  }
+}

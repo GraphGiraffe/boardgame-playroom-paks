@@ -1,0 +1,316 @@
+{
+  "id": "kalyakodil",
+  "version": "0.2.0-preview.35",
+  "engineApi": 4,
+  "viewApi": 3,
+  "stateVersion": 1,
+  "sourceModules": {
+    "rules": [
+      "domain/game.js"
+    ],
+    "view": [
+      "presentation/scene.js",
+      "presentation/tutorial.js",
+      "presentation/rule-illustrations.js"
+    ],
+    "locales": {
+      "ru": [
+        "lang/ru.json"
+      ]
+    }
+  },
+  "name": {
+    "key": "kaly.name"
+  },
+  "minPlayers": 2,
+  "maxPlayers": 12,
+  "settings": "settings.json",
+  "sharedDomain": [
+    "word-pool-ru-data",
+    "word-pool"
+  ],
+  "releases": [
+    {
+      "version": "0.2.0-preview.35",
+      "changes": [
+        {
+          "key": "release.prepareBrush"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.33",
+      "changes": [
+        {
+          "key": "release.toolsLesson"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.32",
+      "changes": [
+        {
+          "key": "release.wordRefresh"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.31",
+      "changes": [
+        {
+          "key": "release.shortSlogan"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.30",
+      "changes": [
+        {
+          "key": "release.seriesOptions"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.29",
+      "changes": [
+        {
+          "key": "release.oral-settings"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.28",
+      "changes": [
+        {
+          "key": "release.parameter-cards"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.27",
+      "changes": [
+        {
+          "key": "mode.release"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.26",
+      "changes": [
+        {
+          "key": "release.series-finish"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.18",
+      "changes": [
+        {
+          "key": "release.live-ink"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.17",
+      "changes": [
+        {
+          "key": "release.shared-word-pool"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.16",
+      "changes": [
+        {
+          "key": "release.no-answer-ballot"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.14",
+      "changes": [
+        {
+          "key": "release.alternative-tallies"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.13",
+      "changes": [
+        {
+          "key": "release.alternative-answers"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.12",
+      "changes": [
+        {
+          "key": "release.retract-protest"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.11",
+      "changes": [
+        {
+          "key": "release.artist-card-word"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.10",
+      "changes": [
+        {
+          "key": "release.rule-art-parity"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.9",
+      "changes": [
+        {
+          "key": "release.rulebook-review"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.8",
+      "changes": [
+        {
+          "key": "release.drawing-views"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.7",
+      "changes": [
+        {
+          "key": "release.rulebook-examples"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.6",
+      "changes": [
+        {
+          "key": "release.standard-ending"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.5",
+      "changes": [
+        {
+          "key": "release.parameter-captions"
+        }
+      ]
+    }
+  ],
+  "matchSeries": {
+    "scoreMetric": "points",
+    "defaultMode": "games",
+    "defaultTarget": 50,
+    "allowWins": false
+  },
+  "execution": "isolated-v1",
+  "rules": "rules.js",
+  "view": "view.js",
+  "styles": "styles.css",
+  "sdkFeatures": [
+    "isolated-execution-v1",
+    "parameter-previews-v2",
+    "parameter-illustrations-v1",
+    "parameter-groups-v1",
+    "transport-modes-v1"
+  ],
+  "capabilities": {
+    "bots": false,
+    "privateHandoff": true,
+    "devicePlayerOptions": {
+      "answerMode": "oral"
+    },
+    "transportModes": [
+      "hotseat",
+      "online",
+      "network"
+    ]
+  },
+  "defaultLanguage": "ru",
+  "replaces": [
+    "kalyakodil-a",
+    "kalyakodil-b",
+    "kalyakodil-c"
+  ],
+  "teamLayouts": {
+    "teams": {
+      "teams": [
+        {
+          "id": "water",
+          "label": {
+            "key": "team.water"
+          },
+          "color": "#407da5",
+          "colorRole": "team.water"
+        },
+        {
+          "id": "fire",
+          "label": {
+            "key": "team.fire"
+          },
+          "color": "#bb5847",
+          "colorRole": "team.fire"
+        },
+        {
+          "id": "air",
+          "label": {
+            "key": "team.air"
+          },
+          "color": "#428159",
+          "colorRole": "team.air"
+        },
+        {
+          "id": "earth",
+          "label": {
+            "key": "team.earth"
+          },
+          "color": "#ad821e",
+          "colorRole": "team.earth"
+        },
+        {
+          "id": "light",
+          "label": {
+            "key": "team.light"
+          },
+          "color": "#c76920",
+          "colorRole": "team.light"
+        },
+        {
+          "id": "dark",
+          "label": {
+            "key": "team.dark"
+          },
+          "color": "#8055a2",
+          "colorRole": "team.dark"
+        }
+      ],
+      "seatTeams": [
+        "water",
+        "fire",
+        "water",
+        "fire",
+        "water",
+        "fire",
+        "water",
+        "fire",
+        "water",
+        "fire",
+        "water",
+        "fire"
+      ],
+      "selectable": true,
+      "minTeams": 2,
+      "minTeamSize": 1
+    }
+  }
+}
