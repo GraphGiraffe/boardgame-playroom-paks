@@ -33,13 +33,13 @@
     },
     {
       "id": "words",
-      "label": "Словесные",
+      "label": "Слова",
       "kind": "type",
       "icon": "words"
     },
     {
       "id": "drawing",
-      "label": "Рисование",
+      "label": "Рисунок",
       "kind": "type",
       "icon": "edit"
     },

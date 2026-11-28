@@ -1,6 +1,6 @@
 {
   "id": "klondike",
-  "version": "0.3.6-preview.10",
+  "version": "0.3.6-preview.11",
   "name": {
     "key": "klondike.meta.name"
   },
@@ -34,7 +34,9 @@
   "viewApi": 3,
   "tileTheme": "green",
   "tags": [
-    "cards"
+    "solitaire",
+    "cards",
+    "logic"
   ],
   "playModes": [
     {
@@ -80,16 +82,36 @@
   "settings": "settings.json",
   "releases": [
     {
+      "version": "0.3.6-preview.11",
+      "changes": [
+        {
+          "key": "release.catalog-tags"
+        }
+      ]
+    },
+    {
       "version": "0.3.6-preview.10",
-      "changes": [{ "key": "release.rule-art-parity" }]
+      "changes": [
+        {
+          "key": "release.rule-art-parity"
+        }
+      ]
     },
     {
       "version": "0.3.6-preview.9",
-      "changes": [{ "key": "release.gameplay-rule-examples" }]
+      "changes": [
+        {
+          "key": "release.gameplay-rule-examples"
+        }
+      ]
     },
     {
       "version": "0.3.6-preview.8",
-      "changes": [{ "key": "release.rulebook-review" }]
+      "changes": [
+        {
+          "key": "release.rulebook-review"
+        }
+      ]
     },
     {
       "version": "0.3.6-preview.7",

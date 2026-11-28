@@ -1,6 +1,6 @@
 {
   "id": "kalyakodil",
-  "version": "0.2.0-preview.35",
+  "version": "0.2.0-preview.36",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -30,6 +30,14 @@
     "word-pool"
   ],
   "releases": [
+    {
+      "version": "0.2.0-preview.36",
+      "changes": [
+        {
+          "key": "release.catalog-tags"
+        }
+      ]
+    },
     {
       "version": "0.2.0-preview.35",
       "changes": [
@@ -312,5 +320,10 @@
       "minTeams": 2,
       "minTeamSize": 1
     }
-  }
+  },
+  "tags": [
+    "drawing",
+    "association",
+    "reaction"
+  ]
 }

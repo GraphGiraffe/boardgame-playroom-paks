@@ -1,6 +1,6 @@
 {
   "id": "domino",
-  "version": "0.6.6-preview.9",
+  "version": "0.6.6-preview.10",
   "category": "board",
   "tagline": {
     "key": "manifest.tagline"
@@ -23,7 +23,8 @@
   "stateVersion": 1,
   "viewApi": 3,
   "tags": [
-    "pieces"
+    "pieces",
+    "logic"
   ],
   "playModes": [
     {
@@ -64,20 +65,44 @@
   ],
   "releases": [
     {
+      "version": "0.6.6-preview.10",
+      "changes": [
+        {
+          "key": "release.catalog-tags"
+        }
+      ]
+    },
+    {
       "version": "0.6.6-preview.9",
-      "changes": [{ "key": "release.series-points" }]
+      "changes": [
+        {
+          "key": "release.series-points"
+        }
+      ]
     },
     {
       "version": "0.6.6-preview.8",
-      "changes": [{ "key": "release.rule-art-parity" }]
+      "changes": [
+        {
+          "key": "release.rule-art-parity"
+        }
+      ]
     },
     {
       "version": "0.6.6-preview.7",
-      "changes": [{ "key": "release.rulebook-review" }]
+      "changes": [
+        {
+          "key": "release.rulebook-review"
+        }
+      ]
     },
     {
       "version": "0.6.6-preview.6",
-      "changes": [{ "key": "release.clear-rule-caption" }]
+      "changes": [
+        {
+          "key": "release.clear-rule-caption"
+        }
+      ]
     },
     {
       "version": "0.6.6-preview.5",

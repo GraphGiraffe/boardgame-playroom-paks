@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["kalyakodil"] = {
   "id": "kalyakodil",
-  "version": "0.2.0-preview.35",
+  "version": "0.2.0-preview.36",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -1397,10 +1397,10 @@
   ],
   "releases": [
     {
-      "version": "0.2.0-preview.35",
+      "version": "0.2.0-preview.36",
       "changes": [
         {
-          "key": "release.prepareBrush"
+          "key": "release.catalog-tags"
         }
       ]
     }
@@ -1510,6 +1510,11 @@
       "minTeams": 2,
       "minTeamSize": 1
     }
-  }
+  },
+  "tags": [
+    "drawing",
+    "association",
+    "reaction"
+  ]
 };
 })(globalThis);

@@ -1,6 +1,6 @@
 {
   "id": "fleet-grid",
-  "version": "0.4.6-preview.21",
+  "version": "0.4.6-preview.22",
   "name": {
     "key": "battleship.meta.name"
   },
@@ -45,7 +45,8 @@
   "viewApi": 3,
   "tileTheme": "blue",
   "tags": [
-    "board"
+    "board",
+    "logic"
   ],
   "playModes": [
     {
@@ -83,16 +84,36 @@
   ],
   "releases": [
     {
+      "version": "0.4.6-preview.22",
+      "changes": [
+        {
+          "key": "release.catalog-tags"
+        }
+      ]
+    },
+    {
       "version": "0.4.6-preview.21",
-      "changes": [{ "key": "release.naval-rule-art" }]
+      "changes": [
+        {
+          "key": "release.naval-rule-art"
+        }
+      ]
     },
     {
       "version": "0.4.6-preview.20",
-      "changes": [{ "key": "release.rulebook-review" }]
+      "changes": [
+        {
+          "key": "release.rulebook-review"
+        }
+      ]
     },
     {
       "version": "0.4.6-preview.19",
-      "changes": [{ "key": "release.rulebook-copy" }]
+      "changes": [
+        {
+          "key": "release.rulebook-copy"
+        }
+      ]
     },
     {
       "version": "0.4.6-preview.18",

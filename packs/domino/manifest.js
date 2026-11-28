@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["domino"] = {
   "id": "domino",
-  "version": "0.6.6-preview.9",
+  "version": "0.6.6-preview.10",
   "category": "board",
   "tagline": {
     "key": "manifest.tagline"
@@ -27,7 +27,8 @@
   "stateVersion": 1,
   "viewApi": 3,
   "tags": [
-    "pieces"
+    "pieces",
+    "logic"
   ],
   "playModes": [
     {
@@ -146,10 +147,10 @@
   ],
   "releases": [
     {
-      "version": "0.6.6-preview.9",
+      "version": "0.6.6-preview.10",
       "changes": [
         {
-          "key": "release.series-points"
+          "key": "release.catalog-tags"
         }
       ]
     }
