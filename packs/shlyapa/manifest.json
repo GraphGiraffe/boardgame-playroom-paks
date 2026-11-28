@@ -1,0 +1,257 @@
+{
+  "id": "shlyapa",
+  "version": "0.1.0-preview.21",
+  "engineApi": 4,
+  "viewApi": 3,
+  "stateVersion": 1,
+  "sourceModules": {
+    "rules": [
+      "domain/game.js"
+    ],
+    "view": [
+      "presentation/scene.js",
+      "presentation/tutorial.js",
+      "presentation/rule-illustrations.js"
+    ],
+    "locales": {
+      "ru": [
+        "lang/ru.json"
+      ]
+    }
+  },
+  "name": {
+    "key": "hat.name"
+  },
+  "minPlayers": 2,
+  "maxPlayers": 12,
+  "settings": "settings.json",
+  "sharedDomain": [
+    "word-pool-ru-data",
+    "word-pool"
+  ],
+  "releases": [
+    {
+      "version": "0.1.0-preview.21",
+      "changes": [
+        {
+          "key": "release.rulebook"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.19",
+      "changes": [
+        {
+          "key": "release.toolsLesson"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.18",
+      "changes": [
+        {
+          "key": "release.wordRefresh"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.17",
+      "changes": [
+        {
+          "key": "release.shortSlogan"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.16",
+      "changes": [
+        {
+          "key": "release.assignPlayer"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.15",
+      "changes": [
+        {
+          "key": "release.turnScore"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.14",
+      "changes": [
+        {
+          "key": "release.categoryStock"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.13",
+      "changes": [
+        {
+          "key": "release.prepared"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.12",
+      "changes": [
+        {
+          "key": "release.verdict"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.11",
+      "changes": [
+        {
+          "key": "release.observer"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.10",
+      "changes": [
+        {
+          "key": "release.turnTheme"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.8",
+      "changes": [
+        {
+          "key": "release.parameter-cards"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.3",
+      "changes": [
+        {
+          "key": "release.timer-settings"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.2",
+      "changes": [
+        {
+          "key": "mode.release"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.1",
+      "changes": [
+        {
+          "key": "hat.release"
+        }
+      ]
+    }
+  ],
+  "execution": "isolated-v1",
+  "rules": "rules.js",
+  "view": "view.js",
+  "styles": "styles.css",
+  "sdkFeatures": [
+    "isolated-execution-v1",
+    "parameter-previews-v2",
+    "parameter-illustrations-v1",
+    "parameter-groups-v1",
+    "transport-modes-v1",
+    "word-cards-v1",
+    "match-series-default-mode-v1"
+  ],
+  "capabilities": {
+    "bots": false,
+    "privateHandoff": true,
+    "transportModes": [
+      "hotseat",
+      "network",
+      "online"
+    ],
+    "quietActions": [
+      "next"
+    ]
+  },
+  "defaultLanguage": "ru",
+  "matchSeries": {
+    "scoreMetric": "points",
+    "defaultMode": "games",
+    "defaultTarget": 50,
+    "allowWins": false
+  },
+  "teamLayouts": {
+    "classic": {
+      "teams": [
+        {
+          "id": "water",
+          "label": {
+            "key": "team.water"
+          },
+          "color": "#407da5",
+          "colorRole": "team.water"
+        },
+        {
+          "id": "fire",
+          "label": {
+            "key": "team.fire"
+          },
+          "color": "#bb5847",
+          "colorRole": "team.fire"
+        },
+        {
+          "id": "air",
+          "label": {
+            "key": "team.air"
+          },
+          "color": "#428159",
+          "colorRole": "team.air"
+        },
+        {
+          "id": "earth",
+          "label": {
+            "key": "team.earth"
+          },
+          "color": "#ad821e",
+          "colorRole": "team.earth"
+        },
+        {
+          "id": "light",
+          "label": {
+            "key": "team.light"
+          },
+          "color": "#c76920",
+          "colorRole": "team.light"
+        },
+        {
+          "id": "dark",
+          "label": {
+            "key": "team.dark"
+          },
+          "color": "#8055a2",
+          "colorRole": "team.dark"
+        }
+      ],
+      "seatTeams": [
+        "water",
+        "fire",
+        "water",
+        "fire",
+        "water",
+        "fire",
+        "water",
+        "fire",
+        "water",
+        "fire",
+        "water",
+        "fire"
+      ],
+      "selectable": true,
+      "minTeams": 2,
+      "minTeamSize": 2
+    }
+  }
+}

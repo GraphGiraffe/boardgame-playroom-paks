@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
+  <rect class="card-depth" x="1" y="6.5" width="198" height="272.5" rx="33.285714" fill="#aebcae" stroke="#94a58f" stroke-width="2" />
+  <rect class="card-surface" width="200" height="274" rx="34.285714" fill="#fffdf3" />
+  <rect class="elemental-field" x="10" y="10" width="180" height="254" rx="24.285714" fill="#deeff5" />
+  <defs>
+    <clipPath id="elemental-card-print">
+      <rect x="16" y="16" width="168" height="242" rx="18.285714" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#elemental-card-print)">
+    <g transform="translate(100 137) scale(0.957143) translate(-100 -140)">
+      <g opacity="0.22" transform="translate(100 140) scale(.88) translate(-100 -140)">
+        <g color="#2d6680" transform="translate(48.2667 -17.2427) scale(1.754667)">
+          <path d="M50 17C41 31 25 47 25 62a25 25 0 0 0 50 0C75 47 59 31 50 17Z" fill="currentColor" />
+          <path d="M36 58q-2 13 10 17" fill="none" stroke="#fffbed" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <g transform="rotate(180 100 140)">
+          <g color="#2d6680" transform="translate(48.2667 -17.2427) scale(1.754667)">
+            <path d="M50 17C41 31 25 47 25 62a25 25 0 0 0 50 0C75 47 59 31 50 17Z" fill="currentColor" />
+            <path d="M36 58q-2 13 10 17" fill="none" stroke="#fffbed" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </g>
+      </g>
+      <g transform="translate(5 6)">
+        <text x="16" y="49" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="43" fill="#4a9dbb" stroke="#2d6680" stroke-width="2" stroke-linejoin="round" paint-order="stroke fill">9</text>
+        <path d="M20.73 56.11h20.64" stroke-linecap="round" stroke="#2d6680" stroke-width="5.01" />
+        <path d="M20.73 56.11h20.64" stroke-linecap="round" stroke="#4a9dbb" stroke-width="3.01" />
+      </g>
+      <g transform="rotate(180 100 140)">
+        <g transform="translate(5 6)">
+          <text x="16" y="49" text-anchor="start" font-family="DejaVu Sans" font-weight="bold" font-size="43" fill="#4a9dbb" stroke="#2d6680" stroke-width="2" stroke-linejoin="round" paint-order="stroke fill">9</text>
+          <path d="M20.73 56.11h20.64" stroke-linecap="round" stroke="#2d6680" stroke-width="5.01" />
+          <path d="M20.73 56.11h20.64" stroke-linecap="round" stroke="#4a9dbb" stroke-width="3.01" />
+        </g>
+      </g>
+      <g transform="translate(100 140) rotate(-9) scale(1.333333) translate(-100 -140)">
+        <text x="100" y="170.8" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="88" fill="#4a9dbb" stroke="#2d6680" stroke-width="2" stroke-linejoin="round" paint-order="stroke fill">9</text>
+        <path d="M78.88 179.38h42.24" stroke-linecap="round" stroke="#2d6680" stroke-width="8.16" />
+        <path d="M78.88 179.38h42.24" stroke-linecap="round" stroke="#4a9dbb" stroke-width="6.16" />
+      </g>
+    </g>
+  </g>
+  <rect class="elemental-rim" x="13" y="13" width="174" height="248" rx="21.285714" fill="none" stroke="#4a9dbb" stroke-width="6" />
+  <rect class="card-outline" x="1" y="1" width="198" height="272" rx="33.285714" fill="none" stroke="#94a58f" stroke-width="2" />
+</svg>

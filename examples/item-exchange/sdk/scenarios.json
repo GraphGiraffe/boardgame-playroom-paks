@@ -1,0 +1,15 @@
+{
+  "contractVersion": 1,
+  "scenarios": [{
+    "id": "exchange-by-consent",
+    "options": {"playerCount": 2, "firstPlayer": 0, "preset": "classic", "rng": 1},
+    "steps": [
+      {"actor":0,"command":{"type":"propose","give":"red","want":"blue"},"expectPublic":{"data.offer":null,"data.hands":[["red"],["blue"]]}},
+      {"actor":0,"command":{"type":"accept","id":1},"reject":true},
+      {"actor":1,"command":{"type":"decline","id":1},"expectPublic":{"data.hands":[["red"],["blue"]]}},
+      {"actor":0,"command":{"type":"propose","give":"red","want":"blue"}},
+      {"actor":1,"command":{"type":"accept","id":1},"reject":true},
+      {"actor":1,"command":{"type":"accept","id":2},"expect":{"status":"finished"},"expectPublic":{"data.hands":[["blue"],["red"]],"data.offer":null}}
+    ]
+  }]
+}

@@ -1,7 +1,7 @@
 // Pure public artwork shared by gameplay and rulebooks. No DOM or session data.
 (function(root,factory){const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;root.PlayroomPackRuleIllustrations=api;})(globalThis,function(root){
- 'use strict';const source=typeof require==='function'&&!root.PlayroomPack,H=root.PlayroomViews.helpers,C=root.PlayroomShared,tr=H.translator(source?{ru:require('../locales/ru/game.json')}:root.PlayroomPackResources.locales),text=(key,params={})=>tr.format({key:'mage-brawl.'+key,params}),esc=H.esc;
-const colors={air:'#729d98',earth:'#aa844b',water:'#508fa9',fire:'#cb7054'};
+ 'use strict';const source=typeof require==='function'&&!root.PlayroomPack,H=root.PlayroomViews.helpers,C=root.PlayroomShared,tr=H.translator(source?{ru:require('../lang/ru.json')}:root.PlayroomPackResources.locales),text=(key,params={})=>tr.format({key:'mage-brawl.'+key,params}),esc=H.esc;
+const colors={air:'#6b9f89',earth:'#aa844b',water:'#508fa9',fire:'#cb7054'};
 const ink={air:'<path d="M23 39h37c16 0 16-19 4-19-7 0-10 5-10 8M17 51h58c16 0 16 20 4 20-7 0-10-5-10-8M29 64h21c12 0 12 16 2 16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',earth:'<path d="m18 68 16-34 21-8 25 21 4 24-42 8Z" fill="currentColor"/><path d="m34 34 11 24 35-11M45 58l-3 21" fill="none" stroke="#fffbed" stroke-width="4"/>',water:'<path d="M50 17C41 31 25 47 25 62a25 25 0 0 0 50 0C75 47 59 31 50 17Z" fill="currentColor"/><path d="M36 58q-2 13 10 17" fill="none" stroke="#fffbed" stroke-width="5" stroke-linecap="round"/>',fire:'<path d="M52 15c6 24 25 28 25 47a27 27 0 0 1-54 0c0-10 5-21 14-29-1 12 1 18 7 21 8-11 9-22 8-39Z" fill="currentColor"/><path d="M52 51c0 12-10 17-10 24a10 10 0 0 0 20 0c0-8-8-15-10-24Z" fill="#fffbed"/>'};
 const paving=['M3 3H35L33 30H3Z','M39 3H73L75 30H37Z','M77 3H97V30H79Z','M3 34H20L22 64H3Z','M24 34H62L60 64H26Z','M66 34H97V64H64Z','M3 68H42L40 97H3Z','M46 68H76L78 97H44Z','M80 68H97V97H82Z'];
 const stoneFloor=(missing=[])=>'<rect width="100" height="100" fill="'+(missing.length?'#474c42':'#aca98e')+'"/>'+paving.map((d,i)=>missing.includes(i)?'':`<path d="${d}" fill="${['#ddd9c1','#cbc9b0','#e6dfc8'][i%3]}" stroke="#efead6" stroke-width="1.5" stroke-linejoin="round"/>`).join('');
@@ -23,7 +23,7 @@ const terrainBonuses={puddle:['water','fire'],desert:['earth','water'],air_islan
 const terrainArt=t=>{
   const bonus=terrainBonuses[t],badges=bonus?`<g class="mage-terrain-bonuses" stroke-linejoin="round"><g transform="translate(5.625 19.375) scale(.75)"><rect x=".5" y="72.5" width="50" height="27" rx="5" fill="#fffbed" fill-opacity=".91"/><g fill="${terrainBadgeColors[bonus[0]]}" stroke="${terrainBadgeColors[bonus[0]]}"><path d="m9 88 11-11 4-1-1 4-11 11Zm-3-4 10 10m-9-1 3-3" stroke-width="2.5"/><text x="26" y="92" stroke="none" font-size="17" font-weight="800">+1</text></g></g><g transform="translate(19.375 19.375) scale(.75)"><rect x="71.5" y="72.5" width="28" height="27" rx="5" fill="#fffbed" fill-opacity=".91"/><path d="M78 79Q86 76 94 79V85Q93 91 86 95 79 91 78 85Z" fill="${terrainBadgeColors[bonus[1]]}" stroke="${terrainBadgeColors[bonus[1]]}" stroke-width="1.5"/></g></g>`:'';
   const art=terrain[t]||'';
-  const backgrounds={puddle:'#d8e9ec',desert:'#eee2be',air_island:'#dcebe4',forest:'#efddcf'};
+  const backgrounds={puddle:'#d8e9ec',desert:'#eee2be',air_island:'#dceee0',forest:'#efddcf'};
   const frame=bonus?`<rect x="1.5" y="1.5" width="97" height="97" rx="0" fill="${backgrounds[t]}"/>`:'';
   const rim=bonus?`<rect x="1.5" y="1.5" width="97" height="97" rx="0" fill="none" stroke="${colors[bonus[0]]}" stroke-width="2.25"/>`:'';
   return svg(frame+(bonus?`<g transform="translate(${t==='puddle'?3:0} -6)">${art}</g>`:art)+badges+rim,'mage-terrain');
@@ -85,7 +85,11 @@ const illustrations=id=>{
   }
 
   if(id.startsWith('tile-'))return terrainArt(id.slice(5));
-  if(id==='type-control')return `<svg viewBox="0 0 240 44"><rect x="1" y="1" width="238" height="42" rx="18" fill="var(--color-surface-panel,#e4e9da)" stroke="#a6b59d"/><rect x="4" y="4" width="115" height="36" rx="15" fill="var(--color-surface-selected,#d0dcc4)"/><g transform="translate(48 8) scale(.28)">${footprints().replace(/^.*?>/,'').replace(/<\/svg>$/,'')}</g><g transform="translate(163 10) scale(1)" fill="none" stroke="currentColor" stroke-width="2">${H.icon('sword').replace(/^.*?>/,'').replace(/<\/svg>$/,'')}</g></svg>`;
+  if(id==='type-control'){
+   // Fit the trusted icon to the button rather than assuming its SVG units.
+   const V=root.PlayroomGameComponents.vector,movement=V.place(footprints(),{x:46,y:7,width:30,height:30}),attack=V.place(H.icon('sword'),{x:164,y:10,width:24,height:24});
+   return `<svg viewBox="0 0 240 44"><rect x="1" y="1" width="238" height="42" rx="18" fill="var(--color-surface-panel,#e4e9da)" stroke="#a6b59d"/><rect x="4" y="4" width="115" height="36" rx="15" fill="var(--color-surface-selected,#d0dcc4)"/>${movement}${attack}</svg>`;
+  }
   if(id==='order')return `<svg viewBox="0 0 240 140"><title>${esc(text('book.order'))}</title>${['movement','attack'].map((a,j)=>`<text x="120" y="${j*68+13}" text-anchor="middle" font-size="12" fill="currentColor">${esc(text('book.order-'+a))}</text><g transform="translate(30 ${j*68+21})">${elements.map((e,i)=>`<g transform="translate(${i*49} 4) scale(.38)" style="color:${colors[e]}">${ink[e]}</g>${i<3?`<text x="${i*49+39}" y="30" font-size="16" fill="#8a957e">→</text>`:''}`).join('')}</g>`).join('')}</svg>`;
   const [e,a]=id.split('-');if(!elements.includes(e)||!['movement','attack','ultimate'].includes(a))return '';
   return `<svg class="mage-action-diagram" viewBox="0 0 220 110"><g transform="translate(3 5) scale(1)"><rect x="1.5" y="1.5" width="97" height="97" rx="10" fill="#fff9e9" stroke="${colors[e]}" stroke-width="3"/>${illustration(e,a)}</g><g transform="translate(115 4)" style="color:${colors[e]}">${actionArt(e,a)}</g></svg>`;

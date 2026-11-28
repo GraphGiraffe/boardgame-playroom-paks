@@ -1,0 +1,12 @@
+{
+  "assets/cover.webp": {
+    "source": "Shared elemental deck renderer and catalog shadow (generate-101-cover.cjs)",
+    "license": "See repository LICENSING.md",
+    "sha256": "8cb1e2f55d2a1e2bd33add24dd9d11697c4b8dbc080a2cd77e1137f7df62a98a"
+  },
+  "assets/sounds/mau.wav": {
+    "source": "eSpeak NG Russian voice, locally synthesized Мааау! at 115 words per minute",
+    "license": "See repository LICENSING.md",
+    "sha256": "67c9e3fb8a3414983333ef10282cb4c3d4b41dba175e98247745fe703af64cdc"
+  }
+}

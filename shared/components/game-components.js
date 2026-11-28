@@ -4,13 +4,37 @@
  const V=root.PlayroomVectorArt||(typeof require==='function'?require('./vector-art.js'):null);
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Entity namespaces are semantic kinds; IDs identify physical instances, never faces.
-function entityRef(namespace,id){
+function validateEntityParts(namespace,id){
  if(typeof namespace!=='string'||!/^[a-z][a-z0-9_]{0,31}$/.test(namespace)||typeof id!=='string'||!id||id.length>256)throw Error('ENTITY_REF_INVALID');
+}
+function entityKeyFromParts(namespace,id){
+ validateEntityParts(namespace,id);
+ return namespace+'-'+id;
+}
+function entityRef(namespace,id){
+ validateEntityParts(namespace,id);
  return Object.freeze({namespace,id});
 }
 function entityKey(ref){
- if(!ref||typeof ref!=='object'||Array.isArray(ref)||Object.keys(ref).some(key=>!['namespace','id'].includes(key)))throw Error('ENTITY_REF_INVALID');
- const value=entityRef(ref.namespace,ref.id);return value.namespace+'-'+value.id;
+ if(!ref||typeof ref!=='object'||Array.isArray(ref))throw Error('ENTITY_REF_INVALID');
+ // Lookups also receive mutable projections. Validate the current values
+ // directly, without allocating or freezing a second reference per lookup.
+ for(const key in ref)if(key!=='namespace'&&key!=='id'&&Object.hasOwn(ref,key))throw Error('ENTITY_REF_INVALID');
+ return entityKeyFromParts(ref.namespace,ref.id);
+}
+// API3's stable five-column path. Sequence order is never reversed: only
+// the visual direction folds, keeping the opening piece as the centre anchor.
+function foldedChainLayout(count,anchorIndex=0,columns=5){
+ if(!Number.isInteger(count)||count<1||count>256||!Number.isInteger(anchorIndex)||anchorIndex<0||anchorIndex>=count||!Number.isInteger(columns)||columns<3||columns>16)throw Error('CHAIN_LAYOUT_INVALID');
+ const anchor=anchorIndex+1,start=Math.floor(columns/2)-anchor,minRow=Math.floor(start/columns);
+ const positions=Array.from({length:count+2},(_,index)=>{const step=start+index,rawRow=Math.floor(step/columns),slot=((step%columns)+columns)%columns,column=Math.abs(rawRow%2)?columns-1-slot:slot,row=rawRow-minRow;return {row,column,reverse:!!Math.abs(rawRow%2),x:(column+.5)*500/columns,y:row*100+50};});
+ const rows=positions.at(-1).row+1,path=positions.reduce((line,p,index)=>{if(!index)return `M${p.x} ${p.y}`;const previous=positions[index-1];if(previous.row===p.row)return `${line} L${p.x} ${p.y}`;const bend=p.column===0?-15:515;return `${line} C${bend} ${previous.y} ${bend} ${p.y} ${p.x} ${p.y}`;},'');
+ return {rows,positions,path,anchorRow:positions[anchor].row};
+}
+function foldedChainOffset(row,rows,height,rowHeight){
+ if(!Number.isInteger(row)||row<0||!Number.isInteger(rows)||rows<=row||![height,rowHeight].every(Number.isFinite)||height<0||rowHeight<=0)throw Error('CHAIN_VIEWPORT_INVALID');
+ const ideal=height/2-(row+.5)*rowHeight,shift=ideal<0?Math.ceil(-ideal/rowHeight):ideal+rows*rowHeight>height?-Math.ceil((ideal+rows*rowHeight-height)/rowHeight):0;
+ return Math.max(0,ideal+shift*rowHeight);
 }
 function validMetric(value,{requireId=false,requireLabel=false,localized=false}={}){
  const record=item=>item!==null&&typeof item==='object'&&!Array.isArray(item);
@@ -78,19 +102,18 @@ function countBadge(count,label=globalThis.PlayroomMessages.text("ui.game-compon
   }
 function shipSilhouette(size){const width=16+size*9;return `<svg class="fleet-ship-icon" width="${width}" height="20" viewBox="0 0 ${width} 20" aria-hidden="true"><path d="M2 11H${width-3}l-5 7H8Z" fill="currentColor"/><path d="M5 10H${width-8}" fill="none" stroke="currentColor" stroke-width="2"/>${Array.from({length:size},(_,i)=>`<rect x="${7+i*9}" y="4" width="4" height="6" rx="1" fill="currentColor"/>`).join('')}</svg>`;}
 const checkerArt=(king,movable)=>`<svg class="checker-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="56" r="42" fill="var(--checker-shadow)"/><circle class="piece-contour" cx="50" cy="49" r="42" fill="var(--checker-fill)" stroke="var(--checker-edge)" stroke-width="7"/><circle cx="50" cy="49" r="31" fill="none" stroke="var(--checker-ring)" stroke-width="4"/>${king?'<path d="M27 60 23 37 37 47 50 29 63 47 77 37 73 60ZM29 66H71" fill="none" stroke="var(--checker-mark)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`;
-const dots={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8],7:[0,2,3,4,5,6,8],8:[0,1,2,3,5,6,7,8],9:[0,1,2,3,4,5,6,7,8]};
-
  const pipPlaces=Object.freeze({1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]});
- function dieArt(value,{frame='flat'}={}){if(value!==null&&value!==undefined&&(!Number.isInteger(value)||value<0||value>1000))throw Error('DIE_VALUE_INVALID');
+ function dieArt(value,{frame='flat',faceUrl,faceLabel}={}){if(value!==null&&value!==undefined&&(!Number.isInteger(value)||value<0||value>1000))throw Error('DIE_VALUE_INVALID');
   const raised=frame==='raised',dots=pipPlaces[value]||[];
+  // The host resolves a validated pack image to a Blob URL before rendering.
+  const image=typeof faceUrl==='string'&&faceUrl.startsWith('blob:');
   const body=raised?'<rect x="3" y="7" width="54" height="50" rx="11" fill="var(--die-side,#c6c9b2)"/><rect class="piece-contour" x="3" y="3" width="54" height="50" rx="11" fill="var(--die-face,#fffbed)" stroke="var(--die-rim,#ede9d4)" stroke-width="2"/>':'<g transform="scale(1.1111111111)"><rect class="piece-contour" x="2" y="2" width="50" height="50" rx="10" fill="var(--die-face,#fffbed)" stroke="var(--die-rim,#c5cebc)" stroke-width="3"/></g>';
-  const mark=value>6?'<text x="30" y="30" text-anchor="middle" dominant-baseline="central" fill="var(--die-mark,currentColor)" font-family="system-ui,sans-serif" font-size="22" font-weight="800">'+value+'</text>':dots.map(i=>'<circle cx="'+((raised?18:14)+i%3*(raised?12:16))+'" cy="'+((raised?17:14)+Math.floor(i/3)*(raised?12:16))+'" r="'+(raised?3.7:4)+'" fill="var(--die-mark,'+(raised?'#456750':'currentColor')+')"/>').join('');
-  return '<svg class="'+(raised?'shared-die-art is-raised':'shared-die-art')+'" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'+body+mark+'</svg>';
+  const mark=image?'<image href="'+esc(faceUrl)+'" x="13" y="'+(raised?11:13)+'" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>':value>6?'<text x="30" y="30" text-anchor="middle" dominant-baseline="central" fill="var(--die-mark,currentColor)" font-family="system-ui,sans-serif" font-size="22" font-weight="800">'+value+'</text>':dots.map(i=>'<circle cx="'+((raised?18:14)+i%3*(raised?12:16))+'" cy="'+((raised?17:14)+Math.floor(i/3)*(raised?12:16))+'" r="'+(raised?3.7:4)+'" fill="var(--die-mark,'+(raised?'#456750':'currentColor')+')"/>').join('');
+  const label=faceLabel?' data-face-label="'+esc(faceLabel)+'"':'';
+  return '<svg class="'+(raised?'shared-die-art is-raised':'shared-die-art')+'" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"'+label+'>'+body+mark+'</svg>';
  }
- function dominoFace(a,b,rotation=0){
-  const marks=(value,y)=>`<g data-domino-half="${y?'lower':'upper'}">${(dots[value]||dots[9]).map(i=>`<circle cx="${14+i%3*10}" cy="${y+11+Math.floor(i/3)*10}" r="4" fill="var(--color-material-domino-ink,#365f4c)"/>`).join('')}</g>`;
-  return V.viewport({width:48,height:84,rotation,className:'piece-art domino-print',attrs:'aria-hidden="true" focusable="false"',content:`<rect class="piece-contour" x="1" y="1" width="46" height="82" rx="7" fill="var(--color-material-domino-face,#fffbed)" stroke="var(--color-material-domino-rim,#9cae98)" stroke-width="2"/><path d="M8 42H40" stroke="var(--color-material-domino-rim,#9cae98)" stroke-width="1.5"/>${marks(a,0)}${marks(b,42)}`});
- }
+ function dominoDeck(){return root.PlayroomDominoDeck||(typeof require==='function'?require('./domino-deck.js'):null);}
+ function dominoFace(a,b,rotation=0){return dominoDeck().face(V,a,b,rotation);}
  function boardCells(columns=8,rows=8,flipped=false){if(!Number.isInteger(columns)||columns<1||columns>32||!Number.isInteger(rows)||rows<1||rows>32)throw Error('BOARD_SIZE_INVALID');return Array.from({length:columns*rows},(_,i)=>{const index=flipped?columns*rows-i-1:i,row=Math.floor(index/columns),column=index%columns;return {index,row,column,dark:(row+column)%2===1};});}
  const bubbleClass=({kind='game',result=null}={})=>'game-speech is-'+(kind==='chat'?'chat':'game')+(result==='success'?' is-success':result==='error'?' is-error':'');
  function scoreTable({head,body,foot='',className='',attributes=''}={}){if(typeof head!=='string'||typeof body!=='string'||typeof foot!=='string')throw Error('SCORE_TABLE_INVALID');return '<table class="'+esc(className)+'" '+attributes+'><thead>'+head+'</thead><tbody>'+body+'</tbody>'+(foot?'<tfoot>'+foot+'</tfoot>':'')+'</table>';}
@@ -116,7 +139,7 @@ const dots={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,
  function tokenStrip({value,capacity=1,icon}={}){
   if(!Number.isSafeInteger(value)||value<0||!Number.isSafeInteger(capacity)||capacity<0||capacity>64||!Object.hasOwn(tokenShapes,icon))throw Error('TOKEN_STRIP_INVALID');
   const slots=Math.max(capacity,Math.min(value,8));
-  return Array.from({length:slots},(_,i)=>V.viewport({width:24,height:26,className:'counter-token'+(i>=value?' is-empty':''),attrs:`style="z-index:${i<value?slots*2-i:slots-i}" aria-hidden="true"`,content:`<path d="${tokenShapes[icon]}"/>`})).join('')+(value>slots?`<b>×${value}</b>`:'');
+  return Array.from({length:slots},(_,i)=>V.viewport({x:-2,y:-2,width:28,height:30,className:'counter-token'+(i>=value?' is-empty':''),attrs:`style="z-index:${i<value?slots*2-i:slots-i}" aria-hidden="true"`,content:`<path d="${tokenShapes[icon]}"/>`})).join('')+(value>slots?`<b>×${value}</b>`:'');
  }
  function pieceIndicators({value,capacity,label='',className=''}={}){
   if(!Number.isSafeInteger(value)||!Number.isSafeInteger(capacity)||capacity<1||capacity>64||value<0||value>capacity)throw Error('PIECE_INDICATORS_INVALID');
@@ -128,7 +151,8 @@ const dots={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,
  });
  function scoreBadge(counter,{roundTokenArt}={}){
   const display=counter.display,tokens=display?tokenStrip({value:counter.value,...display}):'';
-  return `<span class="player-score is-${counter.kind}${display?' is-token-counter token-'+display.icon+(display.overlap?' is-overlapping':''):''}" data-score-kind="${counter.kind}" data-score-id="${esc(counter.id||counter.kind)}" data-motion-counter="${esc(counter.id||counter.kind)}" aria-label="${esc(counter.label)}: ${counter.value}" title="${esc(counter.label)}: ${counter.value}">${display?tokens:counter.kind==='pieces'?roundTokenArt({value:counter.value}):counter.value}</span>`;
+  const tone=/^#[0-9a-f]{6}$/i.test(counter.color||'')?` style="--color-counter-face:${counter.color};--color-counter-mark:white"`:'';
+  return `<span${tone} class="player-score is-${counter.kind}${display?' is-token-counter token-'+display.icon+(display.overlap?' is-overlapping':''):''}" data-score-kind="${counter.kind}" data-score-id="${esc(counter.id||counter.kind)}" data-motion-counter="${esc(counter.id||counter.kind)}" aria-label="${esc(counter.label)}: ${counter.value}" title="${esc(counter.label)}: ${counter.value}">${display?tokens:counter.kind==='pieces'?roundTokenArt({value:counter.value}):counter.value}</span>`;
  }
 
  // Physical card geometry belongs to the type; a deck supplies only its printing.
@@ -154,18 +178,37 @@ const dots={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,
  // Keep both symbols in one bounded foreground row, above the physical rim.
  const compactIndexZone=Object.freeze({x:.04,y:.02,width:.60,height:.42});
  function cardIndexInk({rank='',suit='',compact=false,inlineIndex=false}={}){
+  // Scale the ten explicitly so browsers and SVG exporters fit it in one slot.
+  const ten=String(rank)==='10';
   if(compact===true){
    const fit='textLength="18" lengthAdjust="spacingAndGlyphs"';
-   const index=`<g data-card-index="top" data-card-index-layout="compact" transform="translate(4 4)">${V.text(rank,{x:0,y:18.5,size:30,anchor:'start',attrs:fit})}${V.text(suit,{x:21,y:18.5,size:30,anchor:'start',attrs:fit})}</g>`;
+   const rankFit=ten?'textLength="36" lengthAdjust="spacingAndGlyphs" transform="scale(.5 1)"':fit;
+   const index=`<g data-card-index="top" data-card-index-layout="compact" transform="translate(4 4)">${V.text(rank,{x:0,y:18.5,size:30,anchor:'start',attrs:rankFit})}${V.text(suit,{x:21,y:18.5,size:30,anchor:'start',attrs:fit})}</g>`;
    return V.viewport({width:70,height:98,content:index});
   }
-  const rankAttrs=String(rank).length>1?'textLength="10" lengthAdjust="spacingAndGlyphs"':'';
-  const corner=inlineIndex?V.text(rank,{x:0,y:8.5,size:14,anchor:'start',attrs:rankAttrs})+V.text(suit,{x:14,y:8.5,size:14,anchor:'start'}):V.text(rank,{x:0,y:9,anchor:'start',attrs:rankAttrs})+V.text(suit,{x:5,y:23,size:14});
+  const indexAxis=6;
+  const rankAttrs=ten?`transform="translate(${inlineIndex?0:indexAxis} 0) scale(.5 1)"`:
+   String(rank).length>1?'textLength="10" lengthAdjust="spacingAndGlyphs"':'';
+  const corner=inlineIndex?
+   V.text(rank,{x:0,y:8.5,size:14,anchor:'start',attrs:rankAttrs})+V.text(suit,{x:14,y:8.5,size:14,anchor:'start'}):
+   V.text(rank,{x:ten?0:indexAxis,y:9,attrs:rankAttrs})+V.text(suit,{x:indexAxis,y:23,size:14});
   const origin=inlineIndex?[4,4]:[4,5],index=`<g data-card-index="top" transform="translate(${origin[0]} ${origin[1]})">${corner}</g>`,inverted=`<g data-card-index="bottom" transform="translate(${70-origin[0]} ${98-origin[1]}) rotate(180)">${corner}</g>`;
   return V.viewport({width:70,height:98,content:index+inverted});
  }
- function cardFace({rank='',suit='',backUrl='',hidden=false,compact=false,inlineIndex=false,suitOnly=false,crown=false,main:recipe,variant='main',...geometry}={}){
+ function jokerFace(color){
+   const red=color==='red';
+   const ink=red?'var(--color-material-card-red,#b94f40)':'#25262a';
+   const corner='<path d="m15 13 1.8 4.2 4.2 1.8-4.2 1.8L15 25l-1.8-4.2L9 19l4.2-1.8Z"/>';
+   const print=V.viewport({width:70,height:98,attrs:`fill="${ink}" stroke="none"`,content:`<g data-joker-print="${red?'red':'black'}">
+    <path d="M17 61C15 53 11 47 9 41c10-2 17 3 20 10-1-9 0-17 6-25 6 8 7 16 6 25 3-7 10-12 20-10-2 6-6 12-8 20Z"/>
+    <path d="M17 65h36l-4 7H21Z"/>
+    <circle cx="9" cy="40" r="3.6"/><circle cx="35" cy="24" r="3.6"/><circle cx="61" cy="40" r="3.6"/>
+   </g>${corner}<g transform="translate(70 98) rotate(180)">${corner}</g>`});
+   return cardFrame(print);
+  }
+ function cardFace({rank='',suit='',backUrl='',hidden=false,compact=false,inlineIndex=false,suitOnly=false,crown=false,joker=false,color,main:recipe,variant='main',...geometry}={}){
   if(hidden)return cardBack({backUrl,shape:geometry.shape});
+  if(joker)return jokerFace(color);
   if(typeof recipe==='string')return cardFrame(art({main:recipe,compact,...geometry},variant));
   const mark=V.text(suit,{x:35,y:49,size:suitOnly?40:34,attrs:'data-art-anchor="center"'});
   if(suitOnly)return V.viewport({width:70,height:70,className:'piece-art suit-only',attrs:'aria-hidden="true" focusable="false"',content:V.text(suit,{x:35,y:35,size:54})});
@@ -174,9 +217,63 @@ const dots={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,
   const crownArt=crown?'<svg x="42" y="10" width="23" height="19" viewBox="0 0 40 32" preserveAspectRatio="xMidYMid meet"><path d="m3 10 8 7L20 2l9 15 8-7-5 20H8Z" fill="var(--color-material-card-crown,#c9a44f)"/></svg>':'';
   return cardFrame(V.viewport({width:70,height:98,className:'piece-art standard-card-print'+(inlineIndex?' inline-index-face':''),attrs:'aria-hidden="true" focusable="false"',content:mark+crownArt}),{foreground:cardIndexInk({rank,suit,compact:compact===true,inlineIndex})});
  }
- function characterFace({character='',characterSources={},source=''}={}, {variant='minimal'}={}){
-  const uri=characterSources[variant]||characterSources.minimal||source;
-  return cardFrame(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-character-style="${esc(variant)}" data-character-id="${esc(character)}"><image href="${esc(uri)}" x="4" y="20" width="92" height="96" preserveAspectRatio="xMidYMid meet"/></svg>`);
+ // The renderer, lobby and author audit share a catalog of logical prints.
+ // Canonical paths win over the first matching path in an older bundle.
+ function indexCharacterAssets(files){
+  const rows=new Map(),styles=['minimal','simple'];
+  const canonical=(style,character)=>'assets/shared-packs/characters-'+style+'/runtime/'+character+'.svg';
+  for(const file of files?.keys()||[]){
+   if(!file.endsWith('.svg'))continue;
+   const name=file.slice(file.lastIndexOf('/')+1,-4);
+   if(!name)continue;
+   for(const style of styles){
+    if(!file.includes('/characters-'+style+'/'))continue;
+    let row=rows.get(name);
+    if(!row){
+     row={paths:{minimal:undefined,simple:undefined},legacy:{minimal:[],simple:[]}};
+     rows.set(name,row);
+    }
+    row.legacy[style].push(file);
+    if(!row.paths[style]||file===canonical(style,name))row.paths[style]=file;
+   }
+  }
+  for(const {paths} of rows.values())Object.freeze(paths);
+  function get(character){
+   if(typeof character!=='string'||!character)return null;
+   const slash=character.lastIndexOf('/'),row=rows.get(character.slice(slash+1));
+   if(!row)return null;
+   if(slash<0)return row.paths;
+   // Preserve nested identifiers from older bundles without scanning
+   // unrelated images or changing their canonical path preference.
+   const find=style=>{
+    const path=canonical(style,character);
+    return files.has(path)?path:row.legacy[style].find(file=>file.endsWith('/'+character+'.svg'));
+   };
+   const minimal=find('minimal'),simple=find('simple');
+   return minimal||simple?{minimal,simple}:null;
+  }
+  const preferred=(paths,style)=>paths&&(style==='simple'?(paths.simple||paths.minimal):(paths.minimal||paths.simple));
+  return {
+   get,
+   file(character,style){return preferred(get(character),style);},
+   *filesForStyle(style){
+    for(const {paths} of rows.values())yield preferred(paths,style);
+   }
+  };
+ }
+ function characterFace({character='',characterSources={},source='',sourceForStyle}={}, {variant='minimal'}={}){
+  const lookup=style=>sourceForStyle?.(style)||characterSources[style];
+  let style=variant;
+  let uri=lookup(style);
+  if(!uri){
+   for(const fallback of ['minimal','simple']){
+    if(fallback===variant)continue;
+    uri=lookup(fallback);
+    if(uri){style=fallback;break;}
+   }
+  }
+  uri||=source;
+  return cardFrame(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-character-style="${esc(style)}" data-character-id="${esc(character)}"><image href="${esc(uri)}" x="4" y="20" width="92" height="96" preserveAspectRatio="xMidYMid meet"/></svg>`);
  }
  // A type owns geometry/rendering operations. Asset variants and pack rules specialize it.
  const pieceTypes=Object.freeze({
@@ -192,17 +289,17 @@ const dots={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,
   board:params=>`<svg viewBox="0 0 ${params.columns||8} ${params.rows||8}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${boardCells(params.columns||8,params.rows||8).map(cell=>`<rect x="${cell.column}" y="${cell.row}" width="1" height="1" fill="var(--color-material-board-${cell.dark?'dark':'light'},${cell.dark?'#84a187':'#e6e5ca'})"/>`).join('')}</svg>`});
  class AssetResolver {
   constructor({catalog={},skins={},palette={},renderers={},skinFor=null}={}){this.skinFor=skinFor;this.catalog=JSON.parse(JSON.stringify(catalog));this.skins={...skins};this.palette={...palette};this.renderers={...defaultRenderers,...renderers};}
-  resolve(family,params={}){const spec=Object.hasOwn(this.catalog,family)?this.catalog[family]:null;if(!spec)throw Error('ASSET_FAMILY_UNKNOWN');const requested=this.skinFor?.(family,params.packId)||this.skins[family]||spec.default,variant=spec.variants.includes(requested)?requested:spec.default;return Object.freeze({family,type:spec.type||null,variant,stacking:spec.stacking?.[variant]||pieceTypes[spec.type]?.stacking||null,missing:variant!==requested,ratio:spec.ratio||null,materials:Object.freeze(Object.fromEntries(Object.entries(spec.materials||{}).map(([name,slot])=>[name,this.palette[slot]||null])))});}
+  resolve(family,params={}){const spec=Object.hasOwn(this.catalog,family)?this.catalog[family]:null;if(!spec)throw Error('ASSET_FAMILY_UNKNOWN');const requested=(family==='card-face'&&spec.variants.includes(params.faceVariant)?params.faceVariant:null)||this.skinFor?.(family,params.packId)||this.skins[family]||spec.default,variant=spec.variants.includes(requested)?requested:spec.default;return Object.freeze({family,type:spec.type||null,variant,stacking:spec.stacking?.[variant]||pieceTypes[spec.type]?.stacking||null,missing:variant!==requested,ratio:spec.ratio||null,materials:Object.freeze(Object.fromEntries(Object.entries(spec.materials||{}).map(([name,slot])=>[name,this.palette[slot]||null])))});}
   uri(family,uri){if(typeof uri!=='string'||!uri.startsWith('data:image/svg+xml;'))return uri;const index=uri.indexOf(',');let svg=uri.slice(index+1);if(uri.slice(0,index).includes(';base64'))return uri;svg=decodeURIComponent(svg);for(const [source,slot]of Object.entries(this.catalog[family]?.replaceColors||{}))svg=svg.replaceAll(source,this.palette[slot]||source);return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
   render(family,params={}){
-   if(family==='card-back'&&params.backUrls){
+   if(family==='card-back'&&(params.backUrls||params.backUrlForSet)){
     const face=this.resolve('card-face',params).variant;
     const set=params.assetSet||(['mini-split','mini-split-four-color'].includes(face)?'mini-split-deck':'standard-deck');
-    params={...params,backUrl:params.backUrls[set]||params.backUrl};
+    params={...params,backUrl:params.backUrlForSet?.(set)||params.backUrls?.[set]||params.backUrl};
    }
    const resolved=this.resolve(family,params),renderer=this.renderers[family+':'+resolved.variant]||this.renderers[family];
    if(typeof renderer!=='function')throw Error('ASSET_RENDERER_MISSING');
-   const standardFace=family==='card-face'&&typeof params.main!=='string'&&!params.hidden;
+   const standardFace=family==='card-face'&&typeof params.main!=='string'&&!params.hidden&&!params.joker;
    const mini=standardFace&&['mini-split','mini-split-four-color'].includes(resolved.variant)&&globalThis.PlayroomMiniSplitDeck;
    const inline=standardFace&&['compact-index','compact-index-four-color'].includes(resolved.variant);
    let markup=inline?cardFace({...params,inlineIndex:true}):mini?(globalThis.PlayroomMiniSplitDeck.face(params)||cardFace(params)):renderer(params.backUrl?{...params,backUrl:this.uri(family,params.backUrl)}:params,resolved);
@@ -222,14 +319,55 @@ const dots={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,
    return /^<svg\b/.test(markup)?V.normalize(markup):markup;
   }
  }
- function createHelpers(H,source){
-function cardDescriptor(value,attrs='disabled',extra=''){
-  const tag=attrs==='disabled'?'span':'button',hidden=!value||value.hidden;
+ const layoutPolicy=(function(){
+ 'use strict';
+ const fields=Object.freeze(['fieldAspect','fieldSizing','actionPlacement','fieldDropZone','actionReserve','showTurn','hidePlayers','layout']);
+ const seats=new Set(['north','north-west','north-east','west','east','south-west','south-east','south']);
+ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ function check(condition,code){if(!condition)throw Object.assign(Error(code),{code});}
+ function validate(value,playerCount){
+  check(value.fieldAspect===undefined||Number.isFinite(value.fieldAspect)&&value.fieldAspect>0&&value.fieldAspect<=10,'LAYOUT_ASPECT_INVALID');
+  check(value.fieldSizing===undefined||['fit','content','scroll'].includes(value.fieldSizing),'LAYOUT_SIZING_INVALID');
+  check(!(['content','scroll'].includes(value.fieldSizing)&&value.fieldAspect!==undefined),'LAYOUT_ASPECT_SIZING_CONFLICT');
+  check(value.actionPlacement===undefined||value.actionPlacement==='header-landscape','LAYOUT_ACTION_PLACEMENT_INVALID');
+  for(const key of ['fieldDropZone','actionReserve','showTurn','hidePlayers'])check(value[key]===undefined||typeof value[key]==='boolean','LAYOUT_FLAG_INVALID');
+  check(!value.hidePlayers||playerCount===1,'LAYOUT_SOLO_INVALID');
+  const layout=value.layout||{};
+  check(record(layout)&&Object.keys(layout).every(key=>['focus','seats','duplicateSelf','wideHand','overrides'].includes(key)),'LAYOUT_POLICY_INVALID');
+  check(layout.focus===undefined||['hands','field','balanced'].includes(layout.focus),'LAYOUT_FOCUS_INVALID');
+  for(const key of ['duplicateSelf','wideHand'])check(layout[key]===undefined||typeof layout[key]==='boolean','LAYOUT_FLAG_INVALID');
+  check(layout.seats===undefined||Array.isArray(layout.seats)&&layout.seats.length===playerCount&&layout.seats.every(seat=>seats.has(seat)),'LAYOUT_SEATS_INVALID');
+  const overrides=layout.overrides||{};
+  check(record(overrides)&&Object.keys(overrides).every(key=>['fieldColumns','opponentsAlign','playerIndicators','mirrorIndicators'].includes(key)),'LAYOUT_OVERRIDES_INVALID');
+  check(overrides.fieldColumns===undefined||overrides.fieldColumns===3,'LAYOUT_COLUMNS_INVALID');
+  check(overrides.opponentsAlign===undefined||['start','end'].includes(overrides.opponentsAlign),'LAYOUT_ALIGN_INVALID');
+  check(overrides.playerIndicators===undefined||overrides.playerIndicators==='below-avatar','LAYOUT_INDICATORS_INVALID');
+  check(overrides.mirrorIndicators===undefined||typeof overrides.mirrorIndicators==='boolean','LAYOUT_MIRROR_INVALID');
+  return value;
+ }
+ function options(scene,playerCount){const value=Object.fromEntries(fields.filter(key=>scene[key]!==undefined).map(key=>[key,scene[key]]));validate(value,playerCount);return value;}
+ return Object.freeze({fields,validate,options});
+})();
+ function dominoBackArt(){return dominoDeck().back(V);}
+ // The original raised mark token; shared by ruled grid games and rulebook art.
+ function markTokenArt(mark){
+  if(mark===null||mark===undefined||mark==='')return '';
+  const C=root.PlayroomComponents;if(!C)throw Error('SDK_COMPONENT_UNAVAILABLE');
+  const content=mark==='X'?'<path d="M30 25 70 65M70 25 30 65"/>':mark==='O'?'<circle cx="50" cy="45" r="24"/>':V.text(String(mark),{x:50,y:45,size:40,fill:'currentColor',attrs:'stroke="none"'});
+  return C.roundTokenArt().replace('class="round-token-art','style="display:block;width:84%;height:84%;--round-token-fill:var(--color-material-card-face,#fff9e6)" class="mark-token-art round-token-art').replace('</svg>','<g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">'+content+'</g></svg>');
+ }
+ function standardCardIdentity(value){
+  const hidden=!value||value.hidden;
   const rank=hidden?'':value.joker?globalThis.PlayroomMessages.text("ui.game-components.2f0a8ec85914"):({14:globalThis.PlayroomMessages.text("ui.game-components.7614b90a1064"),13:globalThis.PlayroomMessages.text("ui.game-components.130b874a5c04"),12:globalThis.PlayroomMessages.text("ui.game-components.55cea60d6cce"),11:globalThis.PlayroomMessages.text("ui.game-components.8b7b577aa31e")})[value.rank]||value.rank,suit=hidden?'':value.suit||'';
   const red=!hidden&&(value.color==='red'||suit==='♥'||suit==='♦');
   const label=hidden?globalThis.PlayroomMessages.text("ui.game-components.c13a6680430c"):value.joker?globalThis.PlayroomMessages.text("ui.game-components.232b69813cbf",{p0:String(red?globalThis.PlayroomMessages.text("ui.game-components.21b4d916f326"):globalThis.PlayroomMessages.text("ui.game-components.1ca9b6b05dfc"))}):`${rank} ${suit}`;
 
-  return {tag,className:`shared-card ${hidden?'shared-card-back':''} ${red?'shared-red':''} ${extra}`,attrs:tag==='button'?attrs:'',entity:!hidden&&value.id?entityKey(entityRef('card',value.id)):null,label,family:hidden?'card-back':'card-face',params:{rank,suit,hidden,...(!hidden&&value?.compact===true?{compact:true}:{}),crown:!!value?.crown,backUrl:hidden?source('card-back',value?.assetSet):'',...(hidden?{assetSet:value?.assetSet,backUrls:Object.fromEntries((value?.assetSet?[value.assetSet]:['standard-deck','mini-split-deck']).map(set=>[set,source('card-back',set)]))}:{})}};
+  return {hidden,rank,suit,red,label};
+ }
+ function createHelpers(H,source){
+function cardDescriptor(value,attrs='disabled',extra=''){
+  const tag=attrs==='disabled'?'span':'button',{hidden,rank,suit,red,label}=standardCardIdentity(value);
+  return {tag,className:`shared-card ${hidden?'shared-card-back':''} ${red?'shared-red':''} ${extra}`,attrs:tag==='button'?attrs:'',entity:!hidden&&value.id?entityKeyFromParts('card',value.id):null,label,family:hidden?'card-back':'card-face',params:{rank,suit,hidden,...(!hidden&&value.joker?{joker:true,color:value.color}:{}),...(!hidden&&value?.compact===true?{compact:true}:{}),crown:!!value?.crown,backUrl:hidden?source('card-back',value?.assetSet):'',...(hidden?{assetSet:value?.assetSet,backUrls:Object.fromEntries((value?.assetSet?[value.assetSet]:['standard-deck','mini-split-deck']).map(set=>[set,source('card-back',set)]))}:{})}};
  }
 function renderCard({tag,className,attrs,entity,label,family,params}){
   return `<${tag} data-size-role="card" class="${className}" ${attrs} ${entity?`data-entity="${H.esc(entity)}"`:''} aria-label="${H.esc(label)}">${H.assetArt(family,params,p=>cardFace(p))}</${tag}>`;
@@ -247,5 +385,5 @@ const cover=content=>H.svg(`<ellipse data-cover-shadow cx="151" cy="158" rx="112
   const die=(value,attrs='disabled',extra='')=>'<button class="shared-die '+extra+(/\bdisabled\b/.test(attrs)?'':' is-playable')+(/aria-pressed="true"/.test(attrs)?' is-selected':'')+'" '+attrs+' aria-label="'+globalThis.PlayroomMessages.text("ui.game-components.c21f8ac4292c")+H.esc(value||globalThis.PlayroomMessages.text("ui.game-components.22c66b66eaa1"))+'">'+H.assetArt('die',{value},()=>dieArt(value))+'</button>';
   return Object.freeze({entityRef,entityKey,validMetric,actionSelector,handLayout,tokenStrip,pieceIndicators,rotationController,button:options=>button(options,{icon:H.icon}),card,cardDescriptor,renderCard,cardSlot,die,cover,checkerArt:(king,movable)=>H.assetArt('checker',{king,movable},()=>checkerArt(king,movable)),dominoFace:(a,b,rotation=0)=>H.assetArt('domino',{a,b,rotation},()=>dominoFace(a,b,rotation)),shipSilhouette:size=>H.assetArt('ship',{size},()=>shipSilhouette(size)),scoreTable:params=>H.assetArt('score-table',params,()=>scoreTable(params)),boardCells,dieArt:(value,params={})=>H.assetArt('die',{value,...params},()=>dieArt(value,params)),bubbleClass});
  }
- return Object.freeze({vector:V,entityRef,entityKey,validMetric,actionSelector,handLayout,tokenStrip,pieceIndicators:V.render(pieceIndicators),rotationController,button,art,publicFrames,countBadge,shipSilhouette:V.render(shipSilhouette),checkerArt:V.render(checkerArt),dominoFace,dieArt:V.render(dieArt),boardCells,bubbleClass,scoreTable,createHelpers,AssetResolver,defaultRenderers,pieceTypes,cardFrame:V.render(cardFrame),cardIndexInk:V.render(cardIndexInk),cardFace:V.render(cardFace),cardBack:V.render(cardBack),characterFace:V.render(characterFace),scoreBadge});
+ return Object.freeze({foldedChainLayout,foldedChainOffset,dominoBackArt,layoutPolicy,markTokenArt,vector:V,entityRef,entityKey,validMetric,actionSelector,handLayout,tokenStrip,pieceIndicators:V.render(pieceIndicators),rotationController,button,art,publicFrames,countBadge,standardCardIdentity,shipSilhouette:V.render(shipSilhouette),checkerArt:V.render(checkerArt),dominoFace,dieArt:V.render(dieArt),boardCells,bubbleClass,scoreTable,createHelpers,AssetResolver,defaultRenderers,pieceTypes,cardFrame:V.render(cardFrame),cardIndexInk:V.render(cardIndexInk),cardFace:V.render(cardFace),cardBack:V.render(cardBack),indexCharacterAssets,characterFace:V.render(characterFace),scoreBadge});
 });
