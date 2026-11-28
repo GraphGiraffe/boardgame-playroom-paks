@@ -1,5 +1,6 @@
 {
   "contractVersion": 1,
+  "eventInputs": "facts",
   "rules": [
     "domain/game.js",
     "rules.js"

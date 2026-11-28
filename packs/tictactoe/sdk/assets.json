@@ -1,0 +1,7 @@
+{
+  "assets/cover.webp": {
+    "license": "Existing PlayRoom artwork; see repository LICENSING.md",
+    "source": "Existing PlayRoom artwork on the catalog template. Master: docs/design/catalog-covers/tictactoe.svg",
+    "sha256": "2310b712d147733870d81f6ab31bc990be2c301c0e34211fc233a8d8bfe83588"
+  }
+}

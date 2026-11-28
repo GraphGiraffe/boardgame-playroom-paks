@@ -1,6 +1,6 @@
 {
   "repository": "GraphGiraffe/boardgame-playroom-utils",
-  "commit": "43e8c44e1725520c7f479906c2a29fc6e7086a99",
+  "commit": "1f03bcdf8a6755627e52775141df6e52f63ee006",
   "version": "0.1.9",
   "purpose": "development/publication helpers only; no runtime dependency"
 }

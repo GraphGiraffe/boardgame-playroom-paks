@@ -1,0 +1,540 @@
+{
+  "fields": [
+    {
+      "key": "size",
+      "kind": "option",
+      "control": "slider",
+      "valueType": "string",
+      "label": {
+        "key": "settings.size"
+      },
+      "default": "balanced",
+      "options": [
+        {
+          "value": "36",
+          "label": {
+            "key": "settings.size.36"
+          },
+          "description": {
+            "key": "settings.size.36.description"
+          },
+          "preview": {
+            "count": 72
+          }
+        },
+        {
+          "value": "52",
+          "label": {
+            "key": "settings.size.52"
+          },
+          "description": {
+            "key": "settings.size.52.description"
+          },
+          "preview": {
+            "count": 104
+          }
+        },
+        {
+          "value": "balanced",
+          "label": {
+            "key": "settings.size.balanced"
+          },
+          "description": {
+            "key": "settings.size.balanced.description"
+          },
+          "preview": {
+            "count": 100
+          }
+        }
+      ],
+      "help": {
+        "key": "settings.size.help"
+      },
+      "preview": {
+        "kind": "cards",
+        "backFrom": {
+          "field": "skin",
+          "values": {
+            "elements": "assets/shared-packs/elemental-deck/back.svg"
+          }
+        }
+      }
+    },
+    {
+      "key": "hand",
+      "kind": "option",
+      "control": "slider",
+      "valueType": "string",
+      "label": {
+        "key": "settings.hand"
+      },
+      "default": "7",
+      "preview": {
+        "kind": "cards",
+        "backFrom": {
+          "field": "skin",
+          "values": {
+            "elements": "assets/shared-packs/elemental-deck/back.svg"
+          }
+        }
+      },
+      "options": [
+        {
+          "value": "5",
+          "label": {
+            "key": "settings.hand.5"
+          },
+          "description": {
+            "key": "settings.hand.caption",
+            "params": {
+              "count": 5
+            }
+          },
+          "preview": {
+            "kind": "cards",
+            "count": 5
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "key": "settings.hand.7"
+          },
+          "description": {
+            "key": "settings.hand.caption",
+            "params": {
+              "count": 7
+            }
+          },
+          "preview": {
+            "kind": "cards",
+            "count": 7
+          }
+        }
+      ]
+    },
+    {
+      "key": "skin",
+      "kind": "option",
+      "control": "slider",
+      "valueType": "string",
+      "label": {
+        "key": "settings.skin"
+      },
+      "default": "elements",
+      "options": [
+        {
+          "value": "elements",
+          "label": {
+            "key": "settings.skin.elements"
+          },
+          "description": {
+            "key": "settings.skin.elements.description"
+          },
+          "preview": {
+            "ids": [
+              "skin-elements"
+            ]
+          }
+        },
+        {
+          "value": "playing",
+          "label": {
+            "key": "settings.skin.playing"
+          },
+          "description": {
+            "key": "settings.skin.playing.description"
+          },
+          "preview": {
+            "ids": [
+              "skin-playing"
+            ]
+          }
+        }
+      ],
+      "help": {
+        "key": "settings.skin.help"
+      },
+      "preview": {
+        "kind": "illustrations"
+      }
+    },
+    {
+      "key": "six",
+      "kind": "option",
+      "control": "slider",
+      "valueType": "string",
+      "label": {
+        "key": "settings.six"
+      },
+      "default": "normal",
+      "options": [
+        {
+          "value": "normal",
+          "label": {
+            "key": "settings.six.normal"
+          },
+          "description": {
+            "key": "settings.six.normal.description"
+          },
+          "preview": {
+            "ids": [
+              "six-normal"
+            ]
+          }
+        },
+        {
+          "value": "penalty",
+          "label": {
+            "key": "settings.six.penalty"
+          },
+          "description": {
+            "key": "settings.six.penalty.description"
+          },
+          "preview": {
+            "ids": [
+              "six-penalty"
+            ]
+          }
+        },
+        {
+          "value": "cover",
+          "label": {
+            "key": "settings.six.cover"
+          },
+          "description": {
+            "key": "settings.six.cover.description"
+          },
+          "preview": {
+            "ids": [
+              "six-cover"
+            ]
+          }
+        }
+      ],
+      "help": {
+        "key": "settings.six.help"
+      },
+      "preview": {
+        "kind": "illustrations"
+      }
+    },
+    {
+      "key": "fireKing",
+      "kind": "option",
+      "control": "slider",
+      "valueType": "string",
+      "label": {
+        "key": "settings.fireKing"
+      },
+      "default": "normal",
+      "options": [
+        {
+          "value": "normal",
+          "label": {
+            "key": "settings.fireKing.normal"
+          },
+          "description": {
+            "key": "settings.fireKing.normal.description"
+          },
+          "preview": {
+            "ids": [
+              "fire-king-normal"
+            ]
+          }
+        },
+        {
+          "value": "special",
+          "label": {
+            "key": "settings.fireKing.special"
+          },
+          "description": {
+            "key": "settings.fireKing.special.description"
+          },
+          "preview": {
+            "ids": [
+              "fire-king-special"
+            ]
+          }
+        }
+      ],
+      "help": {
+        "key": "settings.fireKing.help"
+      },
+      "preview": {
+        "kind": "illustrations"
+      }
+    },
+    {
+      "key": "transfer",
+      "kind": "option",
+      "control": "slider",
+      "valueType": "string",
+      "label": {
+        "key": "settings.transfer"
+      },
+      "default": "sum",
+      "options": [
+        {
+          "value": "off",
+          "label": {
+            "key": "settings.transfer.off"
+          },
+          "description": {
+            "key": "settings.transfer.off.description"
+          },
+          "preview": {
+            "icon": "close"
+          }
+        },
+        {
+          "value": "last",
+          "label": {
+            "key": "settings.transfer.last"
+          },
+          "description": {
+            "key": "settings.transfer.last.description"
+          },
+          "preview": {
+            "icon": "undo"
+          }
+        },
+        {
+          "value": "sum",
+          "label": {
+            "key": "settings.transfer.sum"
+          },
+          "description": {
+            "key": "settings.transfer.sum.description"
+          },
+          "preview": {
+            "icon": "cards"
+          }
+        }
+      ],
+      "help": {
+        "key": "settings.transfer.help"
+      },
+      "preview": {
+        "kind": "symbol"
+      }
+    },
+    {
+      "key": "mix",
+      "kind": "option",
+      "control": "slider",
+      "valueType": "string",
+      "label": {
+        "key": "settings.mix"
+      },
+      "default": "off",
+      "options": [
+        {
+          "value": "off",
+          "label": {
+            "key": "settings.mix.off"
+          },
+          "description": {
+            "key": "settings.mix.off.description"
+          },
+          "preview": {
+            "icon": "lock"
+          }
+        },
+        {
+          "value": "on",
+          "label": {
+            "key": "settings.mix.on"
+          },
+          "description": {
+            "key": "settings.mix.on.description"
+          },
+          "preview": {
+            "icon": "shuffle"
+          }
+        }
+      ],
+      "help": {
+        "key": "settings.mix.help"
+      },
+      "preview": {
+        "kind": "symbol"
+      }
+    },
+    {
+      "key": "afterDraw",
+      "kind": "option",
+      "control": "slider",
+      "valueType": "string",
+      "label": {
+        "key": "settings.afterDraw"
+      },
+      "default": "play",
+      "options": [
+        {
+          "value": "play",
+          "label": {
+            "key": "settings.afterDraw.play"
+          },
+          "description": {
+            "key": "settings.afterDraw.play.description"
+          },
+          "preview": {
+            "icon": "hand"
+          }
+        },
+        {
+          "value": "pass",
+          "label": {
+            "key": "settings.afterDraw.pass"
+          },
+          "description": {
+            "key": "settings.afterDraw.pass.description"
+          },
+          "preview": {
+            "icon": "play"
+          }
+        }
+      ],
+      "help": {
+        "key": "settings.afterDraw.help"
+      },
+      "preview": {
+        "kind": "symbol"
+      }
+    },
+    {
+      "key": "queen",
+      "kind": "option",
+      "control": "slider",
+      "valueType": "string",
+      "label": {
+        "key": "settings.queen"
+      },
+      "default": "suit",
+      "options": [
+        {
+          "value": "suit",
+          "label": {
+            "key": "settings.queen.suit"
+          },
+          "description": {
+            "key": "settings.queen.suit.description"
+          },
+          "preview": {
+            "icon": "lock"
+          }
+        },
+        {
+          "value": "any",
+          "label": {
+            "key": "settings.queen.any"
+          },
+          "description": {
+            "key": "settings.queen.any.description"
+          },
+          "preview": {
+            "icon": "shuffle"
+          }
+        }
+      ],
+      "help": {
+        "key": "settings.queen.help"
+      },
+      "preview": {
+        "kind": "symbol"
+      }
+    },
+    {
+      "key": "mauMode",
+      "kind": "option",
+      "control": "slider",
+      "valueType": "string",
+      "label": {
+        "key": "settings.mauMode"
+      },
+      "default": "manual",
+      "options": [
+        {
+          "value": "manual",
+          "label": {
+            "key": "settings.mauMode.manual"
+          },
+          "preview": {
+            "kind": "declaration",
+            "actor": "human",
+            "label": {
+              "key": "mau.speech.mau"
+            }
+          },
+          "description": {
+            "key": "settings.mauMode.manual.description"
+          }
+        },
+        {
+          "value": "auto",
+          "label": {
+            "key": "settings.mauMode.auto"
+          },
+          "preview": {
+            "kind": "declaration",
+            "actor": "bot",
+            "label": {
+              "key": "mau.speech.mau"
+            }
+          },
+          "description": {
+            "key": "settings.mauMode.auto.description"
+          }
+        }
+      ],
+      "preview": {
+        "kind": "declaration",
+        "label": {
+          "key": "mau.speech.mau"
+        }
+      },
+      "help": {
+        "key": "settings.mauMode.help"
+      }
+    },
+    {
+      "key": "endMode",
+      "default": "firstOut",
+      "options": [
+        {
+          "value": "firstOut"
+        },
+        {
+          "value": "winner"
+        }
+      ],
+      "control": "slider",
+      "kind": "standard",
+      "valueType": "string"
+    }
+  ],
+  "groups": [],
+  "standardGroups": {
+    "order": [
+      "firstPlayerMode",
+      "seatOrder"
+    ],
+    "parameters": [
+      "size",
+      "hand",
+      "skin",
+      "six",
+      "fireKing",
+      "transfer",
+      "mix",
+      "afterDraw",
+      "queen",
+      "mauMode"
+    ],
+    "ending": [
+      "endMode",
+      "seriesFormat"
+    ]
+  }
+}

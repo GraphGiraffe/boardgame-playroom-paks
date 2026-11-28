@@ -1,0 +1,7 @@
+{
+  "assets/cover.webp": {
+    "license": "Existing PlayRoom artwork; see repository LICENSING.md",
+    "source": "Existing PlayRoom artwork on the catalog template. Master: docs/design/catalog-covers/snakes.svg",
+    "sha256": "5c144114b62037df9260bbef9147f353248a4a253aa65912abaf4773cf1b630a"
+  }
+}

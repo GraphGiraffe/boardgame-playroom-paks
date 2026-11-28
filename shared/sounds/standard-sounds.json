@@ -696,5 +696,56 @@
         "to": 331.2
       }
     ]
+  },
+  "timer.high": {
+    "label": "Высокий тик",
+    "notes": [
+      {
+        "frequency": 880,
+        "duration": 0.09,
+        "wave": "sine",
+        "gain": 0.17
+      }
+    ]
+  },
+  "timer.low": {
+    "label": "Низкий тик",
+    "notes": [
+      {
+        "frequency": 587,
+        "duration": 0.09,
+        "wave": "sine",
+        "gain": 0.17
+      }
+    ]
+  },
+  "timer.end": {
+    "label": "Длинный сигнал",
+    "notes": [
+      {
+        "frequency": 880,
+        "duration": 0.75,
+        "wave": "sine",
+        "gain": 0.17
+      }
+    ]
+  },
+  "timer.start": {
+    "label": "Начало игрового времени",
+    "notes": [
+      {
+        "frequency": 523,
+        "duration": 0.12,
+        "wave": "triangle",
+        "gain": 0.18
+      },
+      {
+        "frequency": 784,
+        "at": 0.12,
+        "duration": 0.22,
+        "wave": "triangle",
+        "gain": 0.18
+      }
+    ]
   }
 }

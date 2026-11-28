@@ -62,6 +62,7 @@ for manifest in sorted((Path(sys.argv[1]) / "examples").glob("*/manifest.json"))
     print(f"Example bundle validated: {manifest.parent.name}")
 PY
 
+python3 -m unittest discover -s "$repo_dir/tests" -p test_pack_artifact.py
 bash "$repo_dir/build.sh"
 python3 - "$repo_dir/dist" <<'PY'
 from pathlib import Path

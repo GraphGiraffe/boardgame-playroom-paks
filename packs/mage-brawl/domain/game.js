@@ -81,13 +81,15 @@
   const steps=option('actionsPerTurn',2,1,2),health=option('health',steps===2?4:3,1,6),extraLives=option('extraLives',1,0,2),handLimit=option('handLimit',steps===2?4:3,2,8),copies=Math.max(playerCount+1,Math.ceil(playerCount*handLimit/4)+1),shrinkMode=options.shrinkMode??'lives';
   if(!['players','lives'].includes(shrinkMode))throw Error('MAGE_OPTIONS_INVALID');
   const size=sizeFor(playerCount),l=(size-2)/2,seed=(rng>>>0)||1,d={size,inset:0,round:1,first:firstPlayer??0,seed,random:seed,board:[],players:[],deck:[],discard:[],phase:'planning',respawn:[],shrink:null,window:null,frames:[]};
-  const teamCount=({classic:0,teams:2,teams3:3,teams4:4})[preset];
-  if(teamCount>playerCount)throw Error('MAGE_OPTIONS_INVALID');
+  const assigned=preset==='teams'?options.teamIndices:null;
+  if(assigned&&(!Array.isArray(assigned)||assigned.length!==playerCount||assigned.some(id=>!Number.isInteger(id)||id<0||id>5)))throw Error('MAGE_OPTIONS_INVALID');
+  const teamCount=assigned?Math.max(2,...assigned.map(id=>id+1)):({classic:0,teams:2,teams3:3,teams4:4})[preset];
+  if(!assigned&&teamCount>playerCount)throw Error('MAGE_OPTIONS_INVALID');
   d.config={steps,health,extraLives,handLimit,copies,teams:teamCount>0,teamCount,shrinkMode,differentActionTypes:!!option('differentActionTypes',1,0,1)};d.drafts={};d.lostLives=0;d.shrinkSpent=0;
 
   d.board=Array(playerCount).fill('base');for(const t of ['puddle','desert','air_island','forest'])d.board.push(...Array(l).fill(t));for(const t of ['falling_floor','wall','spikes'])d.board.push(...Array(2*l).fill(t));while(d.board.length<size*size)d.board.push('ground');shuffle(d,d.board);
   d.deck=shuffle(d,elements.flatMap((element,e)=>Array.from({length:copies},(_,i)=>({id:'card:'+(e*copies+i),element}))));const spawn=shuffle(d,bases(d));d.startingBases=clone(spawn);
-  for(let i=0;i<playerCount;i++){const p={pos:spawn[i],health,lives:d.config.teams?1:extraLives+1,...(d.config.teams?{team:teamAtSeat(seatIndices[i],teamCount)}:{}),maxHand:handLimit,hand:[],ultimate:0,kills:0,damageDealt:0,eliminatedRound:null,bot:B.resolve(options.players?.[i]?.botSettings,strategies,seed,i)};d.players.push(p);draw(d,p,handLimit);openSpawn(d,p);}
+  for(let i=0;i<playerCount;i++){const p={pos:spawn[i],health,lives:d.config.teams?1:extraLives+1,...(d.config.teams?{team:assigned?.[i]??teamAtSeat(seatIndices[i],teamCount)}:{}),maxHand:handLimit,hand:[],ultimate:0,kills:0,damageDealt:0,eliminatedRound:null,bot:B.resolve(options.players?.[i]?.botSettings,strategies,seed,i)};d.players.push(p);draw(d,p,handLimit);openSpawn(d,p);}
   if(d.config.teams){if(d.players.some(p=>!Number.isInteger(p.team)||p.team<0||p.team>=teamCount)||new Set(d.players.map(p=>p.team)).size<2)throw Error('MAGE_OPTIONS_INVALID');d.teamLives=teamAllocation(teamSizes(d),extraLives);}
   begin(d);return {playerCount,turn:d.first,status:'playing',winners:[],data:d};
  }
@@ -113,8 +115,8 @@
   const sequences=Object.fromEntries(Object.entries(d.window.plans).map(([id,c])=>[id,c.steps||[c]])),pushSources={},events=[event('revealed',{plans:publicPlans(d.window.plans),round:d.round})];let chosen={},shields={},step=0;d.frames=[];
   if(!preview)d.frames.push({phase:'start',...publicBoard(d),ready:Object.keys(sequences).map(Number)});
   if(!preview)for(const [id,sequence] of Object.entries(sequences))for(const c of sequence){const p=d.players[id],index=p.hand.findIndex(card=>card.id===c.cardId);if(index<0)throw Error('MAGE_CARD_MISSING');d.discard.push(p.hand.splice(index,1)[0]);}
-  let batch=new E.Batch(),motions=[],outcomes=[],phaseElement=null;const fallAt={};
-  const frame=(phase,effect=null)=>{if(preview){if(motions.length)d.frames.push({motions});motions=[];outcomes=[];return;}d.frames.push({phase,step,...publicBoard(d),plans:publicPlans(chosen),shields:{...shields},...(effect?{effect}: {}),...(motions.length?{motions}:{}),...(outcomes.length?{outcomes}:{})});motions=[];outcomes=[];};
+  let batch=new E.Batch(),motions=[],attempts=[],outcomes=[],phaseElement=null;const fallAt={};
+  const frame=(phase,effect=null)=>{if(preview){if(motions.length)d.frames.push({motions});motions=[];outcomes=[];return;}d.frames.push({phase,step,...publicBoard(d),plans:publicPlans(chosen),shields:{...shields},...(effect?{effect}: {}),...(motions.length?{motions}:{}),...(attempts.length?{attempts}:{}),...(outcomes.length?{outcomes}:{})});motions=[];attempts=[];outcomes=[];};
   const effect=(id,c)=>{
    const origin=[...d.players[id].pos],v=G.directions[c.direction],fx={actor:id,element:c.element,action:c.action,direction:c.direction,origin,aim:G.add(origin,v),cells:geometry(d,id,c)};
    if(c.action!=='movement'&&(c.element==='fire'||c.element==='earth'&&c.action==='ultimate')){
@@ -139,7 +141,7 @@
   }
   // Every proposal reads the same phase snapshot. A dependent push chain either
   // moves together or stays together; rejected moves never create new priority.
-  function displace(roots,{water=false}={}){
+  function displace(roots,{water=false,resisted=null}={}){
    const positions=d.players.map(p=>p.pos&&[...p.pos]),at=new Map(positions.flatMap((p,id)=>p?[[G.key(p),id]]:[]));
    const groups=[],collisions=new Map();
    const collide=(id,sources)=>{if(!collisions.has(id))collisions.set(id,new Set());for(const source of sources)if(source!==id)collisions.get(id).add(source);};
@@ -180,12 +182,25 @@
     }
     if(rejected.size){reject(rejected);changed=true;}
    }
-   const moves=new Map();
+   const moves=new Map(),rejectedMoves=preview?null:new Map();
    for(const group of groups){
-    if(group.blocked){for(const move of group.moves)if(move.forced)collide(move.id,move.sources);continue;}
+    if(group.blocked){
+     for(const move of group.moves){
+      if(move.forced)collide(move.id,move.sources);
+      if(!preview&&!rejectedMoves.has(move.id))rejectedMoves.set(move.id,{to:move.to,kind:water||move.forced?'bump':'jump'});
+     }
+     continue;
+    }
     for(const move of group.moves){
      const previous=moves.get(move.id);moves.set(move.id,{...move,sources:[...new Set([...(previous?.sources||[]),...move.sources])]});
     }
+   }
+   // Failed proposals are public playback facts. Positions and collision damage
+   // still come from the same resolution, never from the animation.
+   if(!preview){
+    for(const [id,vector] of resisted||[])if(!rejectedMoves.has(id))rejectedMoves.set(id,{to:G.add(positions[id],vector),kind:'bump'});
+    for(const [player,{to,kind}] of rejectedMoves)if(!moves.has(player))
+     attempts.push({player,from:positions[player],to:[...to],kind});
    }
    for(const [id,sources] of collisions)damage(id,1,[...sources]);
    // Collapse all departed floors before any arrival, including swaps/cycles.
@@ -209,8 +224,8 @@
   }
   for(const element of elements){phaseElement=element;const attackers=active(d).filter(id=>chosen[id]&&chosen[id].element===element&&chosen[id].action!=='movement');
    for(const id of attackers)if(chosen[id].action==='ultimate')d.players[id].ultimate--;
-   if(element==='air'){const pushes=new Map();for(const id of attackers){const c=chosen[id],origin=d.players[id].pos;frame('attack-'+element,effect(id,c));for(const q of geometry(d,id,c)){const target=occupant(d,q);if(target<0||target===id)continue;const v=c.action==='ultimate'?[q[0]-origin[0],q[1]-origin[1]]:G.directions[c.direction];if(!hit(target,element,0,id,v))continue;if(!pushes.has(target))pushes.set(target,[]);pushes.get(target).push({v,id});}}
-    const roots=new Map();for(const [id,entries] of pushes){const v=G.combine(entries.map(e=>e.v));if(v.some(Boolean))roots.set(id,{id,to:G.add(d.players[id].pos,v),forced:true,sources:[...new Set(entries.map(e=>e.id))]});}displace(roots);
+   if(element==='air'){const pushes=new Map(),resisted=new Map();for(const id of attackers){const c=chosen[id],origin=d.players[id].pos;frame('attack-'+element,effect(id,c));for(const q of geometry(d,id,c)){const target=occupant(d,q);if(target<0||target===id)continue;const v=c.action==='ultimate'?[q[0]-origin[0],q[1]-origin[1]]:G.directions[c.direction];if(!hit(target,element,0,id,v)){if(!preview&&!resisted.has(target))resisted.set(target,v);continue;}if(!pushes.has(target))pushes.set(target,[]);pushes.get(target).push({v,id});}}
+    const roots=new Map();for(const [id,entries] of pushes){const v=G.combine(entries.map(e=>e.v));if(v.some(Boolean))roots.set(id,{id,to:G.add(d.players[id].pos,v),forced:true,sources:[...new Set(entries.map(e=>e.id))]});else if(!preview)resisted.set(id,entries[0].v);}displace(roots,{resisted});
    }else for(const id of attackers){const c=chosen[id],v=G.directions[c.direction],cells=geometry(d,id,c);frame('attack-'+element,effect(id,c));let actual=false;
     for(const [index,q] of cells.entries()){const target=occupant(d,q);if(target<0)continue;const outward=element==='fire'&&c.action==='ultimate'&&index>0?[q[0]-cells[0][0],q[1]-cells[0][1]]:v;const ok=hit(target,element,element==='earth'?2:1,id,outward);actual=actual||ok;if(element==='water'&&!ok)break;}
     if(element==='water'&&c.action==='ultimate'&&actual)batch.heal(id,1);
@@ -243,7 +258,7 @@
 
  function validPlan(d,id,c,first){return plans(d,id,first).some(p=>Object.keys(c).length===Object.keys(p).length&&Object.keys(p).every(k=>p[k]===c[k]));}
  const validCard=(card,c)=>!!card&&typeof card.id==='string'&&/^card:(0|[1-9]\d*)$/.test(card.id)&&Number(card.id.slice(5))<4*c.copies&&card.element===elements[Math.floor(Number(card.id.slice(5))/c.copies)];
- function validate(s){const d=s.data,c=config(d),cards=[...(d.deck||[]),...(d.discard||[]),...(d.players||[]).flatMap(p=>p.hand||[]),...(d.loot||[]).flatMap(r=>r.cards||[])];return new Set(cards.map(card=>card?.id)).size===cards.length&& Number.isInteger(c.steps)&&c.steps>=1&&c.steps<=2&&Number.isInteger(c.health)&&c.health>=1&&c.health<=6&&Number.isInteger(c.extraLives)&&c.extraLives>=0&&c.extraLives<=2&&typeof c.teams==='boolean'&&c.teams===(c.teamCount>0)&&['players','lives'].includes(c.shrinkMode)&&Number.isSafeInteger(d.lostLives)&&d.lostLives>=0&&Number.isSafeInteger(d.shrinkSpent)&&d.shrinkSpent>=0&&d.shrinkSpent%shrinkCapacity(d)===0&&d.shrinkSpent<=d.lostLives+(s.playerCount%2?shrinkCapacity(d)/2:0)&&(c.teams?Number.isInteger(c.teamCount)&&c.teamCount>=2&&c.teamCount<=4&&d.players.every(p=>Number.isInteger(p.team)&&p.team>=0&&p.team<c.teamCount)&&new Set(d.players.map(p=>p.team)).size>=2&&Array.isArray(d.teamLives)&&d.teamLives.length===c.teamCount&&d.teamLives.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=teamAllocation(teamSizes(d),c.extraLives)[i]):c.teamCount===0&&d.teamLives===undefined)&&Number.isInteger(c.handLimit)&&c.handLimit>=2&&c.handLimit<=8&&Number.isInteger(c.copies)&&c.copies>=Math.ceil(s.playerCount*c.handLimit/4)&&(d.startingBases===undefined||Array.isArray(d.startingBases)&&d.startingBases.length===s.playerCount&&d.startingBases.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>Number.isInteger(v)&&v>=0&&v<d.size))&&new Set(d.startingBases.map(G.key)).size===s.playerCount)&&[4,6,8,10].includes(d.size)&&Number.isInteger(d.inset)&&d.inset>=0&&d.inset*2<d.size&&Array.isArray(d.board)&&d.board.length===d.size*d.size&&d.board.every(t=>t===null||['ground','base','wall','spikes','falling_floor',...Object.keys(terrain)].includes(t))&&Array.isArray(d.players)&&d.players.length===s.playerCount&&d.players.every(p=>Number.isInteger(p.health)&&p.health>=0&&p.health<=config(d).health&&Number.isInteger(p.lives)&&p.lives>=0&&p.lives<=(c.teams?1:c.extraLives+1)&&(p.damageDealt===undefined||Number.isFinite(p.damageDealt)&&p.damageDealt>=0)&&(p.kills===undefined||Number.isInteger(p.kills)&&p.kills>=0)&&Number.isInteger(p.maxHand)&&p.maxHand>=config(d).handLimit&&Number.isInteger(p.ultimate)&&p.ultimate>=0&&Array.isArray(p.hand)&&p.hand.every(e=>validCard(e,c))&&(p.pos===null||inside(d,p.pos))&&(p.pos!==null?p.health>0&&p.lives>0:p.health===0))&&new Set(active(d).map(i=>G.key(d.players[i].pos))).size===active(d).length&&Array.isArray(d.deck)&&Array.isArray(d.discard)&&[...d.deck,...d.discard].every(e=>validCard(e,c))&&d.deck.length+d.discard.length+(d.loot||[]).reduce((n,r)=>n+r.cards.length,0)+d.players.reduce((n,p)=>n+p.hand.length,0)===4*config(d).copies&&Number.isInteger(d.random)&&Number.isInteger(d.round)&&d.round>0&&['respawn','planning','loot'].includes(d.phase)&&(!d.loot||Array.isArray(d.loot)&&d.loot.length>0&&d.loot.every(r=>Number.isInteger(r.victim)&&r.victim>=0&&r.victim<s.playerCount&&Array.isArray(r.cards)&&r.cards.every(e=>validCard(e,c))&&Array.isArray(r.recipients)&&r.recipients.length>0&&new Set(r.recipients).size===r.recipients.length&&r.recipients.every(i=>Number.isInteger(i)&&i>=0&&i<s.playerCount&&i!==r.victim)))&&(d.phase!=='loot'||d.loot?.[0]?.cards.length>0)&&d.window&&Array.isArray(d.window.participants)&&d.window.participants.every(i=>Number.isInteger(i)&&i>=0&&i<s.playerCount)&&Object.entries(d.drafts||{}).every(([i,c])=>d.window.participants.includes(+i)&&validPlan(d,+i,c,null))&&Object.entries(d.window.plans).every(([i,c])=>d.window.participants.includes(+i)&&(config(d).steps===1?validPlan(d,+i,c,null):Array.isArray(c.steps)&&c.steps.length===2&&validPlan(d,+i,c.steps[0],null)&&validPlan(d,+i,c.steps[1],c.steps[0])));}
+ function validate(s){const d=s.data,c=config(d),cards=[...(d.deck||[]),...(d.discard||[]),...(d.players||[]).flatMap(p=>p.hand||[]),...(d.loot||[]).flatMap(r=>r.cards||[])];return new Set(cards.map(card=>card?.id)).size===cards.length&& Number.isInteger(c.steps)&&c.steps>=1&&c.steps<=2&&Number.isInteger(c.health)&&c.health>=1&&c.health<=6&&Number.isInteger(c.extraLives)&&c.extraLives>=0&&c.extraLives<=2&&typeof c.teams==='boolean'&&c.teams===(c.teamCount>0)&&['players','lives'].includes(c.shrinkMode)&&Number.isSafeInteger(d.lostLives)&&d.lostLives>=0&&Number.isSafeInteger(d.shrinkSpent)&&d.shrinkSpent>=0&&d.shrinkSpent%shrinkCapacity(d)===0&&d.shrinkSpent<=d.lostLives+(s.playerCount%2?shrinkCapacity(d)/2:0)&&(c.teams?Number.isInteger(c.teamCount)&&c.teamCount>=2&&c.teamCount<=6&&d.players.every(p=>Number.isInteger(p.team)&&p.team>=0&&p.team<c.teamCount)&&new Set(d.players.map(p=>p.team)).size>=2&&Array.isArray(d.teamLives)&&d.teamLives.length===c.teamCount&&d.teamLives.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=teamAllocation(teamSizes(d),c.extraLives)[i]):c.teamCount===0&&d.teamLives===undefined)&&Number.isInteger(c.handLimit)&&c.handLimit>=2&&c.handLimit<=8&&Number.isInteger(c.copies)&&c.copies>=Math.ceil(s.playerCount*c.handLimit/4)&&(d.startingBases===undefined||Array.isArray(d.startingBases)&&d.startingBases.length===s.playerCount&&d.startingBases.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>Number.isInteger(v)&&v>=0&&v<d.size))&&new Set(d.startingBases.map(G.key)).size===s.playerCount)&&[4,6,8,10].includes(d.size)&&Number.isInteger(d.inset)&&d.inset>=0&&d.inset*2<d.size&&Array.isArray(d.board)&&d.board.length===d.size*d.size&&d.board.every(t=>t===null||['ground','base','wall','spikes','falling_floor',...Object.keys(terrain)].includes(t))&&Array.isArray(d.players)&&d.players.length===s.playerCount&&d.players.every(p=>Number.isInteger(p.health)&&p.health>=0&&p.health<=config(d).health&&Number.isInteger(p.lives)&&p.lives>=0&&p.lives<=(c.teams?1:c.extraLives+1)&&(p.damageDealt===undefined||Number.isFinite(p.damageDealt)&&p.damageDealt>=0)&&(p.kills===undefined||Number.isInteger(p.kills)&&p.kills>=0)&&Number.isInteger(p.maxHand)&&p.maxHand>=config(d).handLimit&&Number.isInteger(p.ultimate)&&p.ultimate>=0&&Array.isArray(p.hand)&&p.hand.every(e=>validCard(e,c))&&(p.pos===null||inside(d,p.pos))&&(p.pos!==null?p.health>0&&p.lives>0:p.health===0))&&new Set(active(d).map(i=>G.key(d.players[i].pos))).size===active(d).length&&Array.isArray(d.deck)&&Array.isArray(d.discard)&&[...d.deck,...d.discard].every(e=>validCard(e,c))&&d.deck.length+d.discard.length+(d.loot||[]).reduce((n,r)=>n+r.cards.length,0)+d.players.reduce((n,p)=>n+p.hand.length,0)===4*config(d).copies&&Number.isInteger(d.random)&&Number.isInteger(d.round)&&d.round>0&&['respawn','planning','loot'].includes(d.phase)&&(!d.loot||Array.isArray(d.loot)&&d.loot.length>0&&d.loot.every(r=>Number.isInteger(r.victim)&&r.victim>=0&&r.victim<s.playerCount&&Array.isArray(r.cards)&&r.cards.every(e=>validCard(e,c))&&Array.isArray(r.recipients)&&r.recipients.length>0&&new Set(r.recipients).size===r.recipients.length&&r.recipients.every(i=>Number.isInteger(i)&&i>=0&&i<s.playerCount&&i!==r.victim)))&&(d.phase!=='loot'||d.loot?.[0]?.cards.length>0)&&d.window&&Array.isArray(d.window.participants)&&d.window.participants.every(i=>Number.isInteger(i)&&i>=0&&i<s.playerCount)&&Object.entries(d.drafts||{}).every(([i,c])=>d.window.participants.includes(+i)&&validPlan(d,+i,c,null))&&Object.entries(d.window.plans).every(([i,c])=>d.window.participants.includes(+i)&&(config(d).steps===1?validPlan(d,+i,c,null):Array.isArray(c.steps)&&c.steps.length===2&&validPlan(d,+i,c.steps[0],null)&&validPlan(d,+i,c.steps[1],c.steps[0])));}
  function result(s){
   const values=s.data.players.map(p=>p.eliminatedRound??s.data.round),ranking=values.map((v,i)=>s.data.players[i].lives*10000+v);
   const teams=config(s.data).teams?[...new Set(s.data.players.map(p=>p.team))]:[],teamRanks=new Map(teams.map(team=>[team,Math.max(...ranking.filter((_,i)=>s.data.players[i].team===team))]));

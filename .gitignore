@@ -9,3 +9,6 @@ __pycache__/
 
 # Pinned developer-tools checkout, never runtime sources
 .playroom-utils/
+
+# Compatibility wrappers generated from example manifests by build.py.
+/examples/*/manifest.js

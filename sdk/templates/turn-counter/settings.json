@@ -1,0 +1,68 @@
+{
+  "fields": [
+    {
+      "key": "preset",
+      "label": {
+        "key": "preset.label"
+      },
+      "control": "select",
+      "options": [
+        {
+          "value": "classic",
+          "label": {
+            "common": "classic"
+          }
+        }
+      ],
+      "kind": "preset",
+      "valueType": "string",
+      "default": "classic",
+      "preview": {
+        "kind": "symbol",
+        "icon": "rules"
+      },
+      "help": {
+        "key": "rules.goal"
+      }
+    },
+    {
+      "key": "target",
+      "label": {
+        "key": "settings.target.label"
+      },
+      "help": {
+        "key": "settings.target.help"
+      },
+      "default": 6,
+      "control": "slider",
+      "options": [
+        {
+          "value": 3
+        },
+        {
+          "value": 6
+        },
+        {
+          "value": 9
+        }
+      ],
+      "kind": "option",
+      "valueType": "integer",
+      "preview": {
+        "kind": "symbol",
+        "icon": "trophy"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "label": {
+        "key": "groups.end.label"
+      },
+      "fields": [
+        "target"
+      ],
+      "placement": "end"
+    }
+  ]
+}

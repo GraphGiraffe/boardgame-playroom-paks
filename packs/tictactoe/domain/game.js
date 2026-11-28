@@ -48,7 +48,11 @@
       status:won || draw ? 'finished' : 'playing', winners:won ? [actor] : [],
       data:{board, marks:[...position.data.marks]}}, events};
   }
-  function project(position) { return {board:[...position.data.board], marks:[...position.data.marks]}; }
+  function project(position) {
+    const {board,marks}=position.data,winner=position.winners[0];
+    const winningLine=winner===undefined?null:lines.find(line=>line.every(cell=>board[cell]===winner));
+    return {board:[...board],marks:[...marks],...(winningLine?{winningLine:[...winningLine]}:{})};
+  }
   function bot(projection, actor, choices, memory, context={}) {
     const winningMove = owner => choices.find(action => {
       const board = [...projection.data.board]; board[action.cell] = owner; return wins(board, owner);
