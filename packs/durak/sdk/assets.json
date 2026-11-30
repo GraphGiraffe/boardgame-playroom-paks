@@ -1,0 +1,7 @@
+{
+  "assets/cover.webp": {
+    "license": "Existing PlayRoom artwork; see repository LICENSING.md",
+    "source": "PlayRoom card cover with enlarged trump mark; master: docs/design/durak-cover/cards.svg",
+    "sha256": "c1f3bebbf4ca8205f0fb5522e451372a650de814a7a15023651399fe8d281dad"
+  }
+}

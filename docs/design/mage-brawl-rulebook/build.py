@@ -57,7 +57,7 @@ def small(t):return '<p class="small">'+t+'</p>'
 P=[]
 def page(kicker,title,body,cls=''):
  P.append(f'<section class="page {cls}"><div class="body"><div class="eyebrow">{kicker}</div><h1>{title}</h1>{body}</div><footer><span>СТИХИЙНАЯ ПОТАСОВКА · ПРАВИЛА ИГРЫ</span><b>{len(P)+1:02}</b></footer></section>')
-cover='data:image/webp;base64,'+base64.b64encode((PACK/'assets/covers/arena-v8.webp').read_bytes()).decode()
+cover='data:image/webp;base64,'+base64.b64encode((PACK/'assets/cover.webp').read_bytes()).decode()
 page('Турнир четырёх стихий','Стихийная<br>потасовка',f'<img class="cover-art" src="{cover}" alt="Четыре стихии сталкиваются на арене">'+
  '<div class="invitation"><b>Колдуны и колдуньи, на арену!</b><p>Ежегодный турнир открывает ворота. Ветер собьёт соперников с ног, камень остановит удар, вода проложит путь, а огонь не оставит времени на раздумья.</p><p>Арена будет рушиться. Соперники будут возвращаться. Предугадайте их планы и останьтесь последним магом с хотя бы одной жизнью, чтобы завоевать кубок Стихийной потасовки.</p></div>'+ '<div class="cover-stats"><span>2-8 игроков</span><span>15-40 минут</span><span>Тайные планы</span></div>'+note('<b>Сначала спланируйте. Затем раскройтесь вместе.</b><br>В этой игре нет очереди ходов: маги выбирают действия одновременно.'),'cover')
 # Table components: 6x6 arena with in-game terrains, physical player area and supplies.
@@ -219,5 +219,5 @@ for e in E:
   (artdir/f'{e}-{a}.svg').write_text(svg(A['illustration'][e+'-'+a]))
   (artdir/f'diagram-{e}-{a}.svg').write_text(svg(A['diagrams'][e+'-'+a]))
 for t,markup in A['terrain'].items():(artdir/f'tile-{t}.svg').write_text(svg(inner(markup)))
-(OUT/'source-record.json').write_text(json.dumps({'pack':'mage-brawl','version':json.loads((PACK/'manifest.json').read_text())['version'],'sources':{str(x.relative_to(PACK)):hashlib.sha256(x.read_bytes()).hexdigest() for x in [PACK/'domain/game.js',PACK/'view.js',PACK/'locales/ru/game.json',PACK/'assets/covers/arena-v8.webp']},'pages':len(P)},ensure_ascii=False,indent=2))
+(OUT/'source-record.json').write_text(json.dumps({'pack':'mage-brawl','version':json.loads((PACK/'manifest.json').read_text())['version'],'sources':{str(x.relative_to(PACK)):hashlib.sha256(x.read_bytes()).hexdigest() for x in [PACK/'domain/game.js',PACK/'presentation/rule-illustrations.js',PACK/'locales/ru/game.json',PACK/'assets/cover.webp']},'pages':len(P)},ensure_ascii=False,indent=2))
 print(json.dumps({'html':str(OUT/'rulebook.html'),'pages':len(P),'vector_assets':len(list(artdir.glob('*.svg')))},ensure_ascii=False))

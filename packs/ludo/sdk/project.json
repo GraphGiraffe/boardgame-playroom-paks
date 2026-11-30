@@ -1,0 +1,33 @@
+{
+  "contractVersion": 1,
+  "eventInputs": "facts",
+  "rules": [
+    "domain/board.js",
+    "domain/game.js",
+    "rules.js"
+  ],
+  "presentation": [
+    "shared/presentation/asset.js",
+    "shared/presentation/token-asset.js",
+    "shared/presentation/route-token-asset.js",
+    "presentation/scene.js"
+  ],
+  "helpers": [
+    "domain/board.js"
+  ],
+  "options": {
+    "playerCount": 2,
+    "firstPlayer": 0,
+    "rng": 1,
+    "preset": "classic"
+  },
+  "origin": {
+    "operation": "adopt",
+    "previousVersion": "0.4.0",
+    "sourceManifestSHA256": "78a5bb6c2889ee3d7d7ea52faea7bb7f83d6c6c13380e6ddbea768fea426ea8f"
+  },
+  "support": [
+    "presentation/tutorial.js",
+    "presentation/rule-illustrations.js"
+  ]
+}

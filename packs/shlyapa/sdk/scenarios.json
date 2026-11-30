@@ -1,0 +1,291 @@
+{
+  "contractVersion": 1,
+  "scenarios": [
+    {
+      "id": "timed-turn-review-and-assignment",
+      "options": {
+        "playerCount": 4,
+        "firstPlayer": 0,
+        "rng": 1,
+        "now": 0,
+        "options": {
+          "attribution": true
+        }
+      },
+      "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "ready",
+            "step": 0
+          }
+        },
+        {
+          "advance": 3000,
+          "expect": {
+            "data.phase": "explain"
+          },
+          "expectPublic": {
+            "data.word": ""
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 2
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "skip",
+            "step": 3
+          }
+        },
+        {
+          "advance": 63000,
+          "expect": {
+            "data.phase": "overtime"
+          },
+          "expectPublic": {
+            "data.word": ""
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 5
+          },
+          "expect": {
+            "data.phase": "review"
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "assign",
+            "step": 6,
+            "index": 0,
+            "player": 2
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "correct",
+            "step": 7,
+            "index": 0
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "next",
+            "step": 8
+          },
+          "expect": {
+            "turn": 1,
+            "data.phase": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "majority-stops-unlimited-rounds",
+      "options": {
+        "playerCount": 2,
+        "firstPlayer": 0,
+        "rng": 1,
+        "now": 0,
+        "options": {
+          "stockSize": 20,
+          "roundLimit": 0
+        }
+      },
+      "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "ready",
+            "step": 0
+          }
+        },
+        {
+          "advance": 3000,
+          "expect": {
+            "data.phase": "explain"
+          },
+          "expectPublic": {
+            "data.word": ""
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 2
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 3
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 4
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 5
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 6
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 7
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 8
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 9
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 10
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 11
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 12
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 13
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 14
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 15
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 16
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 17
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 18
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 19
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 20
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "guess",
+            "step": 21
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "ballot",
+            "step": 22
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "stop",
+            "step": 23
+          }
+        },
+        {
+          "actor": 1,
+          "command": {
+            "type": "stop",
+            "step": 24
+          },
+          "expect": {
+            "status": "finished"
+          }
+        }
+      ]
+    }
+  ]
+}

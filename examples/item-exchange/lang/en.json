@@ -1,0 +1,15 @@
+{
+  "meta.name": "Exchange",
+  "meta.description": "Offer to swap tokens. The other player can accept or decline.",
+  "mat": "Player {seat} mat",
+  "red": "Red token",
+  "blue": "Blue token",
+  "terms.red-blue": "Red token for blue token",
+  "terms.blue-red": "Blue token for red token",
+  "act.propose": "Offer exchange",
+  "act.accept": "Accept",
+  "act.decline": "Decline",
+  "event.propose": "Exchange offered",
+  "event.accept": "Exchange completed",
+  "event.decline": "Offer declined"
+}

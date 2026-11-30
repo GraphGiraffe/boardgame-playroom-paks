@@ -1,0 +1,1116 @@
+{
+  "fields": [
+    {
+      "key": "preset",
+      "label": {
+        "key": "mode.name"
+      },
+      "control": "slider",
+      "options": [
+        {
+          "value": "classic",
+          "label": {
+            "key": "mode.classic"
+          },
+          "preview": {
+            "kind": "teams",
+            "teamSizes": [
+              2,
+              2
+            ]
+          },
+          "description": {
+            "key": "mode.classic.detail"
+          }
+        },
+        {
+          "value": "all",
+          "label": {
+            "key": "mode.all"
+          },
+          "preview": {
+            "kind": "teams",
+            "teamSizes": [
+              4
+            ]
+          },
+          "description": {
+            "key": "mode.all.detail"
+          }
+        }
+      ],
+      "help": {
+        "key": "mode.help"
+      },
+      "presentation": "mode",
+      "kind": "preset",
+      "valueType": "string",
+      "default": "classic"
+    },
+    {
+      "key": "wordTheme",
+      "label": {
+        "key": "settings.wordTheme.label"
+      },
+      "default": "general,films,series,cartoons,science,it,space,art,sports,home,nature,boardGames,characters,other",
+      "control": "select",
+      "kind": "option",
+      "valueType": "string",
+      "help": {
+        "key": "settings.wordTheme.help"
+      },
+      "options": [
+        {
+          "value": "general",
+          "label": {
+            "key": "settings.wordTheme.general"
+          },
+          "counts": {
+            "easy": 500,
+            "medium": 500,
+            "hard": 500
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.general"
+          }
+        },
+        {
+          "value": "films",
+          "label": {
+            "key": "settings.wordTheme.films"
+          },
+          "counts": {
+            "easy": 66,
+            "medium": 106,
+            "hard": 28
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.films"
+          }
+        },
+        {
+          "value": "series",
+          "label": {
+            "key": "settings.wordTheme.series"
+          },
+          "counts": {
+            "easy": 64,
+            "medium": 109,
+            "hard": 27
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.series"
+          }
+        },
+        {
+          "value": "cartoons",
+          "label": {
+            "key": "settings.wordTheme.cartoons"
+          },
+          "counts": {
+            "easy": 70,
+            "medium": 100,
+            "hard": 30
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.cartoons"
+          }
+        },
+        {
+          "value": "science",
+          "label": {
+            "key": "settings.wordTheme.science"
+          },
+          "counts": {
+            "easy": 59,
+            "medium": 111,
+            "hard": 30
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.science"
+          }
+        },
+        {
+          "value": "it",
+          "label": {
+            "key": "settings.wordTheme.it"
+          },
+          "counts": {
+            "easy": 82,
+            "medium": 88,
+            "hard": 30
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.it"
+          }
+        },
+        {
+          "value": "space",
+          "label": {
+            "key": "settings.wordTheme.space"
+          },
+          "counts": {
+            "easy": 71,
+            "medium": 95,
+            "hard": 34
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.space"
+          }
+        },
+        {
+          "value": "art",
+          "label": {
+            "key": "settings.wordTheme.art"
+          },
+          "counts": {
+            "easy": 70,
+            "medium": 100,
+            "hard": 30
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.art"
+          }
+        },
+        {
+          "value": "sports",
+          "label": {
+            "key": "settings.wordTheme.sports"
+          },
+          "counts": {
+            "easy": 70,
+            "medium": 100,
+            "hard": 30
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.sports"
+          }
+        },
+        {
+          "value": "home",
+          "label": {
+            "key": "settings.wordTheme.home"
+          },
+          "counts": {
+            "easy": 105,
+            "medium": 65,
+            "hard": 30
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.home"
+          }
+        },
+        {
+          "value": "nature",
+          "label": {
+            "key": "settings.wordTheme.nature"
+          },
+          "counts": {
+            "easy": 105,
+            "medium": 65,
+            "hard": 30
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.nature"
+          }
+        },
+        {
+          "value": "boardGames",
+          "label": {
+            "key": "settings.wordTheme.boardGames"
+          },
+          "counts": {
+            "easy": 68,
+            "medium": 102,
+            "hard": 30
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.boardgames"
+          }
+        },
+        {
+          "value": "characters",
+          "label": {
+            "key": "settings.wordTheme.characters"
+          },
+          "counts": {
+            "easy": 88,
+            "medium": 77,
+            "hard": 35
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.characters"
+          }
+        },
+        {
+          "value": "other",
+          "label": {
+            "key": "settings.wordTheme.other"
+          },
+          "counts": {
+            "easy": 105,
+            "medium": 65,
+            "hard": 30
+          },
+          "description": {
+            "key": "settings.wordTheme.caption.other"
+          }
+        }
+      ],
+      "multiple": true,
+      "countBy": "difficulty",
+      "preview": {
+        "kind": "symbol",
+        "icon": "rules"
+      }
+    },
+    {
+      "key": "difficulty",
+      "label": {
+        "key": "settings.difficulty.label"
+      },
+      "default": "easy,medium",
+      "control": "select",
+      "options": [
+        {
+          "value": "easy",
+          "label": {
+            "key": "settings.difficulty.options.easy.label"
+          },
+          "description": {
+            "key": "settings.difficulty.caption.easy"
+          },
+          "preview": {
+            "icon": "difficulty-low"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "key": "settings.difficulty.options.medium.label"
+          },
+          "description": {
+            "key": "settings.difficulty.caption.medium"
+          },
+          "preview": {
+            "icon": "difficulty-medium"
+          }
+        },
+        {
+          "value": "hard",
+          "label": {
+            "key": "settings.difficulty.options.hard.label"
+          },
+          "description": {
+            "key": "settings.difficulty.caption.hard"
+          },
+          "preview": {
+            "icon": "difficulty-high"
+          }
+        }
+      ],
+      "kind": "option",
+      "valueType": "string",
+      "help": {
+        "key": "settings.difficulty.help"
+      },
+      "preview": {
+        "kind": "symbol",
+        "icon": "rules"
+      },
+      "multiple": true
+    },
+    {
+      "key": "cardsPerPlayer",
+      "label": {
+        "key": "setting.cardsPerPlayer"
+      },
+      "default": 10,
+      "kind": "option",
+      "valueType": "integer",
+      "control": "slider",
+      "options": [
+        {
+          "value": 5,
+          "label": "5",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 6,
+          "label": "6",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 7,
+          "label": "7",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 8,
+          "label": "8",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 9,
+          "label": "9",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 10,
+          "label": "10",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 11,
+          "label": "11",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 12,
+          "label": "12",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 13,
+          "label": "13",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 14,
+          "label": "14",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 15,
+          "label": "15",
+          "description": {
+            "key": "cardsPerPlayer.limit"
+          }
+        },
+        {
+          "value": 0,
+          "label": {
+            "key": "cardsPerPlayer.unlimited"
+          },
+          "description": {
+            "key": "cardsPerPlayer.allWords"
+          },
+          "preview": {
+            "icon": "infinity"
+          }
+        }
+      ],
+      "preview": {
+        "kind": "symbol",
+        "icon": "cards"
+      },
+      "help": {
+        "key": "settings.cardsPerPlayer.help"
+      }
+    },
+    {
+      "key": "roundLimit",
+      "label": {
+        "key": "setting.roundLimit"
+      },
+      "default": 0,
+      "kind": "option",
+      "valueType": "integer",
+      "control": "select",
+      "options": [
+        {
+          "value": 1,
+          "label": {
+            "key": "choice.roundLimit.0"
+          },
+          "description": {
+            "key": "settings.roundLimit.caption.1"
+          }
+        },
+        {
+          "value": 2,
+          "label": {
+            "key": "choice.roundLimit.1"
+          },
+          "description": {
+            "key": "settings.roundLimit.caption.2"
+          }
+        },
+        {
+          "value": 3,
+          "label": {
+            "key": "choice.roundLimit.2"
+          },
+          "description": {
+            "key": "settings.roundLimit.caption.3"
+          }
+        },
+        {
+          "value": 5,
+          "label": {
+            "key": "choice.roundLimit.3"
+          },
+          "description": {
+            "key": "settings.roundLimit.caption.5"
+          }
+        },
+        {
+          "value": 0,
+          "label": {
+            "key": "choice.roundLimit.4"
+          },
+          "description": {
+            "key": "settings.roundLimit.caption.0"
+          }
+        }
+      ],
+      "preview": {
+        "kind": "symbol",
+        "icon": "clock"
+      },
+      "help": {
+        "key": "settings.roundLimit.help"
+      }
+    },
+    {
+      "key": "durationSeconds",
+      "label": {
+        "key": "setting.durationSeconds"
+      },
+      "default": 60,
+      "kind": "option",
+      "valueType": "integer",
+      "control": "slider",
+      "options": [
+        {
+          "value": 30,
+          "label": {
+            "key": "timer.seconds.30"
+          },
+          "description": {
+            "key": "settings.durationSeconds.caption"
+          }
+        },
+        {
+          "value": 40,
+          "label": {
+            "key": "timer.seconds.40"
+          },
+          "description": {
+            "key": "settings.durationSeconds.caption"
+          }
+        },
+        {
+          "value": 50,
+          "label": {
+            "key": "timer.seconds.50"
+          },
+          "description": {
+            "key": "settings.durationSeconds.caption"
+          }
+        },
+        {
+          "value": 60,
+          "label": {
+            "key": "timer.seconds.60"
+          },
+          "description": {
+            "key": "settings.durationSeconds.caption"
+          }
+        },
+        {
+          "value": 70,
+          "label": {
+            "key": "timer.seconds.70"
+          },
+          "description": {
+            "key": "settings.durationSeconds.caption"
+          }
+        },
+        {
+          "value": 80,
+          "label": {
+            "key": "timer.seconds.80"
+          },
+          "description": {
+            "key": "settings.durationSeconds.caption"
+          }
+        },
+        {
+          "value": 90,
+          "label": {
+            "key": "timer.seconds.90"
+          },
+          "description": {
+            "key": "settings.durationSeconds.caption"
+          }
+        },
+        {
+          "value": 100,
+          "label": {
+            "key": "timer.seconds.100"
+          },
+          "description": {
+            "key": "settings.durationSeconds.caption"
+          }
+        },
+        {
+          "value": 110,
+          "label": {
+            "key": "timer.seconds.110"
+          },
+          "description": {
+            "key": "settings.durationSeconds.caption"
+          }
+        },
+        {
+          "value": 120,
+          "label": {
+            "key": "timer.seconds.120"
+          },
+          "description": {
+            "key": "settings.durationSeconds.caption"
+          }
+        }
+      ],
+      "preview": {
+        "kind": "symbol",
+        "icon": "clock"
+      },
+      "help": {
+        "key": "settings.durationSeconds.help"
+      }
+    },
+    {
+      "key": "overtimeSeconds",
+      "label": {
+        "key": "setting.overtimeSeconds"
+      },
+      "default": 5,
+      "kind": "option",
+      "valueType": "integer",
+      "control": "slider",
+      "options": [
+        {
+          "value": 0,
+          "label": {
+            "key": "timer.seconds.0"
+          },
+          "description": {
+            "key": "settings.overtimeSeconds.off"
+          },
+          "preview": {
+            "icon": "stop"
+          }
+        },
+        {
+          "value": 5,
+          "label": {
+            "key": "timer.seconds.5"
+          },
+          "description": {
+            "key": "settings.overtimeSeconds.caption"
+          }
+        },
+        {
+          "value": 10,
+          "label": {
+            "key": "timer.seconds.10"
+          },
+          "description": {
+            "key": "settings.overtimeSeconds.caption"
+          }
+        },
+        {
+          "value": 15,
+          "label": {
+            "key": "timer.seconds.15"
+          },
+          "description": {
+            "key": "settings.overtimeSeconds.caption"
+          }
+        },
+        {
+          "value": 20,
+          "label": {
+            "key": "timer.seconds.20"
+          },
+          "description": {
+            "key": "settings.overtimeSeconds.caption"
+          }
+        },
+        {
+          "value": 25,
+          "label": {
+            "key": "timer.seconds.25"
+          },
+          "description": {
+            "key": "settings.overtimeSeconds.caption"
+          }
+        },
+        {
+          "value": 30,
+          "label": {
+            "key": "timer.seconds.30"
+          },
+          "description": {
+            "key": "settings.overtimeSeconds.caption"
+          }
+        }
+      ],
+      "preview": {
+        "kind": "symbol",
+        "icon": "clock"
+      },
+      "help": {
+        "key": "settings.overtimeSeconds.help"
+      }
+    },
+    {
+      "key": "passLimit",
+      "label": {
+        "key": "setting.passLimit"
+      },
+      "default": 0,
+      "kind": "option",
+      "valueType": "integer",
+      "control": "select",
+      "options": [
+        {
+          "value": -1,
+          "label": {
+            "key": "choice.passLimit.0"
+          },
+          "description": {
+            "key": "settings.passLimit.caption.-1"
+          },
+          "preview": {
+            "icon": "stop"
+          }
+        },
+        {
+          "value": 1,
+          "label": {
+            "key": "choice.passLimit.1"
+          },
+          "description": {
+            "key": "settings.passLimit.caption.1"
+          },
+          "preview": {
+            "icon": "refresh"
+          }
+        },
+        {
+          "value": 3,
+          "label": {
+            "key": "choice.passLimit.2"
+          },
+          "description": {
+            "key": "settings.passLimit.caption.3"
+          },
+          "preview": {
+            "icon": "refresh"
+          }
+        },
+        {
+          "value": 0,
+          "label": {
+            "key": "choice.passLimit.3"
+          },
+          "description": {
+            "key": "settings.passLimit.caption.0"
+          },
+          "preview": {
+            "icon": "infinity"
+          }
+        }
+      ],
+      "preview": {
+        "kind": "symbol",
+        "icon": "refresh"
+      },
+      "help": {
+        "key": "settings.passLimit.help"
+      }
+    },
+    {
+      "key": "topicHint",
+      "label": {
+        "key": "setting.topicHint"
+      },
+      "default": true,
+      "kind": "option",
+      "valueType": "boolean",
+      "control": "select",
+      "options": [
+        {
+          "value": false,
+          "label": {
+            "key": "choice.topicHint.0"
+          },
+          "description": {
+            "key": "settings.topicHint.caption.false"
+          },
+          "preview": {
+            "icon": "eye-off"
+          }
+        },
+        {
+          "value": true,
+          "label": {
+            "key": "choice.topicHint.1"
+          },
+          "description": {
+            "key": "settings.topicHint.caption.true"
+          },
+          "preview": {
+            "icon": "rules"
+          }
+        }
+      ],
+      "preview": {
+        "kind": "symbol",
+        "icon": "eye"
+      },
+      "help": {
+        "key": "settings.topicHint.help"
+      }
+    },
+    {
+      "key": "lengthHint",
+      "label": {
+        "key": "setting.lengthHint"
+      },
+      "default": false,
+      "kind": "option",
+      "valueType": "boolean",
+      "control": "select",
+      "options": [
+        {
+          "value": false,
+          "label": {
+            "key": "choice.lengthHint.0"
+          },
+          "description": {
+            "key": "settings.lengthHint.caption.false"
+          },
+          "preview": {
+            "icon": "eye-off"
+          }
+        },
+        {
+          "value": true,
+          "label": {
+            "key": "choice.lengthHint.1"
+          },
+          "description": {
+            "key": "settings.lengthHint.caption.true"
+          },
+          "preview": {
+            "icon": "word-length"
+          }
+        }
+      ],
+      "preview": {
+        "kind": "symbol",
+        "icon": "eye"
+      },
+      "help": {
+        "key": "settings.lengthHint.help"
+      }
+    },
+    {
+      "key": "attribution",
+      "label": {
+        "key": "setting.attribution"
+      },
+      "default": false,
+      "kind": "option",
+      "valueType": "boolean",
+      "control": "select",
+      "options": [
+        {
+          "value": false,
+          "label": {
+            "key": "choice.attribution.0"
+          },
+          "description": {
+            "key": "settings.attribution.caption.false"
+          },
+          "preview": {
+            "icon": "teams"
+          }
+        },
+        {
+          "value": true,
+          "label": {
+            "key": "choice.attribution.1"
+          },
+          "description": {
+            "key": "settings.attribution.caption.true"
+          },
+          "preview": {
+            "icon": "player"
+          }
+        }
+      ],
+      "preview": {
+        "kind": "symbol",
+        "icon": "player"
+      },
+      "help": {
+        "key": "settings.attribution.help"
+      }
+    },
+    {
+      "key": "themeMode",
+      "kind": "option",
+      "valueType": "string",
+      "control": "select",
+      "default": "card",
+      "label": {
+        "key": "themeMode"
+      },
+      "help": {
+        "key": "themeMode.help"
+      },
+      "preview": {
+        "kind": "symbol",
+        "icon": "rules"
+      },
+      "options": [
+        {
+          "value": "card",
+          "label": {
+            "key": "themeMode.card"
+          },
+          "description": {
+            "key": "themeMode.card.detail"
+          },
+          "preview": {
+            "icon": "cards"
+          }
+        },
+        {
+          "value": "turn",
+          "label": {
+            "key": "themeMode.turn"
+          },
+          "description": {
+            "key": "themeMode.turn.detail"
+          },
+          "preview": {
+            "icon": "rules"
+          }
+        }
+      ],
+      "visibleWhen": {
+        "cardsPerPlayer": "0"
+      }
+    },
+    {
+      "key": "themeChanges",
+      "inactiveWhen": {
+        "wordTheme": {
+          "count": 1
+        }
+      },
+      "inactivePresentation": {
+        "preview": {
+          "kind": "symbol",
+          "icon": "lock"
+        },
+        "description": {
+          "key": "settings.themeChanges.singleTheme"
+        },
+        "value": 0
+      },
+      "label": {
+        "key": "settings.themeChanges.label"
+      },
+      "default": 0,
+      "control": "select",
+      "kind": "option",
+      "valueType": "integer",
+      "help": {
+        "key": "settings.themeChanges.help"
+      },
+      "preview": {
+        "kind": "symbol",
+        "icon": "rules"
+      },
+      "options": [
+        {
+          "value": 0,
+          "label": {
+            "key": "settings.themeChanges.0"
+          },
+          "preview": {
+            "icon": "lock"
+          },
+          "description": {
+            "key": "settings.themeChanges.caption.0"
+          }
+        },
+        {
+          "value": 1,
+          "label": {
+            "key": "settings.themeChanges.1"
+          },
+          "preview": {
+            "icon": "rules"
+          },
+          "description": {
+            "key": "settings.themeChanges.caption.1"
+          }
+        },
+        {
+          "value": 3,
+          "label": {
+            "key": "settings.themeChanges.3"
+          },
+          "preview": {
+            "icon": "rules"
+          },
+          "description": {
+            "key": "settings.themeChanges.caption.3"
+          }
+        },
+        {
+          "value": 5,
+          "label": {
+            "key": "settings.themeChanges.5"
+          },
+          "preview": {
+            "icon": "rules"
+          },
+          "description": {
+            "key": "settings.themeChanges.caption.5"
+          }
+        },
+        {
+          "value": 10,
+          "label": {
+            "key": "settings.themeChanges.10"
+          },
+          "preview": {
+            "icon": "rules"
+          },
+          "description": {
+            "key": "settings.themeChanges.caption.10"
+          }
+        },
+        {
+          "value": -1,
+          "label": {
+            "key": "settings.themeChanges.-1"
+          },
+          "preview": {
+            "icon": "infinity"
+          },
+          "description": {
+            "key": "settings.themeChanges.caption.-1"
+          }
+        }
+      ],
+      "visibleWhen": {
+        "themeMode": "turn",
+        "cardsPerPlayer": "0"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "words",
+      "label": {
+        "key": "group.words"
+      },
+      "fields": [
+        "wordTheme",
+        "difficulty",
+        "cardsPerPlayer"
+      ]
+    },
+    {
+      "id": "categories",
+      "label": {
+        "key": "group.categories"
+      },
+      "fields": [
+        "themeMode",
+        "themeChanges"
+      ]
+    },
+    {
+      "id": "rounds",
+      "label": {
+        "key": "group.rounds"
+      },
+      "fields": [
+        "roundLimit"
+      ]
+    },
+    {
+      "id": "timers",
+      "label": {
+        "key": "group.timers"
+      },
+      "fields": [
+        "durationSeconds",
+        "overtimeSeconds"
+      ]
+    },
+    {
+      "id": "hints",
+      "label": {
+        "key": "group.hints"
+      },
+      "fields": [
+        "topicHint",
+        "lengthHint"
+      ]
+    },
+    {
+      "id": "score",
+      "label": {
+        "key": "group.score"
+      },
+      "fields": [
+        "passLimit",
+        "attribution"
+      ]
+    }
+  ],
+  "standardGroups": {
+    "order": [
+      "firstPlayerMode",
+      "seatOrder"
+    ],
+    "parameters": [
+      "preset"
+    ],
+    "ending": [
+      "seriesFormat"
+    ]
+  }
+}

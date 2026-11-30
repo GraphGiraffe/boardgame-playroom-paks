@@ -1,0 +1,69 @@
+{
+  "fields": [
+    {
+      "key": "recallMs",
+      "label": {
+        "key": "settings.recall.label"
+      },
+      "default": 1500,
+      "kind": "option",
+      "valueType": "integer",
+      "control": "slider",
+      "options": [
+        {
+          "value": 1000,
+          "label": {
+            "key": "settings.recall.1000"
+          },
+          "description": {
+            "key": "settings.recall.description"
+          }
+        },
+        {
+          "value": 1500,
+          "label": {
+            "key": "settings.recall.1500"
+          },
+          "description": {
+            "key": "settings.recall.description"
+          }
+        },
+        {
+          "value": 2500,
+          "label": {
+            "key": "settings.recall.2500"
+          },
+          "description": {
+            "key": "settings.recall.description"
+          }
+        }
+      ],
+      "preview": {
+        "kind": "symbol",
+        "icon": "clock"
+      },
+      "help": {
+        "key": "settings.recall.help"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "timers",
+      "label": {
+        "key": "settings.group.timers"
+      },
+      "fields": [
+        "recallMs"
+      ]
+    }
+  ],
+  "standardGroups": {
+    "order": [
+      "firstPlayerMode",
+      "seatOrder"
+    ],
+    "parameters": [],
+    "ending": []
+  }
+}

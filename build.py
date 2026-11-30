@@ -10,10 +10,13 @@ from pathlib import Path, PurePosixPath
 import re
 import zipfile
 
+from runpy import run_path
+
 
 ROOT = Path(__file__).resolve().parent
+findings = run_path(str(ROOT / "tooling/authoring.py"))["findings"]
 
-# Both repositories execute the same pinned compiler; plugins are trusted code.
+# Both repositories use the same pinned read-only compiler; isolated guest code is data.
 _compiler_path = ROOT / "shared/pack_compiler.py"
 _compiler = {"__file__": str(_compiler_path)}
 exec(compile(_compiler_path.read_text(encoding="utf-8"), str(_compiler_path), "exec"), _compiler)
@@ -31,11 +34,12 @@ pack_files = _compiler['pack_files']
 bundle_source_modules = _compiler['bundle_source_modules']
 build_pack = _compiler['build_pack']
 MAX_PACK_BYTES = _compiler['MAX_PACK_BYTES']
+TARGET_PACK_BYTES = _compiler['TARGET_PACK_BYTES']
 MAX_PACK_FILES = _compiler['MAX_PACK_FILES']
 TEXT_EXTENSIONS = _compiler['TEXT_EXTENSIONS']
 ENTRY_POINTS = _compiler['ENTRY_POINTS']
 SEMVER = _compiler['SEMVER']
-VERSION = "0.9.0"
+VERSION = "0.10.0"
 
 
 def compatibility_manifest(manifest):
@@ -56,20 +60,25 @@ def write_zip(destination, items):
             archive.writestr(info, content)
 
 
+def notice_files():
+    return [*(ROOT / name for name in ("LICENSE", "LICENSING.md", "COPYRIGHT")),
+            *sorted((ROOT / "LICENSES").glob("*.txt"))]
+
+
 def source_files(packs):
-    result = {ROOT / "build.py", ROOT / "build.sh"}
+    result = {ROOT / "build.py", ROOT / "build.sh", ROOT / "tooling/authoring.py", *notice_files()}
     for name in ("README.md", ".gitignore", ".gitattributes", ".nvmrc", "AGENTS.md", "CONTRIBUTING.md", "CHANGELOG.md"):
         if (ROOT / name).is_file():
             result.add(ROOT / name)
-    for pattern in ("docs/**/*.md", "docs/design/**/*.jpg", "docs/design/**/*.png", "scripts/*.py", "scripts/codex/*.sh", ".github/workflows/*.yml", ".github/workflows/*.yaml", "tests/*.cjs"):
+    for pattern in ("docs/**/*.md", "docs/design/**/*.jpg", "docs/design/**/*.png", "docs/design/**/*.svg", "scripts/*.py", "scripts/*.cjs", "scripts/codex/*.sh", ".github/workflows/*.yml", ".github/workflows/*.yaml", "tests/*.cjs", "tests/*.py"):
         result.update(ROOT.glob(pattern))
     # Ship runnable authoring examples in the source archive without adding
     # them to the installable game collection.
-    result.update(path for path in (ROOT / "examples").rglob("*") if path.is_file())
+    result.update(path for folder in ("examples", "sdk") for path in (ROOT / folder).rglob("*") if path.is_file() and "__pycache__" not in path.parts)
     result.update(path for path in (ROOT / "shared").rglob("*") if path.is_file() and "__pycache__" not in path.parts)
     for pack in packs:
         manifest = read_manifest(pack)
-        result.update(pack_files(pack, manifest))
+        result.update(path for path in pack.rglob("*") if path.is_file() and "__pycache__" not in path.parts)
         result.update(pack / name for name in ("manifest.json", "manifest.js"))
     for path in sorted(result):
         if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(ROOT):
@@ -77,30 +86,72 @@ def source_files(packs):
         yield path
 
 
+def previous_pack_outputs(output, current_names):
+    """Only prune earlier pack bytes owned by this output directory."""
+    checksums = output / "SHA256SUMS"
+    if not checksums.is_file():
+        return []
+    obsolete = []
+    for line in checksums.read_text(encoding="ascii").splitlines():
+        match = re.fullmatch(r"([a-f0-9]{64})  ([A-Za-z0-9_.+-]+\.playroom-pack\.json)", line)
+        if not match:
+            continue
+        digest, name = match.groups()
+        file = output / name
+        if (name not in current_names and not file.is_symlink() and file.is_file()
+                and file.stat().st_size <= MAX_PACK_BYTES and hashlib.sha256(file.read_bytes()).hexdigest() == digest):
+            obsolete.append(file)
+    return obsolete
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "dist", help="Каталог результата (по умолчанию: dist/ рядом со скриптом)")
     parser.add_argument("--include-examples", action="store_true", help="Дополнительно собрать учебные примеры из examples/")
+    parser.add_argument("--include-sdk-examples", action="store_true", help="Дополнительно собрать изолированные SDK-примеры из sdk/examples/")
     args = parser.parse_args()
     packs = sorted(path.parent for path in (ROOT / "packs").glob("*/manifest.json"))
     if not packs:
         parser.error("В packs/ не найдено manifest.json")
+    for pack in packs:
+        # Published games must declare catalog tags. The compiler checks IDs,
+        # uniqueness and a game type within the three-tag limit.
+        if not read_manifest(pack).get("tags"):
+            parser.error(f"{pack.name}: укажите вид игры и до двух механик в manifest.json (tags)")
     if args.include_examples:
         packs += sorted(path.parent for path in (ROOT / "examples").glob("*/manifest.json"))
+    if args.include_sdk_examples:
+        packs += sorted(path.parent for path in (ROOT / "sdk/examples").glob("*/manifest.json"))
     bundles = [build_pack(pack) for pack in packs]
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
+    current_names = {f"{bundle['manifest']['id']}-{bundle['manifest']['version']}.playroom-pack.json"
+                     for bundle in bundles}
     artifacts = []
     for pack, bundle in zip(packs, bundles):
+        for row in findings(bundle["manifest"]):
+            print(f"Author review: {pack.name} / {row['field']} / {row['missing']}")
         wrapper = compatibility_manifest(bundle["manifest"])
         target = pack / "manifest.js"
         if not target.is_file() or target.read_text(encoding="utf-8") != wrapper:
             target.write_text(wrapper, encoding="utf-8")
         destination = output / f"{bundle['manifest']['id']}-{bundle['manifest']['version']}.playroom-pack.json"
-        destination.write_text(json_text(bundle), encoding="utf-8")
+        payload = json_text(bundle)
+        size = len(payload.encode("utf-8"))
+        if size > TARGET_PACK_BYTES:
+            print(f"Warning: {bundle['manifest']['id']}: {size} bytes exceeds the {TARGET_PACK_BYTES}-byte pack target")
+        destination.write_text(payload, encoding="utf-8")
         artifacts.append(destination)
     collection = output / f"playroom-paks-{VERSION}.zip"
-    write_zip(collection, [(path.name, path.read_bytes()) for path in artifacts])
+    # Archives keep the applicable notices with their contents.
+    notices = [(path.relative_to(ROOT).as_posix(), path.read_bytes()) for path in notice_files()]
+    collection_notices = [
+        (path.relative_to(ROOT).as_posix(), path.read_bytes())
+        for pack in packs
+        for name in ("LICENSE", "LICENSING.md", "COPYRIGHT")
+        if (path := pack / name).is_file()
+    ]
+    write_zip(collection, [*notices, *collection_notices, *((path.name, path.read_bytes()) for path in artifacts)])
     source = output / "playroom-paks-source.zip"
     write_zip(source, [("playroom-paks/" + path.relative_to(ROOT).as_posix(), path.read_bytes()) for path in source_files(packs)])
     artifacts.extend([collection, source])
@@ -109,16 +160,21 @@ def main():
     source_art = {manifest.parent / item["source"] for manifest in asset_manifests
                   for item in json.loads(manifest.read_text(encoding="utf-8")).get("items", [])
                   if item.get("source")}
-    asset_sources = sorted(path for folder in ("assets", "components", "templates", "sounds", "locales", "domain", "asset-packs")
+    asset_sources = sorted(path for folder in ("assets", "components", "templates", "sounds", "locales", "domain", "presentation", "asset-packs")
                            for path in (ROOT / "shared" / folder).rglob("*") if path.is_file() and path not in source_art)
     asset_archive = output / f"playroom-shared-assets-{VERSION}.zip"
-    write_zip(asset_archive, [(path.relative_to(ROOT / "shared").as_posix(), path.read_bytes()) for path in asset_sources])
+    write_zip(asset_archive, [*notices, *((path.relative_to(ROOT / "shared").as_posix(), path.read_bytes()) for path in asset_sources)])
     artifacts.append(asset_archive)
     for manifest_path in asset_manifests:
         spec = json.loads(manifest_path.read_text(encoding="utf-8"))
         archive = output / f"playroom-assets-{spec['id']}-{spec['version']}.zip"
-        write_zip(archive, [(path.relative_to(manifest_path.parent).as_posix(), path.read_bytes()) for path in sorted(manifest_path.parent.rglob("*")) if path.is_file() and path not in source_art])
+        entries = [(path.relative_to(manifest_path.parent).as_posix(), path.read_bytes())
+                   for path in sorted(manifest_path.parent.rglob("*")) if path.is_file() and path not in source_art]
+        bundled_names = {name for name, _ in entries}
+        write_zip(archive, [*entries, *((name, data) for name, data in notices if name not in bundled_names)])
         artifacts.append(archive)
+    for path in previous_pack_outputs(output, current_names):
+        path.unlink()
     checksums = output / "SHA256SUMS"
     checksums.write_text("".join(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n" for path in sorted(artifacts)), encoding="ascii")
     print(f"Паки: {len(bundles)} файлов *.playroom-pack.json в {output}")

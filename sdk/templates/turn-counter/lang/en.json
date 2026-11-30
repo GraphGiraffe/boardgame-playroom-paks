@@ -1,0 +1,16 @@
+{
+  "meta.name": "Counter __PACK_ID__",
+  "meta.description": "A minimal standalone pack example.",
+  "preset.label": "Mode",
+  "preset.classic": "Classic",
+  "settings.target.label": "Target",
+  "settings.target.help": "The first player to reach the selected target wins.",
+  "groups.end.label": "End of game",
+  "rules.goal": "Take turns increasing the counter. Reach the selected target to win.",
+  "actions.increment": "+1",
+  "events.incremented": "Counter increased",
+  "release.current": "Initial example version.",
+  "rules.turn": "Turn",
+  "rules.play": "On your turn press +1. Play continues in seat order.",
+  "rules.win": "The player who brings the shared count to the selected target wins."
+}

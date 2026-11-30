@@ -1,0 +1,430 @@
+{
+  "contractVersion": 1,
+  "scenarios": [
+    {
+      "id": "second-break-resets-source",
+      "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "reveal",
+            "index": 0
+          },
+          "reject": "ACTION_UNAVAILABLE"
+        },
+        {
+          "advance": 1649,
+          "expect": {
+            "data.phase": "turn-intro"
+          }
+        },
+        {
+          "advance": 1650,
+          "expect": {
+            "data.phase": "play"
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "bank"
+          },
+          "reject": "ACTION_UNAVAILABLE"
+        },
+        {
+          "actor": 1,
+          "command": {
+            "type": "reveal",
+            "index": 10
+          },
+          "reject": "ACTION_UNAVAILABLE"
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "reveal",
+            "index": 10
+          },
+          "expect": {
+            "data.phase": "break",
+            "data.deadline": 2850
+          }
+        },
+        {
+          "advance": 2849,
+          "expect": {
+            "data.phase": "break",
+            "turn": 0
+          }
+        },
+        {
+          "advance": 2850,
+          "expect": {
+            "data.phase": "break-recall",
+            "turn": 0,
+            "data.open.0": 10
+          }
+        },
+        {
+          "advance": 4349,
+          "expect": {
+            "data.phase": "break-recall",
+            "turn": 0
+          }
+        },
+        {
+          "advance": 4350,
+          "expect": {
+            "data.phase": "closing",
+            "turn": 0
+          }
+        },
+        {
+          "advance": 4650,
+          "expect": {
+            "data.phase": "tune",
+            "turn": 1,
+            "data.breaks": 1,
+            "data.unstable": "water"
+          }
+        },
+        {
+          "advance": 5110,
+          "expect": {
+            "data.phase": "turn-intro",
+            "data.deadline": 6760
+          }
+        },
+        {
+          "actor": 1,
+          "command": {
+            "type": "reveal",
+            "index": 0
+          },
+          "reject": "ACTION_UNAVAILABLE"
+        },
+        {
+          "advance": 6760,
+          "expect": {
+            "data.phase": "play",
+            "turn": 1
+          }
+        },
+        {
+          "actor": 1,
+          "command": {
+            "type": "reveal",
+            "index": 10
+          },
+          "expect": {
+            "data.phase": "break"
+          }
+        },
+        {
+          "advance": 7960,
+          "expect": {
+            "data.phase": "break-recall",
+            "turn": 1
+          }
+        },
+        {
+          "advance": 9460,
+          "expect": {
+            "data.phase": "closing",
+            "turn": 1
+          }
+        },
+        {
+          "advance": 9760,
+          "expect": {
+            "data.phase": "tune",
+            "turn": 0,
+            "data.breaks": 0
+          }
+        },
+        {
+          "advance": 10220,
+          "expect": {
+            "data.phase": "turn-intro",
+            "data.deadline": 11870
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "reveal",
+            "index": 0
+          },
+          "reject": "ACTION_UNAVAILABLE"
+        },
+        {
+          "advance": 11870,
+          "expect": {
+            "data.phase": "play",
+            "turn": 0,
+            "data.scores.0": 0,
+            "data.scores.1": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "neutral-lock-and-pair-cancellation",
+      "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "reveal",
+            "index": 0
+          },
+          "reject": "ACTION_UNAVAILABLE"
+        },
+        {
+          "advance": 1649,
+          "expect": {
+            "data.phase": "turn-intro"
+          }
+        },
+        {
+          "advance": 1650,
+          "expect": {
+            "data.phase": "play"
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "reveal",
+            "index": 0
+          },
+          "expect": {
+            "data.phase": "reveal"
+          }
+        },
+        {
+          "advance": 1950,
+          "expect": {
+            "data.phase": "play"
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "bank"
+          },
+          "reject": "ACTION_UNAVAILABLE"
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "reveal",
+            "index": 3
+          }
+        },
+        {
+          "advance": 2250,
+          "expect": {
+            "data.phase": "play"
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "reveal",
+            "index": 5
+          }
+        },
+        {
+          "advance": 2550,
+          "expect": {
+            "data.phase": "play"
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "reveal",
+            "index": 11
+          }
+        },
+        {
+          "advance": 2850,
+          "expect": {
+            "data.phase": "play"
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "bank"
+          },
+          "expect": {
+            "data.phase": "bank",
+            "data.scores.0": 0
+          }
+        },
+        {
+          "advance": 4049,
+          "expect": {
+            "data.phase": "bank",
+            "turn": 0
+          }
+        },
+        {
+          "advance": 4050,
+          "expect": {
+            "data.phase": "bank-recall",
+            "turn": 0,
+            "data.scores.0": 0,
+            "data.open.0": 0
+          }
+        },
+        {
+          "advance": 5550,
+          "expect": {
+            "data.phase": "collect",
+            "turn": 0,
+            "data.scores.0": 0
+          }
+        },
+        {
+          "advance": 6769,
+          "expect": {
+            "data.phase": "collect",
+            "turn": 0
+          }
+        },
+        {
+          "advance": 6770,
+          "expect": {
+            "data.phase": "refill",
+            "turn": 0,
+            "data.scores.0": 1,
+            "data.board.0": "earth"
+          }
+        },
+        {
+          "advance": 7310,
+          "expect": {
+            "data.phase": "tune",
+            "turn": 1
+          }
+        },
+        {
+          "advance": 7770,
+          "expect": {
+            "data.phase": "turn-intro",
+            "data.deadline": 9420
+          }
+        },
+        {
+          "actor": 1,
+          "command": {
+            "type": "reveal",
+            "index": 0
+          },
+          "reject": "ACTION_UNAVAILABLE"
+        },
+        {
+          "advance": 9420,
+          "expect": {
+            "data.phase": "play",
+            "turn": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "long-recall-option",
+      "options": {
+        "options": {
+          "recallMs": 2500
+        }
+      },
+      "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "reveal",
+            "index": 0
+          },
+          "reject": "ACTION_UNAVAILABLE"
+        },
+        {
+          "advance": 1649,
+          "expect": {
+            "data.phase": "turn-intro"
+          }
+        },
+        {
+          "advance": 1650,
+          "expect": {
+            "data.phase": "play"
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "reveal",
+            "index": 10
+          },
+          "expect": {
+            "data.phase": "break",
+            "data.deadline": 2850
+          }
+        },
+        {
+          "advance": 2850,
+          "expect": {
+            "data.phase": "break-recall",
+            "turn": 0
+          }
+        },
+        {
+          "advance": 5349,
+          "expect": {
+            "data.phase": "break-recall",
+            "turn": 0
+          }
+        },
+        {
+          "advance": 5350,
+          "expect": {
+            "data.phase": "closing",
+            "turn": 0
+          }
+        },
+        {
+          "advance": 5650,
+          "expect": {
+            "data.phase": "tune",
+            "turn": 1,
+            "data.breaks": 1
+          }
+        },
+        {
+          "advance": 6110,
+          "expect": {
+            "data.phase": "turn-intro",
+            "data.deadline": 7760
+          }
+        },
+        {
+          "actor": 1,
+          "command": {
+            "type": "reveal",
+            "index": 0
+          },
+          "reject": "ACTION_UNAVAILABLE"
+        },
+        {
+          "advance": 7760,
+          "expect": {
+            "data.phase": "play",
+            "turn": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "tags": ["board"],
+  "id": "__PACK_ID__",
+  "version": "0.1.0",
+  "engineApi": 4,
+  "viewApi": 3,
+  "stateVersion": 1,
+  "sourceModules": {
+    "rules": [
+      "domain/game.js"
+    ],
+    "view": [
+      "presentation/scene.js",
+      "presentation/rule-illustrations.js"
+    ],
+    "locales": {
+      "ru": [
+        "lang/ru.json"
+      ],
+      "en": [
+        "lang/en.json"
+      ]
+    }
+  },
+  "name": {
+    "key": "meta.name"
+  },
+  "execution": "isolated-v1",
+  "sdkFeatures": [
+    "isolated-execution-v1",
+    "parameter-groups-v1"
+  ],
+  "rules": "rules.js",
+  "view": "view.js",
+  "styles": "styles.css",
+  "tagline": {
+    "key": "meta.description"
+  },
+  "releases": [
+    {
+      "version": "0.1.0",
+      "changes": [
+        {
+          "key": "release.current"
+        }
+      ]
+    }
+  ],
+  "defaultLanguage": "ru",
+  "settings": {
+    "fields": [],
+    "groups": [],
+    "standardGroups": {
+      "order": [],
+      "parameters": [],
+      "ending": []
+    }
+  }
+}

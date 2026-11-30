@@ -1,0 +1,29 @@
+{
+  "contractVersion": 1,
+  "eventInputs": "facts",
+  "rules": [
+    "domain/game.js",
+    "rules.js"
+  ],
+  "presentation": [
+    "shared/presentation/asset.js",
+    "shared/presentation/tile-asset.js",
+    "presentation/scene.js"
+  ],
+  "helpers": [],
+  "options": {
+    "playerCount": 2,
+    "firstPlayer": 0,
+    "rng": 1,
+    "preset": "easy"
+  },
+  "origin": {
+    "operation": "adopt",
+    "previousVersion": "0.4.0",
+    "sourceManifestSHA256": "4022aa996be5ef11784739caa477e4b0636c6dbc32480f396cd9bd6db9dead8e"
+  },
+  "support": [
+    "presentation/tutorial.js",
+    "presentation/rule-illustrations.js"
+  ]
+}
