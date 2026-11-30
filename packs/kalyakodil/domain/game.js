@@ -161,7 +161,7 @@ const definition={
  if(!(d.settings.singleDeviceVoting??d.settings.sharedDevice)&&!d.stopRequested&&d.voteDeadline>0&&!(d.stopAgainst||[]).includes(actor))out.push({command:command(p,actor,'vote-no'),visibility:/** @type {'public'} */('public')});
  if(canChangePrompt(d,actor))out.push({command:command(p,actor,'change-word'),visibility:/** @type {'private'} */('private')});
  if(canChangePrompt(d,actor,true))out.push({command:command(p,actor,'change-theme'),visibility:/** @type {'private'} */('private')});
- if(d.phase==='tools'&&actor===d.artist)out.push({command:command(p,actor,'finish-tools'),visibility:/** @type {'private'} */('private')});
+ if(d.phase==='tools'&&actor===d.artist)for(const type of ['finish-tools','defer-tools'])out.push({command:command(p,actor,type),visibility:/** @type {'private'} */('private')});
  if(d.phase==='prepare'&&actor===d.artist)out.push({command:command(p,actor,'begin-drawing'),visibility:/** @type {'private'} */('private')});
  if(oral(d)&&d.phase==='drawing'&&actor===d.artist)out.push({command:command(p,actor,d.promptVisible?'hide-word':'peek-word'),visibility:/** @type {'private'} */('private')});
  if(canGiveUp(d,actor))out.push({command:command(p,actor,'give-up'),visibility:/** @type {'private'} */('private')});
@@ -198,9 +198,9 @@ const definition={
   d.phase='prepare';d.deadline=phaseDeadline(d,now,d.settings.preparationSeconds??preparationSeconds);d.drawingStart=d.deadline;
   d.operations=[];d.guesses=[];d.attempts=players(p.playerCount).map(()=>0);
  }
- else if(c.type==='finish-tools'){
+ else if(c.type==='finish-tools'||c.type==='defer-tools'){
   if(d.phase!=='tools'||actor!==d.artist)throw Error('KALY_ARTIST');
-  d.trainedArtists=[...(d.trainedArtists||[]),actor];
+  if(c.type==='finish-tools')d.trainedArtists=[...(d.trainedArtists||[]),actor];
   d.phase='prepare';d.deadline=phaseDeadline(d,now,d.settings.preparationSeconds??preparationSeconds);
   d.drawingStart=d.deadline;
  }

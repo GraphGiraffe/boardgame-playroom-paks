@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["mage-brawl"] = {
   "id": "mage-brawl",
-  "version": "0.3.8-preview.13",
+  "version": "0.3.8",
   "name": {
     "key": "mage-brawl.meta.name"
   },
@@ -485,16 +485,7 @@
       ]
     }
   },
-  "releases": [
-    {
-      "version": "0.3.8-preview.13",
-      "changes": [
-        {
-          "key": "mode.release"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "parameter-card-shape-v1",
     "local-input-v1",

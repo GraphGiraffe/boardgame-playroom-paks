@@ -22,7 +22,7 @@
  ]};
  const rules=sections.map(s=>[s.title,...s.paragraphs].join('\n'));
  root.PlayroomPackPresentation={
-  metadata:{cover:{kind:'asset',id:'assets/cover.webp'},scoreLabel:text('points'),name:text('hat.name'),description:text('hat.description'),presets:[{id:'classic',label:text('mode.classic')},{id:'all',label:text('mode.all')}],rules,rulebook:{brief,sections}},
+  metadata:{cover:{kind:'asset',id:'assets/cover.webp'},scoreLabel:text('points'),name:text('hat.name'),description:text('hat.description'),presets:[{id:'classic',label:text('mode.classic')},{id:'all',label:text('mode.all')}],rules,rulebook:{intro:{"sections":[{"paragraphs":[{"key":"book.intro.flavor"}],"figures":[{"id":"table-overview","role":"diagram","caption":{"key":"book.intro.table"}}]}]},brief,sections}},
   action(c){return text(c.type==='ballot'?'stop':c.type);},
   event(){return {message:text('changed'),sound:null};},
   metric(){return text('points');},
@@ -38,7 +38,7 @@
     const metrics=[{id:'points',kind:'points',value:d.scores[team],label:text('teamPoints'),color,resultUsage:true}];
     if(d.assign)metrics.push({id:'personal',kind:'points',value:d.personalScores[player],label:text('personalPoints'),resultUsage:true});
     return {player,...(d.singleTeam?{}:{team:{id,label:text('team.'+id),color,colorRole:'team.'+id}}),metrics};
-   }),clock:{deadline:d.deadline,startedAt:d.startedAt,phase:d.phase,label:text(d.phase),gameplay:d.phase==='explain',player:p.turn},
+   }),clock:{deadline:d.deadline,startedAt:d.startedAt,phase:d.phase,label:text(d.phase),purpose:d.phase==='explain'?'gameplay':d.phase==='overtime'?'overtime':'reaction',progress:'phase',gameplay:d.phase==='explain',player:p.turn},
    wordCards:{prepared:d.prepared?{word:d.prepared.word,topic:text('settings.wordTheme.'+d.prepared.theme),afterSkip:d.prepared.afterSkip}:null,observing:p.viewer!==p.turn,phase:d.phase,phaseLabel:text(d.phase),word:d.word,back:text('closed'),topic:d.theme?text('settings.wordTheme.'+d.theme):'',lengths:d.lengths,cardTopic:d.cardTheme?text('settings.wordTheme.'+d.cardTheme):'',plays:d.log.map(row=>({...row,topic:row.theme?text('settings.wordTheme.'+row.theme):''})),round:d.round,turn:d.turnId,stockCount:d.stockCount,remaining:d.remaining,team:d.team,teams:d.teams,scores:d.scores,assign:d.assign,voter:d.voter,votes:d.votes,options:options.filter(row=>!secondary(row))}};
   }
  };

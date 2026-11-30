@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["pexeso"] = {
   "id": "pexeso",
-  "version": "0.4.7-preview.8",
+  "version": "0.4.7",
   "name": {
     "key": "pexeso.meta.name"
   },
@@ -172,7 +172,8 @@
   ],
   "sharedDomain": [
     "standard-deck",
-    "tile-visibility"
+    "tile-visibility",
+    "card-memory"
   ],
   "sourceModules": {
     "rules": [
@@ -205,16 +206,7 @@
   "defaultSkins": {
     "character-face": "minimal"
   },
-  "releases": [
-    {
-      "version": "0.4.7-preview.8",
-      "changes": [
-        {
-          "key": "release.gameplay-rule-examples"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "parameter-stock-back-v1",
     "local-input-v1",

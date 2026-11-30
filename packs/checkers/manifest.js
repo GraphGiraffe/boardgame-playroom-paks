@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["checkers"] = {
   "id": "checkers",
-  "version": "0.6.5-preview.7",
+  "version": "0.6.5",
   "category": "board",
   "tagline": {
     "key": "manifest.tagline"
@@ -62,16 +62,7 @@
     "checker",
     "board"
   ],
-  "releases": [
-    {
-      "version": "0.6.5-preview.7",
-      "changes": [
-        {
-          "key": "release.rulebook-review"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "local-input-v1",
     "turn-order-v1",

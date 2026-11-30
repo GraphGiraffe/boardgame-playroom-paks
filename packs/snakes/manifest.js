@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["snakes"] = {
   "id": "snakes",
-  "version": "0.6.6-preview.9",
+  "version": "0.6.6",
   "category": "board",
   "tagline": {
     "key": "manifest.tagline"
@@ -248,16 +248,7 @@
   "skinFamilies": [
     "die"
   ],
-  "releases": [
-    {
-      "version": "0.6.6-preview.9",
-      "changes": [
-        {
-          "key": "release.rule-art-parity"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "local-input-v1",
     "turn-order-v1",

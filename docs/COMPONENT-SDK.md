@@ -404,6 +404,12 @@ The tutorial factory result exposes `goals: [{id, text, revision}]` as the full 
 
 For a typed input lesson, set `step.input` to the command type declared by the pack's `inputs()`. The host binds the authorized template to the canvas or text editor. A draft stroke or text edit completes no goal. The host records the goal only after it accepts the submitted command. Use `concurrent:true` for inputs available outside the viewer's turn. Keep `actions:[type]` as a fallback so older hosts without input bindings defer the lesson.
 
+### Пояснение события у игрового объекта
+
+Передайте `scene.explanations` с устойчивыми `id`, локализованным `text` и семантическим `anchor`. Текущие якоря — `unstable`, `shrink`, `swap` и `player`. Для `player` передайте публичный индекс. Хост показывает курсор с лампочкой после крупного показа, когда цель доступна, и не засчитывает учебное действие. Используйте видимый факт, например первый срыв, изменение общего счётчика или расходуемый ресурс. Не передавайте DOM-селекторы, приватные черновики и скрытые значения.
+
+Обычные интерактивные подсказки через две секунды уступают место следующей доступной подсказке. Пропуск откладывает показ до следующего хода. Освоение фиксируется после выполненного действия. Примеры: [Разлом](../packs/unstable-rift/), [Потасовка](../packs/mage-brawl/) и [Змеи и лестницы](../packs/snakes/).
+
 ### Независимые фрагменты кадров (preview.16)
 
 Обычные `data-dom-key` и `data-entity` обозначают физическую идентичность
@@ -464,3 +470,42 @@ Public motion sequences may declare `arrival:"after-departures"` and a bounded `
 Пустая встречная часть позволяет подарить предмет. `offerFor` раскрывает
 условия участникам. Пример с двумя планшетами и кнопками согласия находится
 в [item-exchange](../examples/item-exchange).
+
+
+## Этапы хода, часы и перенос
+
+- Добавьте `"sharedDomain": ["turn-stages"]` в манифест, чтобы использовать
+  `PlayroomTurnStages.enter(state, phase, now, duration)` и
+  `follow(state, now, transitions)`. Таблица переходов задаёт очередность,
+  а домен владеет действиями, очками и событиями. Передавайте время от хоста.
+  По истечении этапа новый этап получает свой полный интервал.
+- В публичном `scene.turnStage` укажите `id`, `kind` и `player`.
+  Типы этапов: `result`, `recall`, `prepare`, `intro`, `play`.
+  Действия бота и человека разрешает один и тот же домен. Заставка сама по
+  себе не меняет права, полученные из проекции. Для крупного объявления
+  поверх поля добавьте `notice: {title, tone, showPlayer}`. Объявление живёт
+  столько же, сколько этап. В Разломе `startSound` привязан к началу
+  анимации новой раскладки. Устаревший этап и просмотр истории не запускают
+  его повторно.
+- У `scene.clock` укажите `purpose` (`gameplay`, `overtime`, `reaction`,
+  `animation`). `progress` выбирает полосу (`phase`, `player`, `none`),
+  `cues` выбирает сигналы (`countdown`, `end`, `none`), а `showTime`
+  управляет цифрами. Анимационная задержка по умолчанию без полосы и звука.
+  У старых сцен сохраняются прежние настройки.
+- Приложение строит полёт через `PlayroomMotion.transferFrames` между
+  прямоугольниками источника и цели. `anchor` определяет, в каком слоте
+  закреплён летящий элемент. `translateOnly` сохраняет собственный наклон
+  жетона. Для общей контурной подсветки есть `highlightFrames(color)`.
+  В паках объявляйте семантические источники и цели. Публичные
+  последовательности из нескольких эффектов описывайте через `scene.plan`.
+
+## Ассеты Разлома
+
+Для иллюстрации жетона на карте инструмента передайте `order: true` и `withToken: true` позиционными аргументами.
+В правилах и иллюстрациях доступны `PlayroomShared.energyCard(kind, order, withToken)`,
+`energyCounter(kind, value)` и `teamPiece(kind, shape)`. Для всех шести
+символов, включая `light` и `dark`, доступны `glyph`, квадратная плитка
+`tile`, круглый `token`, игровая карта и карта стабильности. Передайте
+`null` вместо стихии для рубашки, а вторым аргументом выберите семейство
+карт. Счётчик принимает число, `+3` или `×2`. Цвет и размеры привязаны к
+общим компонентам. Рубашки используют четыре основные стихии Разлома.

@@ -10,6 +10,11 @@
   // The exact shared seating diagram shows one source and the receiving seat.
   const drawDiagram=next=>H.parameterTableArt({numbers:false,sourceSeat:next?1:3,currentSeat:0}).replace('<svg ',`<svg data-parameter-draw-from="${next?'next':'any'}" `);
   const examples={
+   "table-overview":()=>R.scene(`<div class="rule-art-table-stage rule-art-card-table rule-art-draw-table">
+    <div class="rule-art-fan rule-art-opponent-fan">${R.row(card({hidden:true}),card({hidden:true}),card({hidden:true}),card({hidden:true}))}</div>
+    <div class="rule-art-card-transfer">${card({rank:12,suit:'♠'})}</div>
+    <div class="rule-art-fan">${R.row(card({rank:11,suit:'♠'}),card({rank:9,suit:'♣'}),card({rank:8,suit:'♦'}),card({rank:6,suit:'♥'}))}</div>
+   </div>`),
    "setting-draw-any":()=>drawDiagram(false),
    "setting-draw-next":()=>drawDiagram(true),
    "pair":()=>R.scene(R.row(card({rank:7,suit:'♥'}),card({rank:7,suit:'♦'}))),

@@ -1,0 +1,239 @@
+{
+  "folders": [
+    {
+      "name": "pack",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "json.schemas": [
+      {
+        "fileMatch": [
+          "/manifest.json"
+        ],
+        "url": "./../../sdk/schemas/manifest.schema.json"
+      },
+      {
+        "fileMatch": [
+          "/settings.json"
+        ],
+        "url": "./../../sdk/schemas/settings.schema.json"
+      },
+      {
+        "fileMatch": [
+          "/lang/*.json"
+        ],
+        "url": "./../../sdk/schemas/locale.schema.json"
+      },
+      {
+        "fileMatch": [
+          "/sdk/project.json"
+        ],
+        "url": "./../../sdk/schemas/project.schema.json"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "PlayRoom: Inspect pack",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "../../../playroom/sdk/cli.cjs",
+          "inspect",
+          "${workspaceFolder:pack}",
+          "--shared",
+          "../../shared"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:pack}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "PlayRoom: Check contracts and assets",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "../../../playroom/sdk/cli.cjs",
+          "check",
+          "${workspaceFolder:pack}",
+          "--shared",
+          "../../shared",
+          "--format",
+          "vscode"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:pack}"
+        },
+        "problemMatcher": {
+          "owner": "playroom-sdk",
+          "source": "PlayRoom SDK",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder:pack}"
+          ],
+          "pattern": {
+            "regexp": "^(.+):(\\d+):(\\d+): (error|warning) ([A-Z0-9_]+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "code": 5,
+            "message": 6
+          }
+        },
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "PlayRoom: Verify rules",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "../../../playroom/sdk/cli.cjs",
+          "verify",
+          "${workspaceFolder:pack}",
+          "--shared",
+          "../../shared"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:pack}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "PlayRoom: Open web studio",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "../../../playroom/sdk/cli.cjs",
+          "serve",
+          "${workspaceFolder:pack}",
+          "--shared",
+          "../../shared"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:pack}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "PlayRoom: Diagnose SDK",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "../../../playroom/sdk/cli.cjs",
+          "doctor",
+          "${workspaceFolder:pack}",
+          "--shared",
+          "../../shared"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:pack}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "PlayRoom: Check viewer privacy",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "../../../playroom/sdk/cli.cjs",
+          "privacy",
+          ".",
+          "--shared",
+          "../../shared",
+          "--fixture",
+          "${input:privacyPair}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:pack}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "PlayRoom: Compile installable pack",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "../../../boardgame-playroom-utils/sdk.py",
+          "--app",
+          "../../../playroom",
+          "compile",
+          ".",
+          "--packs",
+          "../..",
+          "--output",
+          "${input:packOutput}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:pack}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "PlayRoom: Create pack",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "../../../boardgame-playroom-utils/sdk.py",
+          "--app",
+          "../../../playroom",
+          "new",
+          "${input:newDirectory}",
+          "--packs",
+          "../..",
+          "--id",
+          "${input:newId}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:pack}"
+        },
+        "problemMatcher": []
+      }
+    ],
+    "inputs": [
+      {
+        "id": "privacyPair",
+        "type": "promptString",
+        "description": "Viewer-equivalent positions JSON file"
+      },
+      {
+        "id": "packOutput",
+        "type": "promptString",
+        "description": "New .playroom-pack.json output path"
+      },
+      {
+        "id": "newDirectory",
+        "type": "promptString",
+        "description": "Directory for the new pack (outside this project)"
+      },
+      {
+        "id": "newId",
+        "type": "promptString",
+        "description": "New pack ID"
+      }
+    ]
+  }
+}

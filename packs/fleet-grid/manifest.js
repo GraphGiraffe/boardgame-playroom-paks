@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["fleet-grid"] = {
   "id": "fleet-grid",
-  "version": "0.4.6-preview.22",
+  "version": "0.4.6",
   "name": {
     "key": "battleship.meta.name"
   },
@@ -207,16 +207,7 @@
   "skinFamilies": [
     "ship"
   ],
-  "releases": [
-    {
-      "version": "0.4.6-preview.22",
-      "changes": [
-        {
-          "key": "release.catalog-tags"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "local-input-v1",
     "turn-order-v1",

@@ -27,7 +27,7 @@
  }
  // Match the tiles on the deck back, using the same silhouette and material
  // palette without rotating the badge.
- function suitBadge(color,{x=0,y=0,size=64}={}){
+ function suitBadge(color,{x=0,y=0,size=64,cover=false}={}){
   if(!Object.hasOwn(palette,color))return null;
   const [element,light,ink,outline,left,top,width,height]=palette[color];
   const silhouette=root.PlayroomElementIcons?.[element];
@@ -36,7 +36,8 @@
   const transform='translate('+(32-(left+width/2)*scale)+' '+(32-(top+height/2)*scale)+') scale('+scale+')';
   return '<svg class="elemental-suit-badge" x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+
    '<rect x="1.5" y="1.5" width="61" height="61" rx="15.25" fill="'+ink+'" stroke="'+outline+'" stroke-width="2.5"/>'+
-   '<g color="'+light+'" transform="'+transform+'">'+silhouette+'</g></svg>';
+   '<g color="'+(cover?'#fffbed':light)+'" transform="'+transform+'">'+
+   (cover?silhouette.replaceAll('#fffbed',ink):silhouette)+'</g></svg>';
  }
  function suitPicker(){
   return Object.keys(palette).map((color,index)=>suitBadge(color,{x:65+index%2*40,y:105+Math.floor(index/2)*40,size:30})||'').join('');

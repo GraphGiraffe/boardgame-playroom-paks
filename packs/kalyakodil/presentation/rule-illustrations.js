@@ -53,7 +53,8 @@
    }
    return V.viewport({width:240,height:64,content,attrs:'data-art-role="parameter-diagram" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'});
   };
-  const examples={drawing,guess,
+  const examples={
+   "table-overview":()=>art(toolbar+canvas(9),120,131),drawing,guess,
    'setting-answer-anonymous':()=>answerPreview('anonymous'),
    'setting-answer-named':()=>answerPreview('named'),
    'setting-answer-oral':()=>answerPreview('oral')};

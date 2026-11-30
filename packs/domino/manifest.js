@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["domino"] = {
   "id": "domino",
-  "version": "0.6.6-preview.10",
+  "version": "0.6.6",
   "category": "board",
   "tagline": {
     "key": "manifest.tagline"
@@ -145,16 +145,7 @@
   "skinFamilies": [
     "domino"
   ],
-  "releases": [
-    {
-      "version": "0.6.6-preview.10",
-      "changes": [
-        {
-          "key": "release.catalog-tags"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "local-input-v1",
     "turn-order-v1",

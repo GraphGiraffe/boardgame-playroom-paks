@@ -7,7 +7,7 @@
   const tr=H.translator(source?{ru:require('../lang/ru.json')}:root.PlayroomPackResources.locales);
   const t=key=>tr.format({key:'snakes.book.art-label.'+key,params:{}});
   const card=value=>(renderCard||C.card)({...value,id:'rule-example'});
-  const boardDiagram=side=>linksSVG(side===8?[[3,15],[8,26],[22,7],[39,18]]:[[3,22],[28,55],[39,19],[87,64]],side);
+  const boardDiagram=(side,pawns=[])=>linksSVG(side===8?[[3,15],[8,26],[22,7],[39,18]]:[[3,22],[28,55],[39,19],[87,64]],side,pawns);
   const tile=effect=>effectTile(effect,root.PlayroomPackPresentation.effectAppearance(effect).color);
   // Parameter cards contain one bounded, noninteractive SVG. Place the same
   // die artwork and special-cell symbols used by the live board inside it.
@@ -24,6 +24,11 @@
     return vector.viewport({width:120,height:90,className:'snakes-parameter-mode',attrs:`data-art-role="parameter-diagram" data-snakes-mode="${plus?'plus':'classic'}" aria-hidden="true" focusable="false"`,content});
   }
   const examples={
+   "table-overview":()=>R.scene(`<div class="rule-art-route-stage">${linksSVG(
+    [[2,12],[5,17],[23,8],[24,15]],5,[4,10,16,21],
+    [[7,'adjust'],[11,'shield'],[19,'skip'],[20,'second']].map(([cell,effect])=>
+     [cell,root.PlayroomPackPresentation.effectAppearance(effect)])
+   )}</div>`),
    "setting-board-64":()=>boardDiagram(8),
    "setting-board-100":()=>boardDiagram(10),
    "setting-mode-classic":()=>modeDiagram(false),

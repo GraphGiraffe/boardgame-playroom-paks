@@ -68,8 +68,38 @@ const ultimateToken=()=>root.PlayroomGameComponents.pieceTypes.badge.render({id:
 const footprints=()=>svg('<g fill="currentColor"><path d="M23 58c-8-6-7-21-2-31 4-9 12-12 17-7 7 6 5 16 0 26l-6 14Z"/><path d="m21 64 11 3-2 12c-1 8-13 8-14 0Z"/><path d="M62 37c-7-5-7-18-2-27 4-8 11-10 16-5 6 6 4 15 0 23l-5 12Z"/><path d="m60 44 12 3-2 12c-2 8-13 8-14 0Z"/></g>','mage-movement-icon');
 const actionIcon=value=>value==='ultimate'?ultimateToken():value==='movement'?footprints():H.icon('sword');
 const rotateIcon=delta=>svg(`<g ${delta<0?'transform="translate(100 0) scale(-1 1)"':''} fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="27" y="37" width="38" height="49" rx="6"/><path d="M19 27Q48 1 79 30M79 12v19H60"/></g>`);
+// Four public examples on one schematic arena, with no match-derived state.
+ function arenaOverview(){
+  const V=root.PlayroomGameComponents.vector;
+  const tiles=['ground','forest','ground','air_island','ground',
+   'ground','ground','ground','ground','wall',
+   'base','ground','ground','ground','base',
+   'ground','desert','ground','ground','ground',
+   'ground','ground','puddle','ground','ground'];
+  const board=tiles.map((tile,i)=>V.place(terrainArt(tile),{x:5+i%5*38,y:5+Math.floor(i/5)*38,width:38,height:38})).join('');
+  const pawn=(color,x,y)=>{
+   const art=C.roundTokenArt({profile:'pawn'});
+   return `<g style="--round-token-fill:${colors[color]};--round-token-side:${colors[color]};--round-token-mark:#fffbed">${V.place(art,{x:x-16,y:y-16,width:32,height:32})}</g>`;
+  };
+  // Snapshot the live arena effects at a visible point in the animation.
+  const air='<path d="M100 62L138 24" fill="none" stroke="'+colors.air+'" stroke-width="6.84" stroke-linecap="round" opacity=".48"/>';
+  const jet=y=>{
+   const mid=(138+y)/2;
+   return `<path d="M100 138Q104.56 ${mid-4.56} 100 ${y}" stroke="${colors.water}" stroke-width="7.6"/><path d="M100 138Q97.34 ${mid+2.66} 100 ${y}" stroke="#c5f1f6" stroke-width="2.28"/>`;
+  };
+  const fire='<g transform="translate(132 100) scale(.38)"><path d="M-6-17Q-32-22-54-6L-29-3-58 15Q-29 12-6 20Z" fill="#efab55"/><circle r="23" fill="#cb563b"/><path d="M9-15Q25 10 3 17Q-13 17-11 4L-2-2 0 8Q9 2 9-15Z" fill="#ffe8a0"/></g>';
+  const shield='<g transform="translate(176 100) rotate(-90) scale(.47) translate(-50 -50)"><path d="M12 38Q50 0 88 38" fill="none" stroke="#fffbed" stroke-width="9" stroke-linecap="round"/></g>';
+  return V.viewport({width:200,height:200,content:board+air+
+   '<g fill="none" stroke-linecap="round">'+jet(62)+jet(100)+'</g>'+fire+
+   pawn('fire',62,100)+pawn('earth',176,100)+pawn('water',100,138)+pawn('air',138,24)+shield});
+ }
 const illustrations=id=>{
   const elements=['air','earth','water','fire'];
+  if(id==='table-overview')return arenaOverview();
+  if(id==='plan-example'){
+   const art=C.rulebookArt();
+   return art.scene(art.row(card('air','movement'),art.arrow(),card('fire','attack')));
+  }
   // Public parameter examples reuse the exact scene cards and action glyphs.
   if(id==='setting-card-fire-attack')return card('fire','attack');
   if(id==='setting-card-water-movement')return card('water','movement');

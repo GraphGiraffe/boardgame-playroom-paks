@@ -1,6 +1,6 @@
 {
   "id": "pexeso",
-  "version": "0.4.7-preview.8",
+  "version": "0.4.7",
   "name": {
     "key": "pexeso.meta.name"
   },
@@ -42,7 +42,7 @@
   ],
   "sharedDomain": [
     "standard-deck",
-    "tile-visibility"
+    "tile-visibility", "card-memory"
   ],
   "sourceModules": {
     "rules": [

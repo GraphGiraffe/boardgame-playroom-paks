@@ -1,6 +1,6 @@
 {
   "id": "tictactoe",
-  "version": "0.4.4-preview.8",
+  "version": "0.4.4",
   "name": {
     "key": "tictactoe.meta.name"
   },

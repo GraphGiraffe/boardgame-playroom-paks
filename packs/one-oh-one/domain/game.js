@@ -116,7 +116,7 @@
   if(d.pending)return d.pendingFinish==null&&manualPenalty(d.settings)&&weight(top,d.settings)!==5&&weight(card,d.settings)>0&&(card.value===top.value||d.settings.mix==='on');
   if(d.drawn&&card.id!==d.drawn)return false;
   if(d.cover==='6')return card.color===d.color;
-  if(card.value==='Q')return d.settings.queen==='any'||card.color===d.color;
+  if(card.value==='Q')return top.value==='Q'||d.settings.queen==='any'||card.color===d.color;
   return card.color===d.color||card.value===top.value;
  }
  function actions(s,actor){

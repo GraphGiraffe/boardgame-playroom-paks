@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["ludo"] = {
   "id": "ludo",
-  "version": "0.4.5-preview.14",
+  "version": "0.4.5",
   "name": {
     "key": "ludo.meta.name"
   },
@@ -439,16 +439,7 @@
   "skinFamilies": [
     "die"
   ],
-  "releases": [
-    {
-      "version": "0.4.5-preview.14",
-      "changes": [
-        {
-          "key": "release.pawn-and-safe-cell-art"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "local-input-v1",
     "turn-order-v1",

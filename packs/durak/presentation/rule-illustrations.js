@@ -26,6 +26,13 @@
   const jokerOrder=universal=>diagram('jokers-'+(universal?'universal':'color'),joker('red',6)+joker('black',79)+
    (universal?'<path d="m61 32 10 6-10 6" stroke-width="2.8"/>':suits('red',12,['heart','diamond'])+suits('black',85,['spade','club'])),132,96,'fixed');
   const examples={
+   "table-overview":()=>R.scene(`<div class="rule-art-table-stage rule-art-card-table">
+    <div class="rule-art-piles">${R.row(
+     `<div class="rule-art-trick-stock">${card({rank:8,suit:'♥'})}${card({hidden:true,deck:'standard'})}<div class="rule-art-trump-token">${card({suit:'♥',suitOnly:true})}</div></div>`,
+     `<div class="rule-art-trick-pair">${card({rank:6,suit:'♣'})}${card({rank:10,suit:'♣'})}</div>`,
+     `<div class="rule-art-trick-pair">${card({rank:6,suit:'♠'})}<span class="rule-art-trick-empty"></span></div>`)}</div>
+    <div class="rule-art-fan">${R.row(card({rank:7,suit:'♠'}),card({rank:9,suit:'♠'}),card({rank:11,suit:'♥'}),card({rank:8,suit:'♣'}))}</div>
+   </div>`),
    "setting-variant-simple":()=>addCard(false),
    "setting-variant-throwin":()=>addCard(true),
    "setting-variant-transfer":()=>transfer(),

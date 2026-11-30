@@ -1,5 +1,7 @@
 # Компоненты для автора пака
 
+Порядок работы, дизайн и проверка взаимодействий описаны в [руководстве реализации](GAME-IMPLEMENTATION-GUIDE.md). Ближайший пример по каждому из 18 паков есть в [аудите SDK](SDK-GAPS.md).
+
 Для первого прототипа выберите ближайший пример по действию игрока. Домен определяет, что разрешено текущему участнику. Presentation передаёт проекцию в SDK. Жесты, выбор кнопками, фокус, звук, масштаб и анимацию исполняет приложение.
 
 | Что нужно | Что использовать | Где посмотреть |
@@ -21,3 +23,16 @@
 3. Для каждого параметра задайте допустимый default, локализованные подписи, описание эффекта и подходящий предпросмотр. Сгруппируйте связи. Проверьте сброс, хотсит и недопустимые сочетания. Для числового шага используйте штатный инкрементальный контрол там, где он подходит.
 4. Откройте одну позицию в портрете, ландшафте и в представлении наблюдателя. Сверьте границы карт, область нажатия, длинные имена, миниатюры и неподвижность соседних кнопок при смене фазы. Проверьте альтернативу жесту, отмену жеста, повторное быстрое нажатие, тихий режим и уменьшение движения.
 5. Соберите пак, установите артефакт в обычное приложение, сыграйте до результата и откройте историю. Проверьте, что закрытая карта и подготовленная следующая карта доступны только разрешённому зрителю проекции.
+
+
+## Square energy grid
+
+The `energy-grid-v1` feature exposes a 4×4 grid of square cards through
+`scene.energyGrid`. Use public slots with `kind: null` for closed cards.
+Only open cards carry an element. The host reuses square card frames,
+element icons and round tokens to show collected charges. The pack owns
+all deadlines, scoring, cancellation pairs and available commands. For a
+public tabletop with no private handoff, `capabilities.publicHandoff` passes
+control at the end of the authority phase. `PlayroomShared.energyCard`
+reuses the board and order card prints for inert rulebook examples.
+See [Unstable Rift](../packs/unstable-rift/README.md).
