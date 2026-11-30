@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["spider"] = {
   "id": "spider",
-  "version": "0.3.6-preview.11",
+  "version": "0.3.6",
   "name": {
     "key": "spider.meta.name"
   },
@@ -321,16 +321,7 @@
       ]
     }
   },
-  "releases": [
-    {
-      "version": "0.3.6-preview.11",
-      "changes": [
-        {
-          "key": "release.catalog-tags"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "local-input-v1",
     "turn-order-v1",

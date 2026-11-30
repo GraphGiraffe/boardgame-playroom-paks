@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["oldmaid"] = {
   "id": "oldmaid",
-  "version": "0.4.6-preview.4",
+  "version": "0.4.6",
   "name": {
     "key": "oldmaid.meta.name"
   },
@@ -209,16 +209,7 @@
     "standard-deck",
     "mini-split-deck"
   ],
-  "releases": [
-    {
-      "version": "0.4.6-preview.4",
-      "changes": [
-        {
-          "key": "release.rulebook-review"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "local-input-v1",
     "turn-order-v1",

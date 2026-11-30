@@ -244,3 +244,7 @@
 .mage-scene .mage-team-separator{color:var(--color-text-secondary,#526158)}
 
 body.reduced-motion .mage-scene:has(.mage-risk,.mage-shrink-counter.is-scheduled){animation:none;--mage-warning-opacity:.65}
+
+.mage-scene [data-mage-aim-direction]{cursor:pointer}
+.mage-scene [data-mage-swipe-origin]{cursor:grab;touch-action:none}
+.mage-scene .mage-grid>[data-mage-aim-direction]:focus-visible{outline:2px solid var(--ink)!important;outline-offset:-3px}

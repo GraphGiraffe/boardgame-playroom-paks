@@ -124,6 +124,7 @@ export interface Scene {
  chat?:{messages:{id:string;text:string;player?:number;confirmCommand?:Command}[];command?:Command;placeholder?:string};
  menuActions?:{label:string;command:Command;kind?:'action'|'vote'}[];
  roundResult?:JSONValue; prompt?:string; controls?:JSONValue[];
+ explanations?:{id:string;anchor:'unstable'|'shrink'|'swap'|'player';text:Message|string;player?:number}[];
  notices?:{id:string;title:string;dismissible?:boolean;summary?:string;details?:string;timer?:{startedAt:number;deadline:number};distribution?:{label:string;value:number;color:"positive"|"negative"|"neutral"}[];actions?:{label:string;command:Command}[]}[];
  vote?:{id:string;title:string;deadline:number;startedAt?:number;against?:number[];againstCommand?:Command;eligible:number[];voted:number[];required:number;accepted:boolean;command?:Command};
 }

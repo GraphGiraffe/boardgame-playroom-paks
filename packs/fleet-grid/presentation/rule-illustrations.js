@@ -8,6 +8,7 @@
   const t=key=>tr.format({key:'battleship.book.art-label.'+key,params:{}});
   // Fixed public examples are drawn by the host with native naval materials.
   const examples={
+   "table-overview":()=>R.scene(C.navalExample({phase:'table',ownLabel:t('own'),enemyLabel:t('enemy')})),
    place:()=>R.scene(C.navalExample?.({phase:'setup',autoLabel:t('auto')})||R.grid(4,Array.from({length:8},(_,i)=>({html:'',tone:i>=1&&i<=3?'ship':''})))),
    shoot:()=>R.scene(C.navalExample?.({phase:'shots'})||R.grid(4,Array.from({length:12},(_,i)=>({html:i===2?'×':[5,6].includes(i)?'✹':''})))),
    fleets:()=>R.scene(C.navalExample?.({phase:'views',ownLabel:t('own'),enemyLabel:t('enemy'),followLabel:t('follow')})||R.iconButton('eye',t('follow')))

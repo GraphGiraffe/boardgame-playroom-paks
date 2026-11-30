@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["shlyapa"] = {
   "id": "shlyapa",
-  "version": "0.1.0-preview.22",
+  "version": "0.1.0",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -28,6 +28,40 @@
   },
   "minPlayers": 2,
   "maxPlayers": 12,
+  "playModes": [
+    {
+      "id": "classic",
+      "players": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "teams": true
+    },
+    {
+      "id": "all",
+      "players": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "teams": false
+    }
+  ],
   "settings": {
     "fields": [
       {
@@ -1104,16 +1138,7 @@
     "word-pool-ru-data",
     "word-pool"
   ],
-  "releases": [
-    {
-      "version": "0.1.0-preview.22",
-      "changes": [
-        {
-          "key": "release.catalog-tags"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "execution": "isolated-v1",
   "rules": "rules.js",
   "view": "view.js",

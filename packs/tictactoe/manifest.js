@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["tictactoe"] = {
   "id": "tictactoe",
-  "version": "0.4.4-preview.8",
+  "version": "0.4.4",
   "name": {
     "key": "tictactoe.meta.name"
   },
@@ -61,16 +61,7 @@
   "skinFamilies": [
     "board"
   ],
-  "releases": [
-    {
-      "version": "0.4.4-preview.8",
-      "changes": [
-        {
-          "key": "release.rule-art-parity"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "local-input-v1",
     "turn-order-v1",

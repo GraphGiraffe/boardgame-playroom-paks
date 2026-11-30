@@ -52,7 +52,9 @@
   const backgrounds={puddle:'#d8e9ec',desert:'#eee2be',air_island:'#dceee0',forest:'#efddcf'};
   const frame=bonus?`<rect x="1.5" y="1.5" width="97" height="97" rx="0" fill="${backgrounds[t]}"/>`:'';
   const rim=bonus?`<rect x="1.5" y="1.5" width="97" height="97" rx="0" fill="none" stroke="${colors[bonus[0]]}" stroke-width="2.25"/>`:'';
-  return svg(frame+(bonus?`<g transform="translate(${t==='puddle'?3:0} -6)">${art}</g>`:art)+badges+rim,'mage-terrain');
+  // Keep the terrain print inside the inner edge of the fixed tile rim.
+  const print=bonus?`<svg class="mage-terrain-print" x="2.625" y="2.625" width="94.75" height="94.75" viewBox="2.625 2.625 94.75 94.75" overflow="hidden"><g transform="translate(${t==='puddle'?3:0} -6)">${art}</g>${badges}</svg>`:art;
+  return svg(frame+print+rim,'mage-terrain');
  };
 
  function illustration(e,action){
@@ -72,7 +74,7 @@
  const footprints=()=>svg('<g fill="currentColor"><path d="M23 58c-8-6-7-21-2-31 4-9 12-12 17-7 7 6 5 16 0 26l-6 14Z"/><path d="m21 64 11 3-2 12c-1 8-13 8-14 0Z"/><path d="M62 37c-7-5-7-18-2-27 4-8 11-10 16-5 6 6 4 15 0 23l-5 12Z"/><path d="m60 44 12 3-2 12c-2 8-13 8-14 0Z"/></g>','mage-movement-icon');
  const actionIcon=value=>value==='ultimate'?ultimateToken():value==='movement'?footprints():H.icon('sword');
 
- const directionAngle=(e,a,d)=>d*90+(e==='air'&&a==='movement'?45:0);
+ const directionAngle=(e,a,d)=>d*90+(e==='air'&&a!=='attack'?45:0);
  const cardDirection=(e,a,d)=>`<span class="mage-card-facing" style="--mage-bearing:${directionAngle(e,a,d)}deg;color:${colors[e]}" aria-hidden="true">${svg('<path d="m50 12 32 65H18Z" fill="currentColor"/>')}</span>`;
  const elementArt=e=>svg(ink[e]);
  // Each face illustrates only the selected action, in the same orientation as the arena.
@@ -99,7 +101,7 @@
   return actor+cell(50,24,'1')+'<path d="M50 59V37" stroke="currentColor" stroke-width="4" stroke-dasharray="4 4"/>'+(action==='ultimate'?[[25,24],[75,24],[50,49]].map(([x,y])=>cell(x,y,'1')).join(''):'');
  }
  // Illustrations face north; rotating the hand rotates the whole spell painting.
- const card=(e,action)=>root.PlayroomGameComponents.cardFrame(svg(`<rect x="1.5" y="1.5" width="97" height="97" rx="10" fill="#fff9e9" stroke="${colors[e]}" stroke-width="3"/><circle cx="50" cy="53" r="42" fill="${colors[e]}" opacity=".11"/><g class="mage-spell-paint">${illustration(e,action)}</g>`,'mage-spell-art'),{shape:'square'});
+ const card=(e,action)=>root.PlayroomGameComponents.cardFrame(svg(`<rect width="100" height="100" fill="#fff9e9"/><circle cx="50" cy="53" r="42" fill="${colors[e]}" opacity=".11"/><g class="mage-spell-paint">${illustration(e,action)}</g>`,'mage-spell-art'),{shape:'square',rim:colors[e]});
  const rotateIcon=delta=>svg(`<g ${delta<0?'transform="translate(100 0) scale(-1 1)"':''} fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="27" y="37" width="38" height="49" rx="6"/><path d="M19 27Q48 1 79 30M79 12v19H60"/></g>`);
  const orderHint=(expanded=false)=>{
   const item=(icon,label,color='')=>`<span class="mage-order-item" title="${esc(label)}" style="${color?'color:'+color:''}">${icon}${expanded?`<small>${esc(label)}</small>`:''}</span>`;
@@ -143,6 +145,19 @@
   const element=acceptedChoice?.element||own[selectedIndex]?.element,types=['movement','attack',...(mine?.ultimate>0?['ultimate']:[])],blockedType=value=>!!(first&&(d.config?.differentActionTypes&&first.action===value||value==='ultimate'&&mine?.ultimate-(first.action==='ultimate'?1:0)<=0)),availableTypes=types.filter(value=>!blockedType(value)),action=acceptedChoice?.action||(availableTypes.includes(local.mageAction)?local.mageAction:availableTypes[0]),rotation=Number(local.mageDirection||0),direction=acceptedChoice?.direction??C.rotationController.direction(rotation),visualDirection=C.rotationController.align(rotation,direction);
   const matches=c=>c.type==='plan'&&c.action===action&&c.direction===direction&&c.cardId===cardId(selectedIndex);
   const choice=actions.find(matches),previewInfo=d.previews?.find(p=>matches(p.command)),preview=previewInfo?.cells||[],marks=new Set(preview.map(key)),fixedMarks=new Set((d.planned?.cells||[]).map(key));
+  const aimCommands=accepted||ui.replay||d.phase!=='planning'?[]:
+   actions.filter(c=>c.type==='plan'&&c.cardId===cardId(selectedIndex)&&c.action===action);
+  const aimOrigin=mine?.pos;
+  const aimBearings=aimCommands.map(c=>directionAngle(element,action,c.direction));
+  function aimCell(pos){
+   if(!aimOrigin||!aimCommands.length)return '';
+   const [dy,dx]=pos.map((value,axis)=>value-aimOrigin[axis]);
+   if(!dx&&!dy)return 'data-mage-swipe-origin';
+   if(dx&&dy&&Math.abs(dx)!==Math.abs(dy))return '';
+   const bearing=(Math.round(Math.atan2(dx,-dy)*180/Math.PI)+360)%360;
+   const command=aimCommands[aimBearings.indexOf(bearing)];
+   return command?`data-mage-aim-direction="${command.direction}"`:'';
+  }
   const feedback=(shown,id)=>{
    const out=shown.outcomes?.find(o=>o.player===id),killer=shown.outcomes?.some(o=>o.killers.includes(id));
    return [out?.damage?'damage':'',out?.death?'death':'',out?.fall?'fall':'',killer?'killer':''].filter(Boolean).join(' ');
@@ -175,7 +190,8 @@
     const planLabel=revealed?text('ui.'+revealed.action)+(shown.phase==='reveal-actions'?'':' · '+text('element.'+revealed.element)+' · '+text('ui.direction.'+revealed.direction)):'';
     const selected=interactive&&(marks.has(key(pos))||fixedMarks.has(key(pos))),acting=id!==undefined&&fx?.actor===id,previewAction=marks.has(key(pos))?action:first?.action;
     highlights.push(`<span class="mage-cell-highlight${selected?' is-preview':''}${selected&&previewAction!=='movement'?' is-attack-preview':''}${respawn?' is-respawn':''}${acting?' is-acting':''}" style="--mage-selected:${colors[marks.has(key(pos))?element:first?.element]||colors.air}"></span>`);
-    return fragment(frame,'cell-'+index,`<button data-dom-key="mage-cell-${pos[0]}-${pos[1]}" type="button" role="gridcell" style="--mage-base-color:${basePlayer>=0?H.playerColor(basePlayer):'#b6b99a'};--mage-selected:${colors[marks.has(key(pos))?element:first?.element]||colors.air}" class="mage-cell tile-${tile||'void'}${respawn?' is-playable':''}${interactive&&(marks.has(key(pos))||fixedMarks.has(key(pos)))?' mage-preview':''}${shown.shrink&&pos.some(v=>v===shown.inset||v===d.size-shown.inset-1)?' mage-risk':''}${acting?' mage-acting':''}" ${respawn?H.actionAttr(respawn):'disabled'} data-tooltip="${esc(text('tile-help.'+(tile||'void')))}" title="${esc(label)}" aria-label="${esc(label)}${id!==undefined?' · '+esc(s.players[id].name)+(planLabel?' · '+esc(planLabel):''):''}">${terrainArt(tile)}</button>`);
+    const aim=interactive&&!respawn?aimCell(pos):'';
+    return fragment(frame,'cell-'+index,`<button data-dom-key="mage-cell-${pos[0]}-${pos[1]}" type="button" role="gridcell" style="--mage-base-color:${basePlayer>=0?H.playerColor(basePlayer):'#b6b99a'};--mage-selected:${colors[marks.has(key(pos))?element:first?.element]||colors.air}" class="mage-cell tile-${tile||'void'}${respawn?' is-playable':''}${interactive&&(marks.has(key(pos))||fixedMarks.has(key(pos)))?' mage-preview':''}${shown.shrink&&pos.some(v=>v===shown.inset||v===d.size-shown.inset-1)?' mage-risk':''}${acting?' mage-acting':''}" ${respawn?H.actionAttr(respawn):aim||'disabled'} data-tooltip="${esc(text('tile-help.'+(tile||'void')))}" title="${esc(label)}" aria-label="${esc(label)}${id!==undefined?' · '+esc(s.players[id].name)+(planLabel?' · '+esc(planLabel):''):''}">${terrainArt(tile)}</button>`);
    }).join('');
    const attempts=new Map((shown.attempts||[]).map(attempt=>[attempt.player,attempt]));
    const pieces=shown.players.map((p,id)=>{
@@ -252,7 +268,7 @@
    return {markup:board(shown,false,frame),players:panelMarkup(shown)};
   };
   const publicFrame=Number.isInteger(ui.publicFrameIndex)?renderFrame(ui.publicFrameIndex,ui.fieldFrame):null;
-  return {players:publicFrame?.players||(H.playerContent&&H.playerPanel?panelMarkup(d,true):''),status:teamReserve(d)+shrinkIndicator(d.shrinkCounter),field:'<div class="mage-field"><div class="public-sequence-stage">'+(publicFrame?.markup||board(d,!ui.replay,ui.fieldFrame))+'</div></div>',...handAndActions()};
+  return {players:publicFrame?.players||(H.playerContent&&H.playerPanel?panelMarkup(d,true):''),status:teamReserve(d)+shrinkIndicator(d.shrinkCounter),field:'<div class="mage-field"><div class="public-sequence-stage">'+(publicFrame?.markup||board(d,!ui.replay,ui.fieldFrame))+'</div></div>',aim:aimCommands.map((c,i)=>({direction:c.direction,bearing:aimBearings[i]})),...handAndActions()};
  }
  root.PlayroomElementalArena=Object.freeze({render});
 })(globalThis);

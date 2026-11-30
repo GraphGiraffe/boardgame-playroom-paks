@@ -155,15 +155,24 @@ const checkerArt=(king,movable)=>`<svg class="checker-art" viewBox="0 0 100 100"
   return `<span${tone} class="player-score is-${counter.kind}${display?' is-token-counter token-'+display.icon+(display.overlap?' is-overlapping':''):''}" data-score-kind="${counter.kind}" data-score-id="${esc(counter.id||counter.kind)}" data-motion-counter="${esc(counter.id||counter.kind)}" aria-label="${esc(counter.label)}: ${counter.value}" title="${esc(counter.label)}: ${counter.value}">${display?tokens:counter.kind==='pieces'?roundTokenArt({value:counter.value}):counter.value}</span>`;
  }
 
+ let cardPrintSequence=0;
  // Physical card geometry belongs to the type; a deck supplies only its printing.
- function cardFrame(drawing,{shape='portrait',foreground=''}={}){
+ function cardFrame(drawing,{shape='portrait',foreground='',rim='var(--color-material-card-rim,#e5e6d4)'}={}){
   if(!['portrait','square'].includes(shape))throw Error('CARD_SHAPE_INVALID');const height=shape==='square'?100:140;
   if(/data-piece-type="card-deck"/.test(drawing.slice(0,drawing.indexOf('>'))))return V.normalize(drawing);
   const normalized=V.normalize(drawing),header=normalized.slice(0,normalized.indexOf('>')),metadata=(header.match(/data-(?!art-)[\w-]+="[^"]*"/g)||[]).join(' ');
   const printing=V.place(normalized,{x:1.5,y:1.5,width:97,height:height-6,attrs:'data-art-role="print"'});
   const indexInk=foreground?V.place(foreground,{x:1.5,y:1.5,width:97,height:height-6,attrs:'data-art-role="index-ink"'}):'';
-  const clip=`M13 1.5H87A11.5 11.5 0 0 1 98.5 13V${height-16}A11.5 11.5 0 0 1 87 ${height-4.5}H13A11.5 11.5 0 0 1 1.5 ${height-16}V13A11.5 11.5 0 0 1 13 1.5Z`;
-  return V.viewport({width:100,height,className:'piece-art card-deck-art',attrs:`data-piece-type="card-deck" ${metadata} data-card-shape="${shape}" aria-hidden="true" focusable="false"`,content:`<rect class="card-depth" x=".5" y="2.5" width="99" height="${height-4}" rx="12.5" fill="var(--color-material-card-side,#aebcae)" stroke="var(--card-outline,#94a58f)" stroke-width="1"/><rect class="card-surface" x="1.5" y="1.5" width="97" height="${height-6}" rx="11.5" fill="var(--color-material-card-face,#fffbed)"/><g style="clip-path:path('${clip}')">${printing}</g><rect class="card-rim piece-contour" x="1.5" y="1.5" width="97" height="${height-6}" rx="11.5" fill="none" stroke="var(--color-material-card-rim,#e5e6d4)" stroke-width="3"/><rect class="card-outline" x=".5" y=".5" width="99" height="${height-4}" rx="12.5" fill="none" stroke="var(--card-outline,#94a58f)" stroke-width="1"/>${indexInk}`});
+  // Reserve the inner half of the rim for antialiasing. Native SVG clipping
+  // uses the same plane as the face even in resized and animated artwork.
+  const clip='playroom-card-print-'+(++cardPrintSequence);
+  return V.viewport({width:100,height,className:'piece-art card-deck-art',attrs:`data-piece-type="card-deck" ${metadata} data-card-shape="${shape}" aria-hidden="true" focusable="false"`,content:
+    `<defs><clipPath id="${clip}" clipPathUnits="userSpaceOnUse"><rect x="3" y="3" width="94" height="${height-9}" rx="10"/></clipPath></defs>`+
+    `<rect class="card-depth" x=".5" y="2.5" width="99" height="${height-4}" rx="12.5" fill="var(--color-material-card-side,#aebcae)" stroke="var(--card-outline,#94a58f)" stroke-width="1"/>`+
+    `<rect class="card-surface" x="1.5" y="1.5" width="97" height="${height-6}" rx="11.5" fill="var(--color-material-card-face,#fffbed)"/>`+
+    `<g clip-path="url(#${clip})">${printing}${indexInk}</g>`+
+    `<rect class="card-rim piece-contour" x="1.5" y="1.5" width="97" height="${height-6}" rx="11.5" fill="none" stroke="${esc(rim)}" stroke-width="3"/>`+
+    `<rect class="card-outline" x=".5" y=".5" width="99" height="${height-4}" rx="12.5" fill="none" stroke="var(--card-outline,#94a58f)" stroke-width="1"/>`});
  }
  function cardPose({x,half,count,enabled=true,maxAngle=9,minAngle=3,countAngle=12,radiusDivisor=10}){
   if(!enabled)return {angle:0,y:0};

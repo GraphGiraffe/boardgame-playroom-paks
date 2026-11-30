@@ -8,6 +8,7 @@
   const t=key=>tr.format({key:'tictactoe.book.art-label.'+key,params:{}});
   const card=value=>(renderCard||C.card)({...value,id:'rule-example'});
   const examples={
+   "table-overview":()=>C.markBoardExample({opening:true}),
    "place":()=>C.markBoardExample?.({won:false})||R.scene(R.grid(3,[mark('X'),mark('O'),'',{html:'',tone:'target'},mark('X'),'',mark('O'),'',''])),
    "line":()=>C.markBoardExample?.({won:true})||R.scene(`<div class="rule-art-win-board">${R.grid(3,[mark('X'),mark('O'),'',mark('X'),mark('O'),'',mark('X'),'',''])}${C.winningMarkLine?.()||''}</div>`)
   };

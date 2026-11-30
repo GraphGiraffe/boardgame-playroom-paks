@@ -29,6 +29,10 @@
     'six-cover':()=>face('6','blue','↻'),
     'skin-elements':()=>face('9','blue'),
     'skin-playing':()=>face('9','blue',null,true),
+    'table-overview':()=>R.scene(`<div class="rule-art-table-stage rule-art-card-table">
+      <div class="rule-art-piles">${R.row(card({hidden:true,deck:'standard',assetSet:playing?'mini-split-deck':'elemental-deck'}),`<div class="rule-art-discard-stack">${face('9','blue',null,playing)}</div>`)}</div>
+      <div class="rule-art-fan">${R.row(face('J','blue',null,playing),face('9','green',null,playing),face('3','red',null,playing),face('K','yellow','+4',playing))}</div>
+     </div>`),
     matching:()=>R.scene(R.row(face('9','blue',null,playing),R.arrow(),face('J','blue',null,playing),face('9','green',null,playing))),
     declaration:()=>R.scene(R.row(face('9','yellow',null,playing),R.arrow(),R.button(tr.format({key:'mau.speech.mau'}))))
    })[figure]?.()||'';

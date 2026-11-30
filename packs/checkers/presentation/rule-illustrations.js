@@ -16,10 +16,19 @@
     return vector.viewport({width:144,height:84,className:'checkers-count-diagram',attrs:`data-art-role="parameter-diagram" data-parameter-checkers-count="${count}" fill="none" aria-hidden="true" focusable="false"`,content:art});
   }
   const examples={
+   "table-overview":()=>R.scene(`<div class="rule-art-draughts">${R.grid(8,Array.from({length:64},(_,index)=>{
+    const dark=(Math.floor(index/8)+index%8)%2===1;
+    const side=[1,7,10,14,19,23,28,33].includes(index)?1:[26,37,40,44,49,53,58,62].includes(index)?0:null;
+    return {tone:dark?'dark':'',html:side===null?'':R.checker(index===7||index===58,side)};
+   }))}</div>`),
    "setting-pieces-8":()=>piecesDiagram(8),
    "setting-pieces-12":()=>piecesDiagram(12),
-   "move":()=>R.scene(R.grid(3,[{html:'',tone:'dark'},'',{html:R.checker(false),tone:'dark'},'',{html:R.checker(false),tone:'dark'},'',{html:'',tone:'target'},'',{html:'',tone:'dark'}])),
-   "king":()=>R.scene(R.row(`<span class="rule-art-checker">${R.checker(false)}</span>`,R.arrow(),`<span class="rule-art-checker">${R.checker(true)}</span>`))
+   "move":()=>R.scene(R.grid(3,[
+    {html:'',tone:'dark'},'',{html:'',tone:'dark'},
+    '',{html:R.checker(false,1),tone:'dark'},'',
+    {html:'',tone:'dark'},'',{html:R.checker(false,0),tone:'dark'}
+   ])),
+   "king":()=>R.scene(R.row(`<span class="rule-art-checker">${R.checker(false,0)}</span>`,R.arrow(),`<span class="rule-art-checker">${R.checker(true,0)}</span>`))
   };
   return id=>examples[id]?.()||'';
  }

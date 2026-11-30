@@ -26,7 +26,19 @@
    stock:tr.format({key:'spider.ui.stock'}),
    stockCount:50
   })||R.scene(R.row(R.iconButton('hint',t('hint'))));
+  const tableau=()=>{
+   const V=root.PlayroomGameComponents.vector;
+   const stacks=[[[11, '♠'], [10, '♠'], [9, '♠']], [[6, '♥'], [5, '♥']], [[12, '♠'], [11, '♥'], [10, '♥']], [], [[6, '♠'], [5, '♠'], [4, '♠']]];
+   const art=stacks.map((stack,index)=>{
+    const x=3+index*62;
+    if(!stack.length)return `<rect x="${x}" y="4" width="50" height="70" rx="5" fill="none" stroke="var(--color-border-subtle,#919787)" stroke-dasharray="3 3"/>`;
+    let content=index%2===0?V.place(card({hidden:true}),{x,y:4,width:50,height:70}):'';
+    return content+stack.map(([rank,suit],i)=>V.place(card({rank,suit}),{x,y:4+(index%2===0?13:0)+i*19,width:50,height:70})).join('');
+   }).join('');
+   return V.viewport({width:309,height:127,content:art});
+  };
   const examples={
+   "table-overview":()=>R.scene(`<div class="rule-art-table-stage">${tableau()}</div>`),
    "setting-suits-1":()=>suits(1),
    "setting-suits-2":()=>suits(2),
    "setting-suits-4":()=>suits(4),

@@ -1,0 +1,23 @@
+{
+  "contractVersion": 1,
+  "eventInputs": "facts",
+  "checkTypes": false,
+  "rules": [
+    "domain/game.js"
+  ],
+  "presentation": [
+    "presentation/scene.js",
+    "presentation/rule-illustrations.js"
+  ],
+  "support": ["presentation/tutorial.js"],
+  "options": {
+    "playerCount": 2,
+    "firstPlayer": 0,
+    "preset": "classic",
+    "rng": 1
+  },
+  "origin": {
+    "operation": "new",
+    "template": "turn-counter"
+  }
+}

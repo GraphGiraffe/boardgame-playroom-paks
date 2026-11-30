@@ -1,6 +1,6 @@
 {
   "id": "spider",
-  "version": "0.3.6-preview.11",
+  "version": "0.3.6",
   "name": {
     "key": "spider.meta.name"
   },

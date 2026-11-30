@@ -26,6 +26,12 @@
    return vector.viewport({width:176,height:81,content:`${content}<rect x="61" y="3" width="54" height="75" rx="7" fill="none" stroke="var(--color-interaction-selected,#bd9434)" stroke-width="2"/>`});
   }
   const examples={
+   "table-overview":()=>R.scene(`<div class="rule-art-memory">${Array.from({length:12},(_,index)=>{
+    if([2,9].includes(index))return card({character:'star-yellow',shape:'star',color:'yellow'});
+    if(index===3)return card({character:'circle-blue',shape:'circle',color:'blue'});
+    if(index===7)return card({character:'square-red',shape:'square',color:'red'});
+    return card({hidden:true});
+   }).join('')}</div>`),
    "pair":()=>R.scene(R.row(card({character:'star-yellow',shape:'star',color:'yellow'}),card({character:'star-yellow',shape:'star',color:'yellow'}))),
    "setting-deck-cartoon":()=>deckDiagram(false),
    "setting-deck-playing":()=>deckDiagram(true),

@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["kalyakodil"] = {
   "id": "kalyakodil",
-  "version": "0.2.0-preview.36",
+  "version": "0.2.0",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -28,6 +28,42 @@
   },
   "minPlayers": 2,
   "maxPlayers": 12,
+  "playModes": [
+    {
+      "id": "classic",
+      "players": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "teams": false
+    },
+    {
+      "id": "teams",
+      "players": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "teams": true
+    }
+  ],
   "settings": {
     "fields": [
       {
@@ -1395,16 +1431,7 @@
     "word-pool-ru-data",
     "word-pool"
   ],
-  "releases": [
-    {
-      "version": "0.2.0-preview.36",
-      "changes": [
-        {
-          "key": "release.catalog-tags"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "matchSeries": {
     "scoreMetric": "points",
     "defaultMode": "games",

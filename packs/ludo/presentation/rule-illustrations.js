@@ -29,6 +29,7 @@
     return vector.viewport({width:120,height:72,attrs:`data-art-role="parameter-diagram" data-ludo-six-reroll="${enabled?'on':'off'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"`,content:art});
   }
   const examples={
+   "table-overview":()=>C.crossRouteExample?R.scene(C.crossRouteExample(root.PlayroomPackPresentation.ruleBoard())):setupDiagram('exit',true),
    "setting-six-reroll-off":()=>sixRerollDiagram(false),
    "setting-six-reroll-on":()=>sixRerollDiagram(true),
    "setting-guaranteed-exit-on":()=>setupDiagram('exit',true),

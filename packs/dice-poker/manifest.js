@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["dice-poker"] = {
   "id": "dice-poker",
-  "version": "0.4.7-preview.10",
+  "version": "0.4.7",
   "matchSeries": {
     "scoreMetric": "points"
   },
@@ -183,16 +183,7 @@
   "skinFamilies": [
     "die"
   ],
-  "releases": [
-    {
-      "version": "0.4.7-preview.10",
-      "changes": [
-        {
-          "key": "release.rule-art-parity"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "local-input-v1",
     "turn-order-v1",
