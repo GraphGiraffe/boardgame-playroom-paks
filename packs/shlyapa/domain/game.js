@@ -34,10 +34,10 @@
   const cardsPerPlayer=timer('cardsPerPlayer',10,5,15,1,[0]);
   settings.fixedTheme=cardsPerPlayer===0&&raw.themeMode==='turn';
   settings.rerolls=number('themeChanges',0,[-1,0,1,3,5,10]);
-  const themes=raw.wordTheme?root.PlayroomPackDomain.wordPool.migrateThemes(String(raw.wordTheme)).split(','):null;
+  const themes=raw.wordTheme?root.PlayroomWordPool.migrateThemes(String(raw.wordTheme)).split(','):null;
   const levels=String(raw.difficulty||'easy,medium').split(',');
   const pool=[];
-  for(const [word,level,tags] of root.PlayroomPackDomain.russianWordEntries){
+  for(const [word,level,tags] of root.PlayroomWordPool.entries()){
    if(!levels.includes(level))continue;
    const eligible=tags.filter(t=>!themes||themes.includes(t));
    if(eligible.length)pool.push({word,theme:eligible.find(t=>t!=='general')||eligible[0],...(settings.fixedTheme?{themes:eligible}:{})});

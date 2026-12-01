@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["shlyapa"] = {
   "id": "shlyapa",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -1134,16 +1134,13 @@
       ]
     }
   },
-  "sharedDomain": [
-    "word-pool-ru-data",
-    "word-pool"
-  ],
   "releases": [],
   "execution": "isolated-v1",
   "rules": "rules.js",
   "view": "view.js",
   "styles": "styles.css",
   "sdkFeatures": [
+    "word-pool-ru-v1",
     "isolated-execution-v1",
     "parameter-previews-v2",
     "parameter-illustrations-v1",

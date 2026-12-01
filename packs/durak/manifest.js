@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["durak"] = {
   "id": "durak",
-  "version": "0.7.8",
+  "version": "0.7.9",
   "category": "cards",
   "tagline": {
     "key": "manifest.tagline"
@@ -271,7 +271,6 @@
     }
   },
   "sharedDomain": [
-    "standard-deck",
     "end-policy"
   ],
   "sourceModules": {
@@ -301,6 +300,7 @@
   ],
   "releases": [],
   "sdkFeatures": [
+    "standard-deck-v1",
     "local-input-v1",
     "turn-order-v1",
     "parameter-previews-v2",
