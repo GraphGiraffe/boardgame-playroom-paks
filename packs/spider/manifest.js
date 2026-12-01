@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["spider"] = {
   "id": "spider",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "name": {
     "key": "spider.meta.name"
   },
@@ -53,7 +53,6 @@
     }
   ],
   "sharedDomain": [
-    "standard-deck",
     "solitaire"
   ],
   "sourceModules": {
@@ -323,6 +322,7 @@
   },
   "releases": [],
   "sdkFeatures": [
+    "standard-deck-v1",
     "local-input-v1",
     "turn-order-v1",
     "parameter-illustrations-v1",

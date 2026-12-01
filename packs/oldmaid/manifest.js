@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["oldmaid"] = {
   "id": "oldmaid",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "name": {
     "key": "oldmaid.meta.name"
   },
@@ -182,7 +182,6 @@
     }
   ],
   "sharedDomain": [
-    "standard-deck",
     "end-policy"
   ],
   "sourceModules": {
@@ -211,6 +210,7 @@
   ],
   "releases": [],
   "sdkFeatures": [
+    "standard-deck-v1",
     "local-input-v1",
     "turn-order-v1",
     "parameter-illustrations-v1",

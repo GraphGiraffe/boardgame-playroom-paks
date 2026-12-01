@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["klondike"] = {
   "id": "klondike",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "name": {
     "key": "klondike.meta.name"
   },
@@ -52,7 +52,6 @@
     }
   ],
   "sharedDomain": [
-    "standard-deck",
     "solitaire"
   ],
   "sourceModules": {
@@ -410,6 +409,7 @@
   },
   "releases": [],
   "sdkFeatures": [
+    "standard-deck-v1",
     "local-input-v1",
     "turn-order-v1",
     "parameter-previews-v2",

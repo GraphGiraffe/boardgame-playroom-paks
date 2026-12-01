@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["pexeso"] = {
   "id": "pexeso",
-  "version": "0.4.7",
+  "version": "0.4.8",
   "name": {
     "key": "pexeso.meta.name"
   },
@@ -171,7 +171,6 @@
     }
   ],
   "sharedDomain": [
-    "standard-deck",
     "tile-visibility",
     "card-memory"
   ],
@@ -208,6 +207,7 @@
   },
   "releases": [],
   "sdkFeatures": [
+    "standard-deck-v1",
     "parameter-stock-back-v1",
     "local-input-v1",
     "turn-order-v1",

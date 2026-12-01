@@ -13,8 +13,8 @@ function validTimer(value,maximum){return Number.isInteger(value)&&value>=0&&val
 /** @param {Data} d @param {number} now @param {number} seconds */
 function phaseDeadline(d,now,seconds){return oral(d)||seconds===0?0:now+seconds*1000;}
 const wordPool=(/** @type {typeof globalThis & {
- PlayroomPackDomain:{wordPool:{migrateThemes(value:string):string,words(filters:{theme:string,difficulty:string}):readonly string[]}}
-}} */(globalThis)).PlayroomPackDomain.wordPool;
+ PlayroomWordPool:{migrateThemes(value:string):string,words(filters:{theme:string,difficulty:string}):readonly string[]}
+}} */(globalThis)).PlayroomWordPool;
 /** @param {Position} p @returns {State} */
 function state(p){return /** @type {State} */ (p);}
 /** @param {number} count */
