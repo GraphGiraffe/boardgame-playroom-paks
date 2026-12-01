@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["gofish"] = {
   "id": "gofish",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "name": {
     "key": "gofish.meta.name"
   },
@@ -123,9 +123,6 @@
       "teams": false
     }
   ],
-  "sharedDomain": [
-    "standard-deck"
-  ],
   "sourceModules": {
     "rules": [
       "domain/game.js",
@@ -148,6 +145,7 @@
   ],
   "releases": [],
   "sdkFeatures": [
+    "standard-deck-v1",
     "local-input-v1",
     "turn-order-v1",
     "isolated-execution-v1",
