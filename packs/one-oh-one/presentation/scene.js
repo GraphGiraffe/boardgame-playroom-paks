@@ -22,7 +22,7 @@
  sections[2].layout='list';
  sections[2].figures=cardFigures;
  sections[4].figures=[figure('declaration','book.declaration.caption')];
- const metadata={eventPresentation:'frame',deck:'standard',cover:{kind:'asset',id:'assets/cover.webp'},
+ const metadata={saveProgress:'timeline',eventPresentation:'frame',deck:'standard',cover:{kind:'asset',id:'assets/cover.webp'},
   name:message('meta.name'),description:message('meta.description'),scoreLabel:message('meta.points'),
   presets:[{id:'classic',label:message('presets.classic')}],rules:Array.from({length:7},(_,i)=>message('rules.'+(i+1))),
   rulebook:{intro:{"sections":[{"paragraphs":[{"key":"book.intro.flavor"}],"figures":[{"id":"table-overview","role":"diagram","caption":{"key":"book.intro.table"},"variants":{"skin":{"playing":"table-overview-playing"}}}]}]},brief:{sections:brief},sections}};
