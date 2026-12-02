@@ -12,8 +12,7 @@
   atPoint(id,zone,point,owner){return {...this.place(id,zone),point,...(owner===undefined?{}:{owner})};}
 
   move(id,command,target,{select=false}={}){
-   return {command,kind:'move',source:{entity:this.ref(id)},
-    ...(select?{activation:'select',gestures:{drag:true,swipe:false}}:{}),target};
+   return this.moveBinding(id,command,target,select?'select':undefined);
   }
  }
  if(typeof module==='object'&&module.exports)module.exports=TokenAsset;

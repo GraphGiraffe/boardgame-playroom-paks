@@ -21,21 +21,9 @@
  const arenaLabels=[...['water', 'fire', 'air', 'earth', 'light', 'dark'].map(id=>'ui.team-'+id),"actions.plan","actions.unready","actions.respawn","phase.start","ui.movement","ui.attack","ui.reserve-life","ui.ultimate","ui.ready","ui.wait","ui.plan","ui.respawn","ui.rotate","ui.frame","ui.live","ui.health","ui.lives","ui.cards","ui.shrink","ui.arena","ui.blocked-jump","ui.legend","ui.previous","ui.next","ui.replay","ui.ready-status","ui.plan-status","element.air","element.earth","element.water","element.fire","tile.ground","tile.base","tile.wall","tile.spikes","tile.falling_floor","tile.puddle","tile.desert","tile.air_island","tile.forest","tile.void","ui.speed","phase.reveal","phase.shrink","phase.movement-air","phase.movement-earth","phase.movement-water","phase.movement-fire","phase.attack-air","phase.attack-earth","phase.attack-water","phase.attack-fire","phase.reveal-actions","tile-help.ground","tile-help.void","tile-help.base","tile-help.wall","tile-help.spikes","tile-help.falling_floor","tile-help.puddle","tile-help.desert","tile-help.air_island","tile-help.forest","ui.rotate-left","ui.rotate-right","ui.action","ui.tiles","ui.card-help","ui.applied","ui.direction.0","ui.direction.1","ui.direction.2","ui.direction.3","actions.loot","ui.loot","ui.loot-card","ui.loot-from","ui.hand-limit","ui.kills","ui.reset-plan","ui.first-action","ui.second-action","ui.action-number","ui.order-heading","ui.resolution-order","ui.order-detail","book.order","book.order-movement","book.order-attack","action-help.air.movement","action-help.air.attack","action-help.air.ultimate","action-help.earth.movement","action-help.earth.attack","action-help.earth.ultimate","action-help.water.movement","action-help.water.attack","action-help.water.ultimate","action-help.fire.movement","action-help.fire.attack","action-help.fire.ultimate","ui.memo","ui.round-step","ui.movements","ui.attacks","ui.no-actions","ui.shrink-count","ui.team-lives","ui.team-blue","ui.team-red","ui.team-cyan","ui.team-brown","ui.team-life-pool","ui.direction-label","ui.element-label"];
  const displayPlayer=(player,config)=>({...player,healthMetric:healthMetric(player,config),metrics:playerMetrics(player,config)});
  const art=id=>({kind:'graphic',id});
- const CardFaceAsset=globalThis.PlayroomCardFaceAsset||(typeof require==='function'?require('../../../shared/presentation/card-face-asset.js'):null);
+ const ElementalCardAsset=globalThis.PlayroomElementalCardAsset||(typeof require==='function'?require('../../../shared/presentation/elemental-card-asset.js'):null);
  const cardActions=['movement','attack','ultimate'];
- const cardVariants=new Map();
- class ElementalCard extends CardFaceAsset {
-  print(card){
-   if(!cardVariants.has(card.element)){
-    // Cards of the same element share immutable art references.
-    const variants=Object.fromEntries(cardActions.map(action=>[action,Object.freeze(art('card-'+card.element+'-'+action))]));
-    cardVariants.set(card.element,Object.freeze(variants));
-   }
-   const artVariants=cardVariants.get(card.element);
-   return {...card,art:artVariants.attack,artVariants};
-  }
- }
- const elementalCard=new ElementalCard();
+ const elementalCard=new ElementalCardAsset({graphics:element=>cardActions.map(action=>[action,'card-'+element+'-'+action])});
 
  const roundOf=p=>({number:p.data.round,limit:null,starts:p.timeline?.roundStarts||[0]});
  const teamOf=(enabled,team)=>{
@@ -149,7 +137,7 @@
   return {id:'mage:'+d.round+':'+JSON.stringify(raw[0]?.board||[]),initial:0,final,scenes,groups};
  }
  // Geometry contains only public identities from the authorized projection.
- function sceneLayout(p){const d=p.data;return {geometry:{topology:'grid:'+d.size+':'+d.inset},zones:[{id:'field',kind:'board'},...d.players.map((v,owner)=>({id:'hand-'+owner,kind:'hand',owner,count:v.handCount}))],objects:d.players.flatMap((v,owner)=>[...(v.pos?[{ref:{namespace:'mage',id:String(owner)},zone:'field',owner,point:v.pos}]:[]),...(v.hand||[]).map((card,index)=>elementalCard.place(card.id,'hand-'+owner,index))]),interactions:p.actions.map(command=>{const source=command.cardId?{entity:elementalCard.ref(command.cardId)}:null,preview=(d.previews||[]).find(v=>v.command.cardId===command.cardId&&v.command.action===command.action&&v.command.direction===command.direction),point=preview?.cells?.find(cell=>cell.every(v=>Number.isInteger(v)&&v>=0&&v<d.size));return {command,kind:source?'select':'activate',...(source?{source}:{}),target:point?{zone:'field',cell:point[0]*d.size+point[1]}:command.type==='loot'&&d.loot?{zone:'hand-'+d.loot.victim,index:command.index}:{zone:'field'}};})};}
+ function sceneLayout(p){const d=p.data;return {geometry:{topology:'grid:'+d.size+':'+d.inset},zones:[{id:'field',kind:'board'},...d.players.map((v,owner)=>({id:'hand-'+owner,kind:'hand',owner,count:v.handCount}))],objects:d.players.flatMap((v,owner)=>[...(v.pos?[{ref:{namespace:'mage',id:String(owner)},zone:'field',owner,point:v.pos}]:[]),...elementalCard.placeVisible(v.hand||[],'hand-'+owner)]),interactions:p.actions.map(command=>{const source=command.cardId?{entity:elementalCard.ref(command.cardId)}:null,preview=(d.previews||[]).find(v=>v.command.cardId===command.cardId&&v.command.action===command.action&&v.command.direction===command.direction),point=preview?.cells?.find(cell=>cell.every(v=>Number.isInteger(v)&&v>=0&&v<d.size));return {command,kind:source?'select':'activate',...(source?{source}:{}),target:point?{zone:'field',cell:point[0]*d.size+point[1]}:command.type==='loot'&&d.loot?{zone:'hand-'+d.loot.victim,index:command.index}:{zone:'field'}};})};}
  metadata.rulebook.sections.push({title:message('book.teams'),blocks:[{type:'paragraph',text:message('book.teams-goal')},{type:'paragraph',text:message('book.teams-lives')},{type:'paragraph',text:message('book.shrink-lives')},{type:'paragraph',text:message('book.shrink-counter')}]});
  // Concise, separately authored player introduction; full rulebook stays intact.
  metadata.rulebook.brief={sections:[
