@@ -189,18 +189,36 @@
     const ready=commands.find(a=>a.type==='ready'),auto=commands.find(a=>a.type==='auto');
     if(ready||auto)return ready||auto;
     const d=projection.data,shots=d.shots[actor],knownSunk=d.announceSinking?d.sunk[actor]:[];
-    const blocked=new Set([...shots.filter(x=>!x.hit).map(x=>x.cell),...d.marks[actor],...knownSunk.flat()]);
-    const hits=shots.filter(x=>x.hit&&!knownSunk.flat().includes(x.cell)).map(x=>x.cell),available=new Set(commands.map(a=>a.cell));
-    const sizes=G.fleets[projection.preset].slice();
-    for(const ship of knownSunk){const index=sizes.indexOf(ship.length);if(index>=0)sizes.splice(index,1);}
-    const score=new Map();
-    if(hits.length)for(const length of sizes)for(let start=0;start<100;start++)for(const vertical of [false,true]){
-      const line=G.cells(start,length,vertical);if(!line||line.some(cell=>blocked.has(cell)))continue;
-      const matched=hits.filter(cell=>line.includes(cell));if(!matched.length)continue;
-      if(G.halo(line).some(cell=>hits.includes(cell)&&!line.includes(cell)))continue;
-      for(const cell of line)if(available.has(cell))score.set(cell,(score.get(cell)||0)+matched.length*matched.length);
+    const sunkCells=new Set(knownSunk.flat()),hits=shots.filter(shot=>shot.hit&&!sunkCells.has(shot.cell)).map(shot=>shot.cell);
+    const available=new Set(commands.map(command=>command.cell)),score=new Map();
+    if(hits.length&&(context.depth??2)===1){
+      for(const hit of hits)for(const cell of [hit-10,hit+10,...(hit%10?[hit-1]:[]),...(hit%10<9?[hit+1]:[])])if(available.has(cell))score.set(cell,1);
+    }else if(hits.length){
+      const blocked=new Set([...shots.filter(shot=>!shot.hit).map(shot=>shot.cell),...d.marks[actor],...sunkCells]);
+      const counts=new Map();
+      for(const size of G.fleets[projection.preset])counts.set(size,(counts.get(size)||0)+1);
+      for(const ship of knownSunk)counts.set(ship.length,Math.max(0,(counts.get(ship.length)||0)-1));
+      const hitSet=new Set(hits);
+      for(const [length,count] of counts){
+        if(!count)continue;
+        const visited=new Set();
+        // Only lines containing a hit can score. Visit each such placement once
+        // per orientation, and weight it by the number of unsunk ships of its size.
+        for(const hit of hits)for(const vertical of [false,true]){
+          const stride=vertical?10:1,offsetLimit=vertical?Math.floor(hit/10):hit%10;
+          for(let offset=0;offset<length&&offset<=offsetLimit;offset++){
+            const start=hit-offset*stride,key=2*start+Number(vertical);
+            if(visited.has(key))continue;
+            visited.add(key);
+            const line=G.cells(start,length,vertical);
+            if(!line||line.some(cell=>blocked.has(cell)))continue;
+            if(G.halo(line).some(cell=>hitSet.has(cell)&&!line.includes(cell)))continue;
+            const matched=line.filter(cell=>hitSet.has(cell)).length,weight=count*matched*matched;
+            for(const cell of line)if(available.has(cell))score.set(cell,(score.get(cell)||0)+weight);
+          }
+        }
+      }
     }
-    if((context.depth??2)===1&&hits.length){score.clear();for(const hit of hits)for(const cell of [hit-10,hit+10,...(hit%10?[hit-1]:[]),...(hit%10<9?[hit+1]:[])])if(available.has(cell))score.set(cell,1);}
     const best=Math.max(0,...score.values()),choices=best?commands.filter(a=>score.get(a.cell)===best):commands;
     const randomState={rng:context.rng??1};
     return choices[Math.floor(ports.random(randomState)*choices.length)];

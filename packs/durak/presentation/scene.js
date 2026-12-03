@@ -1,4 +1,4 @@
-(function(root,factory){const CardAsset=root.PlayroomCardAsset||(typeof require==='function'?require('../../../shared/presentation/card-asset.js'):null);const api=factory(CardAsset);if(typeof module==='object'&&module.exports)module.exports=api;root.PlayroomPackPresentation=api;})(globalThis,function(CardAsset){
+(function(root,factory){const CardAsset=root.PlayroomPlayingCardAsset||(typeof require==='function'?require('../../../shared/presentation/playing-card-asset.js'):null);const api=factory(CardAsset);if(typeof module==='object'&&module.exports)module.exports=api;root.PlayroomPackPresentation=api;})(globalThis,function(CardAsset){
  'use strict';const message=(key,params={})=>({key:'durak.'+key,params});
  const face=card=>card.joker?message(card.color==='red'?'card.red-joker':'card.black-joker'):message('card.face',{rank:card.rank>=11?message('rank.'+card.rank):card.rank,suit:card.suit});
  const metadata={saveProgress:'timeline',eventPresentation:'frame',cover:{kind:'asset',id:'assets/cover.webp'},name:message('meta.name'),description:message('meta.description'),scoreLabel:message('meta.wins'),
@@ -32,7 +32,7 @@
  class DurakDeck extends CardAsset {
     print(card,{role,trump}){
       if(role==='reveal')return card;
-      return {...card,rankLabel:card.rank>=11?message('rank.'+card.rank):card.rank,label:face(card),help:cardHelp(card,trump)};
+      return {...super.print(card),rankLabel:card.rank>=11?message('rank.'+card.rank):card.rank,label:face(card),help:cardHelp(card,trump)};
     }
  }
  const deck=new DurakDeck();
@@ -48,7 +48,7 @@
    players:d.hands.map((hand,player)=>({player,finishPlace:(d.ending?.groups||[]).findIndex(group=>group.includes(player))+1,hand:hand.map(paint),metrics:[{id:'wins',kind:'wins',value:projection.winners.includes(player)?1:0,label:metadata.scoreLabel,resultUsage:true}],role:player===d.defender?'defender':player===d.attacker?'attacker':'thrower',badges:player===d.defender?[{label:message(d.taking?'view.taking':'view.defender'),icon:d.taking?'takeCards':'shield',position:'avatar-bottom'}]:player===d.attacker?[{label:message('view.attacker'),icon:'sword',position:'avatar-bottom'}]:[]}))};};
 
  // Geometry contains only public identities from the authorized projection.
- function sceneLayout(p){const d=p.data;return {geometry:{topology:'fixed'},zones:[{id:'field',kind:'table'},{id:'selection-actions',kind:'controls'},{id:'stock',kind:'stock',count:d.drawPile.length},...d.hands.map((hand,owner)=>({id:'hand-'+owner,kind:'hand',owner,count:hand.length}))],objects:[...(d.trump?[{ref:{namespace:'trump',id:String(d.trump.id)},zone:'stock',index:0}]:[]),...d.hands.flatMap((hand,owner)=>hand.flatMap((card,index)=>card&&!card.hidden&&card.id!=null?[deck.place(card.id,'hand-'+owner,index)]:[])),...d.table.flatMap((pair,index)=>[pair.attack,pair.defense].filter(Boolean).map(card=>deck.place(card.id,'field',index)))],interactions:p.actions.map(command=>{if(command.card==null||command.type==='exchange')return {command,kind:'activate',target:{zone:'field'}};
+ function sceneLayout(p){const d=p.data;return {geometry:{topology:'fixed'},zones:[{id:'field',kind:'table'},{id:'selection-actions',kind:'controls'},{id:'stock',kind:'stock',count:d.drawPile.length},...d.hands.map((hand,owner)=>({id:'hand-'+owner,kind:'hand',owner,count:hand.length}))],objects:[...(d.trump?[{ref:{namespace:'trump',id:String(d.trump.id)},zone:'stock',index:0}]:[]),...d.hands.flatMap((hand,owner)=>deck.placeVisible(hand,'hand-'+owner)),...d.table.flatMap((pair,index)=>[pair.attack,pair.defense].filter(Boolean).map(card=>deck.place(card.id,'field',index)))],interactions:p.actions.map(command=>{if(command.card==null||command.type==='exchange')return {command,kind:'activate',target:{zone:'field'}};
     const target=command.type==='transfer'?{zone:'selection-actions'}:{zone:'field',index:Number.isInteger(command.target)?command.target:d.table.length};
     return deck.move(command.card,command,target);})};}
 

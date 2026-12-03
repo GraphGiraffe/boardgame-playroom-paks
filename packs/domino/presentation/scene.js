@@ -22,19 +22,15 @@
    const {a,b,join}=tileAsset.placement(card,command.side,chain);
    return {command,a,b,join,label:message(chain.length?'view.place-side':'view.place-first',{a,b,side:message('side.'+command.side),join}),help:message('view.orientation'),caption:message(chain.length?'view.place':'view.start')};
   }),
-  players:projection.data.hands.map((hand,player)=>({player,finishPlace:(projection.data.ending?.groups||[]).findIndex(group=>group.includes(player))+1,hand,metrics:[{id:'points',kind:'points',value:projection.data.points[player],label:metadata.scoreLabel,resultUsage:false}]})),stockCount:projection.data.stock.length});
+  players:projection.data.hands.map((hand,player)=>({player,finishPlace:(projection.data.ending?.groups||[]).findIndex(group=>group.includes(player))+1,hand:hand.map(card=>tileAsset.describe(card)),metrics:[{id:'points',kind:'points',value:projection.data.points[player],label:metadata.scoreLabel,resultUsage:false}]})),stockCount:projection.data.stock.length});
 
  // Geometry contains only public identities from the authorized projection.
  function sceneLayout(p){
-  const d=p.data,objects=[];
-  d.hands.forEach((hand,owner)=>hand.forEach((card,index)=>{
-   if(card&&!card.hidden&&card.id!=null)objects.push(tileAsset.place(card.id,'hand-'+owner,index));
-  }));
-  d.chain.forEach((tile,index)=>objects.push(tileAsset.place(tile.id,'field',index)));
+  const d=p.data,objects=[...d.hands.flatMap((hand,owner)=>tileAsset.placeVisible(hand,'hand-'+owner)),...tileAsset.placeVisible(d.chain,'field')];
   return {geometry:{topology:'fixed'},zones:[{id:'field',kind:'table'},{id:'stock',kind:'stock',count:d.stock.length},...d.hands.map((hand,owner)=>({id:'hand-'+owner,kind:'hand',owner,count:hand.length}))],objects,
    interactions:p.actions.map(command=>{
     if(command.card==null)return {command,kind:'activate',target:{zone:command.type==='draw'?'stock':'field'}};
-    return {command,kind:'move',source:{entity:tileAsset.ref(command.card)},activation:'select',gestures:{drag:true,swipe:false},target:{zone:'field',index:command.side==='left'?0:d.chain.length}};
+    return tileAsset.move(command.card,command,{zone:'field',index:command.side==='left'?0:d.chain.length});
    })};
  }
 

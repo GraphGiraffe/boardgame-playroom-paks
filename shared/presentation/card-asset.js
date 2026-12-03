@@ -8,7 +8,7 @@
   }
 
   move(id,command,target){
-   return {command,kind:'move',source:{entity:this.ref(id)},activation:'preference',gestures:{drag:true,swipe:true},target};
+   return this.moveBinding(id,command,target,'preference');
   }
  }
  if(typeof module==='object'&&module.exports)module.exports=CardAsset;

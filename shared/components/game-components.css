@@ -28,7 +28,7 @@ body.reduced-motion .player-panel.is-participant-affected,.reduced-motion .playe
 /* Interaction shape is part of the component, independent of a game's rules. */
 [data-interaction-shape="circle"]{border-radius:50%!important;}
 [data-interaction-shape="cell"]{border-radius:0!important;}
-:is(.game-scene,.app-game-layout) :is(.is-playable,.is-selected){outline:var(--interaction-ring-width,var(--size-border-2_0,2px)) solid var(--ui-action-outline,var(--color-interaction-available,#638658))!important;outline-offset:var(--ui-selection-offset,1px);}
+:is(.game-scene,.app-game-layout) :is(:focus-visible,.is-selected){outline:var(--interaction-ring-width,var(--size-border-2_0,2px)) solid var(--ui-action-outline,var(--color-interaction-available,#638658))!important;outline-offset:var(--ui-selection-offset,1px);}
 :is(.game-scene,.app-game-layout) .is-selected{outline-color:var(--color-interaction-selected,#d3aa45)!important;outline-offset:var(--ui-selection-offset,1px);}
 [data-interaction-shape="circle"]{--interaction-ring-width:2px;}
 
@@ -80,11 +80,11 @@ body.reduced-motion .player-panel.is-participant-affected,.reduced-motion .playe
 .card-deck-art .card-deck-print .inline-index-face .shared-card-corner.bottom{top:auto!important;left:auto!important;bottom:3px!important;right:4px!important}
 
 /* Interaction follows the object's printed contour, including rotated pieces. */
-:is(.game-scene,.app-game-layout) :is(.is-playable,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover){--piece-interaction-color:var(--ui-action-outline,var(--color-interaction-available,#638658));outline-offset:-2px!important;}
+:is(.game-scene,.app-game-layout) :is(:focus-visible,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover){--piece-interaction-color:var(--ui-action-outline,var(--color-interaction-available,#638658));outline-offset:-2px!important;}
 :is(.game-scene,.app-game-layout) :is(.is-selected,.solitaire-hint){--piece-interaction-color:var(--color-interaction-selected,#d3aa45);}
-:is(.game-scene,.app-game-layout) :is(.is-playable,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover):has(.piece-contour){outline:none!important;}
-:is(.game-scene,.app-game-layout) :is(.is-playable,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover) .piece-contour{stroke:var(--piece-interaction-color)!important;}
-:is(.game-scene,.app-game-layout) :is(.is-playable,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover) .card-outline{stroke:var(--piece-interaction-color)!important;}
+:is(.game-scene,.app-game-layout) :is(:focus-visible,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover):has(.piece-contour){outline:none!important;}
+:is(.game-scene,.app-game-layout) :is(:focus-visible,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover) .piece-contour{stroke:var(--piece-interaction-color)!important;}
+:is(.game-scene,.app-game-layout) :is(:focus-visible,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover) .card-outline{stroke:var(--piece-interaction-color)!important;}
 
 /* Drag destinations use the same contour as selection, without a rectangular halo. */
 :is(.game-scene,.app-game-layout) [data-drop-piece].playroom-drop-hover{outline-offset:-2px!important;box-shadow:none!important;--piece-interaction-color:var(--color-interaction-selected,#d3aa45);}
@@ -92,8 +92,8 @@ body.reduced-motion .player-panel.is-participant-affected,.reduced-motion .playe
 
 /* A steady contour avoids invalidating inherited styles across the board on every frame. */
 :is(.game-scene,.app-game-layout){--piece-highlight-strength:100%}
-:is(.game-scene,.app-game-layout) :is(.is-playable,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover){outline-color:color-mix(in srgb,var(--piece-interaction-color,var(--color-interaction-available,#638658)) var(--piece-highlight-strength),transparent)!important}
-:is(.game-scene,.app-game-layout) :is(.is-playable,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover) :is(.piece-contour,.card-outline){stroke-opacity:var(--piece-highlight-strength)}
+:is(.game-scene,.app-game-layout) :is(:focus-visible,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover){outline-color:color-mix(in srgb,var(--piece-interaction-color,var(--color-interaction-available,#638658)) var(--piece-highlight-strength),transparent)!important}
+:is(.game-scene,.app-game-layout) :is(:focus-visible,.is-selected,.solitaire-hint,.is-drop-target,.playroom-drop-hover) :is(.piece-contour,.card-outline){stroke-opacity:var(--piece-highlight-strength)}
 .player-score.is-token-counter.is-overlapping{gap:0!important;isolation:isolate}
 .player-score.is-overlapping .counter-token{position:relative}
 .player-score.is-overlapping .counter-token+.counter-token{margin-left:calc(var(--counter-token-width,13px) * -.54)}

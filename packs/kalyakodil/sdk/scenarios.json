@@ -14,10 +14,21 @@
           "wordChanges": 1,
           "themeChanges": 1,
           "topicHint": true,
-          "durationSeconds": 30
+          "durationSeconds": 30,
+          "preparationSeconds": 5
         }
       },
       "steps": [
+        {
+          "advance": 1
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
         {
           "advance": 5000,
           "expect": {
@@ -95,10 +106,21 @@
           "difficulty": "easy,medium",
           "wordChanges": 1,
           "topicHint": true,
-          "durationSeconds": 30
+          "durationSeconds": 30,
+          "preparationSeconds": 5
         }
       },
       "steps": [
+        {
+          "advance": 1
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
         {
           "advance": 5000,
           "expect": {
@@ -185,10 +207,18 @@
         "options": {
           "confirmWhileDrawing": true,
           "answerMode": "named",
-          "durationSeconds": 30
+          "durationSeconds": 30,
+          "preparationSeconds": 5
         }
       },
       "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
         {
           "advance": 5000
         },
@@ -234,10 +264,18 @@
         "options": {
           "confirmWhileDrawing": false,
           "answerMode": "named",
-          "durationSeconds": 30
+          "durationSeconds": 30,
+          "preparationSeconds": 5
         }
       },
       "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
         {
           "advance": 5000
         },
@@ -726,6 +764,23 @@
       },
       "steps": [
         {
+          "actor": 0,
+          "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "begin-drawing",
+            "roundId": 1
+          }
+        },
+        {
           "advance": 3000
         },
         {
@@ -798,10 +853,18 @@
           "durationSeconds": 30,
           "roundLimit": 10,
           "difficulty": "easy",
-          "roundMode": "rounds"
+          "roundMode": "rounds",
+          "overtimeSeconds": 15
         }
       },
       "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
         {
           "actor": 0,
           "command": {
@@ -832,6 +895,16 @@
           },
           "expect": {
             "data.stopRequested": true
+          }
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "begin-drawing",
+            "roundId": 1
           }
         },
         {
@@ -962,10 +1035,18 @@
           "durationSeconds": 30,
           "roundLimit": 10,
           "difficulty": "easy",
-          "roundMode": "rounds"
+          "roundMode": "rounds",
+          "overtimeSeconds": 15
         }
       },
       "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
         {
           "actor": 1,
           "command": {
@@ -984,6 +1065,16 @@
           },
           "expect": {
             "data.stopRequested": true
+          }
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "begin-drawing",
+            "roundId": 1
           }
         },
         {
@@ -1250,6 +1341,23 @@
       },
       "steps": [
         {
+          "actor": 0,
+          "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "begin-drawing",
+            "roundId": 1
+          }
+        },
+        {
           "advance": 3000
         },
         {
@@ -1323,6 +1431,23 @@
         }
       },
       "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "begin-drawing",
+            "roundId": 1
+          }
+        },
         {
           "advance": 3000
         },
@@ -1782,10 +1907,28 @@
           "durationSeconds": 180,
           "roundLimit": 10,
           "difficulty": "hard",
-          "roundMode": "rounds"
+          "roundMode": "rounds",
+          "overtimeSeconds": 15
         }
       },
       "steps": [
+        {
+          "actor": 0,
+          "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "begin-drawing",
+            "roundId": 1
+          }
+        },
         {
           "advance": 3000
         },
@@ -2263,11 +2406,28 @@
         {
           "actor": 0,
           "command": {
+            "type": "finish-tools",
+            "roundId": 1
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
             "type": "stop",
             "roundId": 1
           },
           "expect": {
             "data.voteDeadline": 30000
+          }
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "actor": 0,
+          "command": {
+            "type": "begin-drawing",
+            "roundId": 1
           }
         },
         {
