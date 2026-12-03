@@ -42,7 +42,7 @@ function nextQuestion(p,now){
 }
 const drawing=d=>d.phase==='drawing';
 const judging=d=>d.phase==='answer'||d.phase==='overtime';
-const mayGrade=d=>judging(d)&&(d.settings.answerMode==='oral'||d.response!==null||d.phase==='overtime');
+const mayGrade=d=>judging(d)&&(d.settings.answerMode==='oral'||d.settings.answerSeconds===0||d.response!==null||d.phase==='overtime');
 const canAnswer=(d,actor)=>d.phase==='answer'&&d.artist===actor&&d.settings.answerMode==='text'&&d.response===null;
 const definition={
  contractVersion:1,id:'doodling',rounds:true,minPlayers:2,maxPlayers:12,
