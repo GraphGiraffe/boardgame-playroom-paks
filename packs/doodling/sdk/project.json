@@ -1,0 +1,6 @@
+{
+  "contractVersion": 1,
+  "rules": ["domain/game.js"],
+  "presentation": ["presentation/scene.js"],
+  "options": {"playerCount": 4, "firstPlayer": 0, "preset": "classic", "rng": 1, "now": 0, "options": {}}
+}

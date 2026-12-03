@@ -1,0 +1,355 @@
+{
+  "fields": [
+    {
+      "key": "gridSize",
+      "label": {
+        "key": "doodling.gridSize"
+      },
+      "control": "slider",
+      "default": 16,
+      "options": [
+        {
+          "value": 12,
+          "label": {
+            "key": "doodling.gridSize.0"
+          }
+        },
+        {
+          "value": 16,
+          "label": {
+            "key": "doodling.gridSize.1"
+          }
+        },
+        {
+          "value": 20,
+          "label": {
+            "key": "doodling.gridSize.2"
+          }
+        },
+        {
+          "value": 25,
+          "label": {
+            "key": "doodling.gridSize.3"
+          }
+        }
+      ],
+      "help": {
+        "key": "doodling.gridSize.help"
+      },
+      "kind": "option",
+      "valueType": "integer"
+    },
+    {
+      "key": "questionRounds",
+      "label": {
+        "key": "doodling.questionRounds"
+      },
+      "control": "slider",
+      "default": 1,
+      "options": [
+        {
+          "value": 1,
+          "label": {
+            "key": "doodling.questionRounds.0"
+          }
+        },
+        {
+          "value": 2,
+          "label": {
+            "key": "doodling.questionRounds.1"
+          }
+        },
+        {
+          "value": 3,
+          "label": {
+            "key": "doodling.questionRounds.2"
+          }
+        }
+      ],
+      "kind": "option",
+      "valueType": "integer"
+    },
+    {
+      "key": "showSeconds",
+      "label": {
+        "key": "doodling.showSeconds"
+      },
+      "control": "slider",
+      "default": 1.0,
+      "options": [
+        {
+          "value": 0.5,
+          "label": {
+            "key": "doodling.showSeconds.0"
+          }
+        },
+        {
+          "value": 1.0,
+          "label": {
+            "key": "doodling.showSeconds.1"
+          }
+        },
+        {
+          "value": 1.5,
+          "label": {
+            "key": "doodling.showSeconds.2"
+          }
+        },
+        {
+          "value": 2.0,
+          "label": {
+            "key": "doodling.showSeconds.3"
+          }
+        }
+      ],
+      "kind": "option",
+      "valueType": "number"
+    },
+    {
+      "key": "drawSeconds",
+      "label": {
+        "key": "doodling.drawSeconds"
+      },
+      "control": "slider",
+      "default": 3,
+      "options": [
+        {
+          "value": 2,
+          "label": {
+            "key": "doodling.drawSeconds.0"
+          }
+        },
+        {
+          "value": 3,
+          "label": {
+            "key": "doodling.drawSeconds.1"
+          }
+        },
+        {
+          "value": 4,
+          "label": {
+            "key": "doodling.drawSeconds.2"
+          }
+        },
+        {
+          "value": 5,
+          "label": {
+            "key": "doodling.drawSeconds.3"
+          }
+        },
+        {
+          "value": 6,
+          "label": {
+            "key": "doodling.drawSeconds.4"
+          }
+        },
+        {
+          "value": 7,
+          "label": {
+            "key": "doodling.drawSeconds.5"
+          }
+        },
+        {
+          "value": 8,
+          "label": {
+            "key": "doodling.drawSeconds.6"
+          }
+        },
+        {
+          "value": 9,
+          "label": {
+            "key": "doodling.drawSeconds.7"
+          }
+        },
+        {
+          "value": 10,
+          "label": {
+            "key": "doodling.drawSeconds.8"
+          }
+        }
+      ],
+      "kind": "option",
+      "valueType": "integer"
+    },
+    {
+      "key": "answerSeconds",
+      "label": {
+        "key": "doodling.answerSeconds"
+      },
+      "control": "slider",
+      "default": 5,
+      "options": [
+        {
+          "value": 3,
+          "label": {
+            "key": "doodling.answerSeconds.0"
+          }
+        },
+        {
+          "value": 4,
+          "label": {
+            "key": "doodling.answerSeconds.1"
+          }
+        },
+        {
+          "value": 5,
+          "label": {
+            "key": "doodling.answerSeconds.2"
+          }
+        },
+        {
+          "value": 6,
+          "label": {
+            "key": "doodling.answerSeconds.3"
+          }
+        },
+        {
+          "value": 7,
+          "label": {
+            "key": "doodling.answerSeconds.4"
+          }
+        },
+        {
+          "value": 8,
+          "label": {
+            "key": "doodling.answerSeconds.5"
+          }
+        },
+        {
+          "value": 9,
+          "label": {
+            "key": "doodling.answerSeconds.6"
+          }
+        },
+        {
+          "value": 10,
+          "label": {
+            "key": "doodling.answerSeconds.7"
+          }
+        },
+        {
+          "value": 0,
+          "label": {
+            "key": "doodling.answerSeconds.8"
+          }
+        }
+      ],
+      "help": {
+        "key": "doodling.answerSeconds.help"
+      },
+      "kind": "option",
+      "valueType": "integer"
+    },
+    {
+      "key": "answerMode",
+      "label": {
+        "key": "doodling.answerMode"
+      },
+      "control": "slider",
+      "default": "text",
+      "options": [
+        {
+          "value": "text",
+          "label": {
+            "key": "doodling.answerMode.0"
+          }
+        },
+        {
+          "value": "oral",
+          "label": {
+            "key": "doodling.answerMode.1"
+          }
+        }
+      ],
+      "help": {
+        "key": "doodling.answerMode.help"
+      },
+      "kind": "option",
+      "valueType": "string"
+    },
+    {
+      "key": "cycles",
+      "label": {
+        "key": "doodling.cycles"
+      },
+      "control": "slider",
+      "default": 2,
+      "options": [
+        {
+          "value": 1,
+          "label": {
+            "key": "doodling.cycles.0"
+          }
+        },
+        {
+          "value": 2,
+          "label": {
+            "key": "doodling.cycles.1"
+          }
+        },
+        {
+          "value": 3,
+          "label": {
+            "key": "doodling.cycles.2"
+          }
+        },
+        {
+          "value": 4,
+          "label": {
+            "key": "doodling.cycles.3"
+          }
+        },
+        {
+          "value": 5,
+          "label": {
+            "key": "doodling.cycles.4"
+          }
+        },
+        {
+          "value": 0,
+          "label": {
+            "key": "doodling.cycles.5"
+          }
+        }
+      ],
+      "kind": "option",
+      "valueType": "integer"
+    }
+  ],
+  "groups": [
+    {
+      "id": "sheets",
+      "label": {
+        "key": "doodling.group.sheets"
+      },
+      "fields": [
+        "gridSize",
+        "questionRounds"
+      ],
+      "placement": "main"
+    },
+    {
+      "id": "timers",
+      "label": {
+        "key": "doodling.group.timers"
+      },
+      "fields": [
+        "showSeconds",
+        "drawSeconds",
+        "answerSeconds"
+      ],
+      "placement": "main"
+    },
+    {
+      "id": "match",
+      "label": {
+        "key": "doodling.group.match"
+      },
+      "fields": [
+        "answerMode",
+        "cycles"
+      ],
+      "placement": "main"
+    }
+  ]
+}
