@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["kalyakodil"] = {
   "id": "kalyakodil",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -1430,7 +1430,16 @@
       ]
     }
   },
-  "releases": [],
+  "releases": [
+    {
+      "version": "0.2.5",
+      "changes": [
+        {
+          "key": "release.ink-stream"
+        }
+      ]
+    }
+  ],
   "matchSeries": {
     "scoreMetric": "points",
     "defaultMode": "games",
