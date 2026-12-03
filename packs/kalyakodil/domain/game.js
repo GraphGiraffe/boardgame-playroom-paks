@@ -177,7 +177,7 @@ const definition={
  }
  return out;},
  inputs(position,actor){const p=state(position),d=p.data;if(p.status!=='playing')return [];
- if(d.phase==='drawing'&&actor===d.artist&&d.operations.length<4096)return [{command:command(p,actor,'draw'),visibility:'public',fields:{operation:{kind:'ink'}}}];
+ if(d.phase==='drawing'&&actor===d.artist&&d.operations.length<4096)return [{command:command(p,actor,'draw'),visibility:'public',fields:{operation:{kind:'ink',batch:true}}}];
  if(d.phase==='drawing'&&actor!==d.artist&&canGuess(d,actor))return [{command:command(p,actor,'guess'),visibility:'private',fields:{text:{kind:'text',maxLength:80}}}];return [];},
  reduce(position,actor,c,context){
  // The SDK can retain prior positions for history. Copy only collections that
@@ -220,7 +220,20 @@ const definition={
   if(!canGiveUp(d,actor))throw Error('KALY_ARTIST');
   if(oral(d))completeOralRound(p,-1,now);else endRound(p,-1,'',true,now);
  }
- else if(c.type==='draw'){if(d.phase!=='drawing'||actor!==d.artist)throw Error('KALY_DRAW');const operation=c.operation;if(!operation||typeof operation!=='object'||Array.isArray(operation))throw Error('KALY_INK');if(operation.kind==='stroke'&&d.settings.strokeBudget>0&&d.operations.filter(o=>o&&typeof o==='object'&&!Array.isArray(o)&&o.kind==='stroke').length>=d.settings.strokeBudget)throw Error('KALY_STROKE_BUDGET');if(d.settings.noErase&&operation.kind==='clear')throw Error('KALY_NO_ERASE');if(d.operations.some(v=>v&&typeof v==='object'&&!Array.isArray(v)&&v.id===operation.id))throw Error('KALY_DUPLICATE_INK');d.operations=[...d.operations,operation];}
+ else if(c.type==='draw'){if(d.phase!=='drawing'||actor!==d.artist)throw Error('KALY_DRAW');const operation=c.operation;
+  if(!operation||typeof operation!=='object'||Array.isArray(operation))throw Error('KALY_INK');
+  const operations=operation.kind==='batch'?operation.strokes:[operation];
+  if(!Array.isArray(operations)||!operations.length||operations.length>8||d.operations.length+operations.length>4096)throw Error('KALY_INK');
+  const ids=new Set(d.operations.map(o=>o&&typeof o==='object'&&!Array.isArray(o)?o.id:null));
+  let strokeCount=0;
+  for(const ink of operations){
+   if(!ink||typeof ink!=='object'||Array.isArray(ink)||operation.kind==='batch'&&ink.kind!=='stroke')throw Error('KALY_INK');
+   if(ink.kind==='stroke')strokeCount++;
+   if(d.settings.noErase&&ink.kind==='clear')throw Error('KALY_NO_ERASE');
+   if(ids.has(ink.id))throw Error('KALY_DUPLICATE_INK');ids.add(ink.id);
+  }
+  if(strokeCount&&d.settings.strokeBudget>0&&d.operations.filter(o=>o&&typeof o==='object'&&!Array.isArray(o)&&o.kind==='stroke').length+strokeCount>d.settings.strokeBudget)throw Error('KALY_STROKE_BUDGET');
+  d.operations=[...d.operations,...operations];}
  else if(c.type==='guess'){if(d.phase!=='drawing'||actor===d.artist||!canGuess(d,actor)||typeof c.text!=='string'||!normal(c.text))throw Error('KALY_GUESS');// Track attempts independently of the bounded public transcript.
  const attempts=d.attempts=d.attempts?.slice()??players(p.playerCount).map(i=>d.guesses.filter(g=>g.actor===i).length);
  const sequence=attempts.reduce((sum,n)=>sum+n,0),number=++attempts[actor];
