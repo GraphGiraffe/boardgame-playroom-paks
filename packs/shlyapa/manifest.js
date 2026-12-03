@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["shlyapa"] = {
   "id": "shlyapa",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -25,6 +25,9 @@
   },
   "name": {
     "key": "hat.name"
+  },
+  "tagline": {
+    "key": "hat.description"
   },
   "minPlayers": 2,
   "maxPlayers": 12,
