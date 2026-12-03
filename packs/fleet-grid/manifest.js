@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["fleet-grid"] = {
   "id": "fleet-grid",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "name": {
     "key": "battleship.meta.name"
   },

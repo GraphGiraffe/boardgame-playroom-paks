@@ -57,7 +57,7 @@
     teamLives:d.teamLives,startingBases:d.startingBases,config:d.config,players:arenaPlayers,
     tileAssets:Object.fromEntries(tiles.map(tile=>[tile,art('terrain-'+tile)])),
     tileLabels:Object.fromEntries(tiles.map(tile=>[tile,message('tile.'+tile)])),
-    window:d.window,loot:d.loot,previews:d.previews,planned:d.planned,frames,shields:d.shields},
+    window:d.window,loot:d.loot,previews:d.previews,planned:d.planned,shields:d.shields},
    plan:presentationPlan(d,frames),contractVersion:1,id:'mage-arena',family:'board',handLayout:'overlap',
    commandParameters:{
     action:{label:message('ui.action'),values:cardActions.map(value=>({value,label:message('ui.'+value),art:art('action-'+value)}))},
