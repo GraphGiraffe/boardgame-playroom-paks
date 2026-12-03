@@ -50,7 +50,10 @@
   const {hands,stock,...table}=position.data;
   return {...table,points:score(position),hands:hands.map((hand,player)=>position.openHands||player===viewer?hand:visibility.concealed(hand.length)),stock:visibility.concealed(stock.length)};
  }
- function bot(projection,actor,commands,memory,context={}){return commands.slice().sort((a,b)=>{const left=projection.data.hands[actor].find(tile=>tile.id===a.card),right=projection.data.hands[actor].find(tile=>tile.id===b.card);const hand=projection.data.hands[actor],value=t=>!t?0:(context.depth===1?1:t.a+t.b)+(context.depth===3?hand.filter(o=>o.a===t.a||o.b===t.a||o.a===t.b||o.b===t.b).length+(t.a===t.b?3:0):0);return value(right)-value(left);})[0];}
+ function bot(projection,actor,commands,memory,context={}){
+  // A forced move or an equal score for all playable tiles needs no ranking.
+  if(commands.length<2||context.depth===1)return commands[0];
+  return commands.slice().sort((a,b)=>{const left=projection.data.hands[actor].find(tile=>tile.id===a.card),right=projection.data.hands[actor].find(tile=>tile.id===b.card);const hand=projection.data.hands[actor],value=t=>!t?0:(t.a+t.b)+(context.depth===3?hand.filter(o=>o.a===t.a||o.b===t.a||o.a===t.b||o.b===t.b).length+(t.a===t.b?3:0):0);return value(right)-value(left);})[0];}
  function score(position){
   const points=Array(position.playerCount).fill(0),winner=position.winners[0];
   if(position.status==='finished'&&winner!==undefined)points[winner]=position.data.hands.reduce((sum,hand,player)=>player===winner?sum:sum+pips(hand),0);
@@ -59,5 +62,5 @@
  function result(position){const values=position.data.hands.map(pips);return {winners:position.winners,...Ending.result(position.data.ending),
   places:Ending.places(position.data.ending,values,false),metrics:[{id:'pips',values,order:'asc'},{id:'points',values:score(position)}]};}
  function localChoices(p){if(p.actor<0||p.status!=='playing'||p.audience==='public')return [];return actions(p,p.actor);}
- return Object.freeze({contractVersion:1,rounds:true,id:'domino',turnOrder:p=>({next:Ending.next(p.data.ending,p.turn)}),minPlayers:2,maxPlayers:4,create,validate,actions,localChoices,reduce,project,bot,score,result,oriented,pips});
+ return Object.freeze({contractVersion:1,rounds:true,id:'domino',localViewEvents:'none',turnOrder:p=>({next:Ending.next(p.data.ending,p.turn)}),minPlayers:2,maxPlayers:4,create,validate,actions,localChoices,reduce,project,bot,score,result,oriented,pips});
 });

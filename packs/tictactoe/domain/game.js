@@ -71,6 +71,6 @@
       metrics:[{id:'wins', values}]};
   }
   function localChoices(p){if(p.actor<0||p.status!=='playing')return [];return actions(p,p.actor);}
- return Object.freeze({contractVersion:1, id:'tictactoe', minPlayers:2, maxPlayers:2,
+ return Object.freeze({contractVersion:1, id:'tictactoe',localViewEvents:'none', minPlayers:2, maxPlayers:2,
     create, validate, actions,localChoices, reduce, project, bot, result});
 });

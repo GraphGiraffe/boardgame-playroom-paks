@@ -254,7 +254,22 @@
  function draft(p){const mine=p.data.players[p.actor];return p.actor===p.viewer&&p.status==='playing'&&p.data.phase==='planning'&&p.data.config.steps===2&&p.data.window.participants.includes(p.actor)&&mine?.pos&&!mine.draft&&!mine.plan?{mode:'sequence',select:['plan'],commit:['plan'],count:2,cancel:'unready'}:null;}
  function draftProjection(p,actions){const d=clone(p.data),first=actions[0];if(first)d.players[p.actor].draft={...first,element:d.players[p.actor].hand.find(card=>card.id===first.cardId)?.element};return {...p,data:d};}
  function localChoices(p){const d=p.data,id=p.actor;if(id<0||p.status!=='playing')return [];if(d.phase==='loot')return id===p.viewer&&id===d.loot.player?Array.from({length:d.loot.count},(_,index)=>({command:{type:'loot',index},visibility:'private'})):[];if(d.phase==='respawn')return id===d.respawn[0]?freeBases(d).map(pos=>({command:{type:'respawn',pos},visibility:'public'})):[];if(id!==p.viewer||!d.window.participants.includes(id))return [];const mine=d.players[id];return (d.window.ready.includes(id)?[{type:'unready'}]:[...plans(d,id,mine.draft),...(mine.draft?[{type:'unready'}]:[])]).map(command=>({command,visibility:'private'}));}
- function localData(p){const d=clone(p.data),viewer=p.viewer,first=d.players[viewer]?.draft||d.players[viewer]?.plan?.steps?.[0];let planned=d;if(first){planned=clone(d);planned.window={plans:{[viewer]:first}};resolve(planned,{preview:true});}const route=first?planned.frames.flatMap(f=>(f.motions||[]).filter(m=>m.player===viewer)):[];d.previews=viewer<0?[]:plans(d,viewer,first).map(c=>({command:c,origin:clone(planned.players[viewer]?.pos||null),cells:geometry(planned,viewer,c)}));if(first)d.planned={command:clone(first),origin:clone(d.players[viewer].pos),pos:clone(planned.players[viewer].pos),cells:geometry(d,viewer,first),motions:route};return d;}
+ function localData(p){
+  const d=p.data,viewer=p.viewer,first=d.players[viewer]?.draft||d.players[viewer]?.plan?.steps?.[0];
+  let planned=d;
+  if(first){
+   // Resolving a preview mutates its simulated board. All other reads use
+   // the already authorized position, including the UI's original origin.
+   planned=clone(d);
+   planned.window={plans:{[viewer]:first}};
+   resolve(planned,{preview:true});
+  }
+  const origin=planned.players[viewer]?.pos??null;
+  const previews=viewer<0?[]:plans(d,viewer,first).map(command=>({command,origin,cells:geometry(planned,viewer,command)}));
+  if(!first)return {...d,previews};
+  const motions=planned.frames.flatMap(frame=>(frame.motions||[]).filter(motion=>motion.player===viewer));
+  return {...d,previews,planned:{command:first,origin:d.players[viewer].pos,pos:origin,cells:geometry(d,viewer,first),motions}};
+ }
 
  function validPlan(d,id,c,first){return plans(d,id,first).some(p=>Object.keys(c).length===Object.keys(p).length&&Object.keys(p).every(k=>p[k]===c[k]));}
  const validCard=(card,c)=>!!card&&typeof card.id==='string'&&/^card:(0|[1-9]\d*)$/.test(card.id)&&Number(card.id.slice(5))<4*c.copies&&card.element===elements[Math.floor(Number(card.id.slice(5))/c.copies)];
@@ -282,5 +297,5 @@
   return true;
  }
  function bot(projection,actor,commands,memory,context){const choices=commands.filter(c=>c.type!=='unready');return Bots.choose(projection,actor,choices.length?choices:commands,rules,context);}
- return Object.freeze({contractVersion:1,id:'mage-brawl',turnOrder:()=>null,derivedFields:{plan:['element']},minPlayers:2,maxPlayers:8,rounds:true,botHandlesDifficulty:true,storageState:data=>({...data,frames:[]}),create,validate,actions,localChoices,localData,draft,draftProjection,reduce,project,bot,result,decisionWindow,botContext:s=>({seed:s.data.seed}),geometry,rules,checkpoint});
+ return Object.freeze({contractVersion:1,id:'mage-brawl',localViewEvents:'none',turnOrder:()=>null,derivedFields:{plan:['element']},minPlayers:2,maxPlayers:8,rounds:true,botHandlesDifficulty:true,storageState:data=>({...data,frames:[]}),create,validate,actions,localChoices,localData,draft,draftProjection,reduce,project,bot,result,decisionWindow,botContext:s=>({seed:s.data.seed}),geometry,rules,checkpoint});
 });

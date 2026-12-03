@@ -125,16 +125,25 @@ const checkerArt=(king,movable)=>`<svg class="checker-art" viewBox="0 0 100 100"
  }
  const tokenShapes={heart:'M12 21S2 14 2 8a5 5 0 0 1 10-2A5 5 0 0 1 22 8c0 6-10 13-10 13Z',meeple:'M9 3a3 3 0 1 1 6 0v3l7 6-3 3-4-3 4 10h-6l-1-6-1 6H5l4-10-4 3-3-3 7-6Z',crown:'M3 6l5 5 4-8 4 8 5-5-2 13H5ZM6 22h12'};
  // Structured items separate physical identity/selection from their printed markup.
- function handLayout(items,{width='var(--scene-card-width,var(--size-card))',peek='24px'}={}){
+ function handColumns(items,isRaised,{width='var(--scene-card-width,var(--size-card))',peek='24px'}={}){
+  const narrow=`minmax(${peek},${width})`,columns=[];
+  let raised=items.length>0&&isRaised(items[0]);
+  for(let i=0;i<items.length;i++){
+   const last=i===items.length-1,next=!last&&isRaised(items[i+1]);
+   columns.push(last||raised||next?width:narrow);
+   raised=next;
+  }
+  return columns.join(' ');
+ }
+ function handLayout(items,options){
   if(!Array.isArray(items))throw Error('HAND_ITEMS_REQUIRED');
   const ids=new Set();
   for(const item of items){
-   if(!item||typeof item.id!=='string'||!item.id||typeof item.html!=='string'||ids.has(item.id)||['selected','locked'].some(key=>item[key]!==undefined&&typeof item[key]!=='boolean'))throw Error('HAND_ITEM_INVALID');
+   if(!item||typeof item.id!=='string'||!item.id||typeof item.html!=='string'||ids.has(item.id)||(item.selected!==undefined&&typeof item.selected!=='boolean')||(item.locked!==undefined&&typeof item.locked!=='boolean'))throw Error('HAND_ITEM_INVALID');
    ids.add(item.id);
   }
-  const raised=items.map(item=>item.selected===true||item.locked===true);
   return {html:items.map(item=>item.html).join(''),count:items.length,
-   columns:items.map((item,i)=>i===items.length-1||raised[i]||raised[i+1]?width:`minmax(${peek},${width})`).join(' ')};
+   columns:handColumns(items,item=>item.selected===true||item.locked===true,options)};
  }
  function tokenStrip({value,capacity=1,icon}={}){
   if(!Number.isSafeInteger(value)||value<0||!Number.isSafeInteger(capacity)||capacity<0||capacity>64||!Object.hasOwn(tokenShapes,icon))throw Error('TOKEN_STRIP_INVALID');
@@ -174,11 +183,14 @@ const checkerArt=(king,movable)=>`<svg class="checker-art" viewBox="0 0 100 100"
     `<rect class="card-rim piece-contour" x="1.5" y="1.5" width="97" height="${height-6}" rx="11.5" fill="none" stroke="${esc(rim)}" stroke-width="3"/>`+
     `<rect class="card-outline" x=".5" y=".5" width="99" height="${height-4}" rx="12.5" fill="none" stroke="var(--card-outline,#94a58f)" stroke-width="1"/>`});
  }
- function cardPose({x,half,count,enabled=true,maxAngle=9,minAngle=3,countAngle=12,radiusDivisor=10}){
-  if(!enabled)return {angle:0,y:0};
-  half=Math.max(1,half);x=Math.max(-half,Math.min(half,x));
+ function handArc({half,count,enabled=true,maxAngle=9,minAngle=3,countAngle=12,radiusDivisor=10}){
+  if(!enabled)return ()=>({angle:0,y:0});
+  half=Math.max(1,half);
   const angle=Math.min(maxAngle,minAngle+countAngle/Math.max(1,count)),radius=Math.max(half/Math.sin(angle*Math.PI/180),half*half/radiusDivisor);
-  return {angle:Math.asin(x/radius)*180/Math.PI,y:radius-Math.sqrt(radius*radius-x*x)};
+  return x=>{
+   x=Math.max(-half,Math.min(half,x));
+   return {angle:Math.asin(x/radius)*180/Math.PI,y:radius-Math.sqrt(radius*radius-x*x)};
+  };
  }
  function cardBack({backUrl='',shape='portrait'}={}){
   return cardFrame(`<svg class="piece-art card-back-art" viewBox="0 0 70 98" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${backUrl?`<image href="${esc(backUrl)}" width="70" height="98" preserveAspectRatio="xMidYMid meet"/>`:'<rect width="70" height="98" rx="12" fill="#fffdf3"/><rect x="5" y="5" width="60" height="88" rx="7" fill="#3d6853"/><rect x="10.5" y="10.5" width="49" height="77" rx="5" fill="none" stroke="#b7c9a9" stroke-opacity=".47"/><path d="M35 30C38 43 41 46 54 49C41 52 38 55 35 68C32 55 29 52 16 49C29 46 32 43 35 30Z" fill="#dce8c8"/>'}</svg>`,{shape});
@@ -285,11 +297,58 @@ const checkerArt=(king,movable)=>`<svg class="checker-art" viewBox="0 0 100 100"
   return cardFrame(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-character-style="${esc(style)}" data-character-id="${esc(character)}"><image href="${esc(uri)}" x="4" y="20" width="92" height="96" preserveAspectRatio="xMidYMid meet"/></svg>`);
  }
  // A type owns geometry/rendering operations. Asset variants and pack rules specialize it.
+ const suitOrder=new Map(['♥','♦','♣','♠'].map((suit,index)=>[suit,index]));
+ const elementOrder=new Map(['air','earth','water','fire','green','yellow','blue','red'].map((element,index)=>[element,index]));
+ const faceRanks=Object.freeze({J:11,Q:12,K:13,A:14});
+ const compare=(a,b)=>a===b?0:a<b?-1:1;
+ class GameElement {
+  constructor(ratio){this.ratio=Object.freeze(ratio);}
+  transferFrames(from,to,options){return root.PlayroomMotion.transferFrames(from,to,options);}
+ }
+ class CardDeck extends GameElement {
+  constructor(stacking){super([5,7]);this.stacking=Object.freeze(stacking);}
+  orderHand(cards,mode){
+   if(mode==='received')return cards;
+   const byType=mode==='type';
+   const type=card=>{
+    if(card.joker)return Infinity;
+    const element=card.element||card.color;
+    return (element?elementOrder.get(element):suitOrder.get(card.suit))??Infinity;
+   };
+   const rank=card=>card.joker?15:card.rank??(faceRanks[card.value]||Number(card.value)||Infinity);
+   if(cards.length<=7)return cards.slice().sort((a,b)=>byType?compare(type(a),type(b))||compare(rank(a),rank(b)):compare(rank(a),rank(b))||compare(type(a),type(b)));
+   // Compute printed keys once. A stable sort preserves receipt order for ties.
+   const keyed=cards.map(card=>({card,type:type(card),rank:rank(card)}));
+   keyed.sort(byType?(a,b)=>compare(a.type,b.type)||compare(a.rank,b.rank):(a,b)=>compare(a.rank,b.rank)||compare(a.type,b.type));
+   return keyed.map(entry=>entry.card);
+  }
+  handStep(width,count,available,arc,policy,stacking=this.stacking){
+   const fit=count>1?(available-2*width-10)/Math.max(1,count-2):0;
+   return Math.max(width*stacking[arc?'arc':'horizontal'],Math.min(width*policy.maxDefaultExposure,Math.max(policy.peekBasePx,fit)));
+  }
+  handArc(params){return handArc(params);}
+  pose(params){return handArc(params)(params.x);}
+ }
+ // Frame functions are also passed to renderers as standalone callbacks.
+ CardDeck.prototype.frame=CardDeck.prototype.face=CardDeck.prototype.back=V.render(cardFrame);
+ // A new print supplies only artwork and optional index clearance. All decks
+ // share sorting, fan geometry, framing and motion through the same prototype.
+ const cardStacking=Object.freeze({horizontal:.32,arc:.4,vertical:.23,faceDown:.14});
+ class Domino extends GameElement {
+  constructor(){super([4,7]);}
+  orderHand(tiles,mode){return mode==='rank'?tiles.slice().sort((a,b)=>(a.a+a.b)-(b.a+b.b)):tiles;}
+  render(params){return dominoFace(params.a,params.b,params.rotation||0);}
+ }
+ class Checker extends GameElement {
+  constructor(){super([1,1]);}
+  render(params){return V.normalize(checkerArt(params.king,params.movable));}
+ }
  const pieceTypes=Object.freeze({
-  'card-deck':Object.freeze({ratio:Object.freeze([5,7]),frame:V.render(cardFrame),face:V.render(cardFrame),back:V.render(cardFrame),pose:cardPose,stacking:Object.freeze({horizontal:.32,arc:.42,vertical:.23,faceDown:.14})}),
+  'card-deck':Object.freeze(new CardDeck(cardStacking)),
+  'elemental-deck':Object.freeze(Object.assign(new CardDeck(cardStacking),{render:card=>root.PlayroomElementalDeck.face(card)})),
   die:Object.freeze({ratio:Object.freeze([1,1]),render:params=>V.normalize(dieArt(params.value,params))}),
-  checker:Object.freeze({ratio:Object.freeze([1,1]),render:params=>V.normalize(checkerArt(params.king,params.movable))}),
-  domino:Object.freeze({ratio:Object.freeze([4,7]),render:params=>dominoFace(params.a,params.b,params.rotation||0)}),
+  checker:Object.freeze(new Checker()),
+  domino:Object.freeze(new Domino()),
   counter:Object.freeze({render:params=>countBadge(params.value,params.label,params)}),
   badge:Object.freeze({render:scoreBadge,status:statusBadge})
  });
@@ -394,5 +453,5 @@ const cover=content=>H.svg(`<ellipse data-cover-shadow cx="151" cy="158" rx="112
   const die=(value,attrs='disabled',extra='')=>'<button class="shared-die '+extra+(/\bdisabled\b/.test(attrs)?'':' is-playable')+(/aria-pressed="true"/.test(attrs)?' is-selected':'')+'" '+attrs+' aria-label="'+globalThis.PlayroomMessages.text("ui.game-components.c21f8ac4292c")+H.esc(value||globalThis.PlayroomMessages.text("ui.game-components.22c66b66eaa1"))+'">'+H.assetArt('die',{value},()=>dieArt(value))+'</button>';
   return Object.freeze({entityRef,entityKey,validMetric,actionSelector,handLayout,tokenStrip,pieceIndicators,rotationController,button:options=>button(options,{icon:H.icon}),card,cardDescriptor,renderCard,cardSlot,die,cover,checkerArt:(king,movable)=>H.assetArt('checker',{king,movable},()=>checkerArt(king,movable)),dominoFace:(a,b,rotation=0)=>H.assetArt('domino',{a,b,rotation},()=>dominoFace(a,b,rotation)),shipSilhouette:size=>H.assetArt('ship',{size},()=>shipSilhouette(size)),scoreTable:params=>H.assetArt('score-table',params,()=>scoreTable(params)),boardCells,dieArt:(value,params={})=>H.assetArt('die',{value,...params},()=>dieArt(value,params)),bubbleClass});
  }
- return Object.freeze({foldedChainLayout,foldedChainOffset,dominoBackArt,layoutPolicy,markTokenArt,vector:V,entityRef,entityKey,validMetric,actionSelector,handLayout,tokenStrip,pieceIndicators:V.render(pieceIndicators),rotationController,button,art,publicFrames,countBadge,standardCardIdentity,shipSilhouette:V.render(shipSilhouette),checkerArt:V.render(checkerArt),dominoFace,dieArt:V.render(dieArt),boardCells,bubbleClass,scoreTable,createHelpers,AssetResolver,defaultRenderers,pieceTypes,cardFrame:V.render(cardFrame),cardIndexInk:V.render(cardIndexInk),cardFace:V.render(cardFace),cardBack:V.render(cardBack),indexCharacterAssets,characterFace:V.render(characterFace),scoreBadge});
+ return Object.freeze({foldedChainLayout,foldedChainOffset,dominoBackArt,layoutPolicy,markTokenArt,vector:V,entityRef,entityKey,validMetric,actionSelector,handLayout,tokenStrip,pieceIndicators:V.render(pieceIndicators),rotationController,button,art,publicFrames,handColumns,countBadge,standardCardIdentity,shipSilhouette:V.render(shipSilhouette),checkerArt:V.render(checkerArt),dominoFace,dieArt:V.render(dieArt),boardCells,bubbleClass,scoreTable,createHelpers,AssetResolver,defaultRenderers,pieceTypes,cardFrame:V.render(cardFrame),cardIndexInk:V.render(cardIndexInk),cardFace:V.render(cardFace),cardBack:V.render(cardBack),indexCharacterAssets,characterFace:V.render(characterFace),scoreBadge});
 });

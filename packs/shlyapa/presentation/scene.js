@@ -20,11 +20,15 @@
   {title:text('book.quick.turn'),blocks:[{type:'list',ordered:true,items:['start','clue','mark'].map(id=>text('book.quick.'+id))}],figures:[figure('face')]},
   {title:text('book.quick.finish'),paragraphs:[text('book.quick.end'),text('book.quick.win')],figures:[figure('guess')]}
  ]};
+ // The public notice is identical across word-card actions and clock changes.
+ const changeNotice={message:text('changed'),sound:null};
+ const eventDescriptions=Object.fromEntries(['ready','reroll','guess','skip','end','next','correct','assign','ballot','stop','keep','clock']
+  .map(type=>['hat.'+type,changeNotice]));
  const rules=sections.map(s=>[s.title,...s.paragraphs].join('\n'));
  root.PlayroomPackPresentation={
-  metadata:{cover:{kind:'asset',id:'assets/cover.webp'},scoreLabel:text('points'),name:text('hat.name'),description:text('hat.description'),presets:[{id:'classic',label:text('mode.classic')},{id:'all',label:text('mode.all')}],rules,rulebook:{intro:{"sections":[{"paragraphs":[{"key":"book.intro.flavor"}],"figures":[{"id":"table-overview","role":"diagram","caption":{"key":"book.intro.table"}}]}]},brief,sections}},
+  metadata:{eventInputs:'facts',sceneEvents:'revision',eventPresentation:'frame',eventDescriptions,cover:{kind:'asset',id:'assets/cover.webp'},scoreLabel:text('points'),name:text('hat.name'),description:text('hat.description'),presets:[{id:'classic',label:text('mode.classic')},{id:'all',label:text('mode.all')}],rules,rulebook:{intro:{"sections":[{"paragraphs":[{"key":"book.intro.flavor"}],"figures":[{"id":"table-overview","role":"diagram","caption":{"key":"book.intro.table"}}]}]},brief,sections}},
   action(c){return text(c.type==='ballot'?'stop':c.type);},
-  event(){return {message:text('changed'),sound:null};},
+  event(){return changeNotice;},
   metric(){return text('points');},
   scene(p){
    const d=p.data;

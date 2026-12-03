@@ -12,6 +12,17 @@
   const colors=['red','orange','yellow','green','blue','purple'];
   const cartoonCards=()=>characters.flatMap(shape=>colors.flatMap(color=>['a','b'].map(copy=>({id:shape+'-'+color+'-'+copy,character:shape+'-'+color,shape,color}))));
   const cardsFor=size=>size===96?cartoonCards():Deck.create(size);
+  // Each catalog belongs to a deck design. Positions only reveal a subset.
+  const catalogs=new Map();
+  function catalog(size){
+    if(!catalogs.has(size))catalogs.set(size,new Map(cardsFor(size).map(card=>[card.id,card])));
+    return catalogs.get(size);
+  }
+  const signatures=new WeakMap();
+  function signature(card){
+    if(!signatures.has(card))signatures.set(card,JSON.stringify(card));
+    return signatures.get(card);
+  }
   function cartoonPairs(position){
     const shapes=ports.shuffle([...characters],position),palette=ports.shuffle([...colors],position);
     // Visit every shape before repeating one; each round gives it a new color.
@@ -45,8 +56,8 @@
   function validate({data:d,playerCount,rng}){
     if(!Number.isSafeInteger(rng)||rng<0||rng>4294967295||![36,52,54,96].includes(d.deckSize)||
       !Array.isArray(d.board)||d.board.length%2||d.board.length<16||d.board.length>d.deckSize)return false;
-    const cards=new Map(cardsFor(d.deckSize).map(card=>[card.id,card]));
-    if(new Set(d.board.map(card=>card.id)).size!==d.board.length||!d.board.every(card=>cards.has(card.id)&&JSON.stringify(cards.get(card.id))===JSON.stringify(card)))return false;
+    const cards=catalog(d.deckSize);
+    if(new Set(d.board.map(card=>card.id)).size!==d.board.length||!d.board.every(card=>cards.has(card.id)&&signature(cards.get(card.id))===JSON.stringify(card)))return false;
     const groups=new Map();for(const card of d.board)groups.set(pair(card),(groups.get(pair(card))||0)+1);if([...groups.values()].some(count=>count!==2))return false;
     const indices=list=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(index=>Number.isInteger(index)&&index>=0&&index<d.board.length);
     return indices(d.matched)&&indices(d.flipped)&&d.flipped.every(index=>!d.matched.includes(index))&&
@@ -96,7 +107,7 @@
   }
   function observe(position){return {seen:{...position.data.seen},order:position.data.seenOrder??null};}
   function bot(projection,actor,commands,memory,context={}){
-    const d=projection.data,cards=new Map(cardsFor(d.deckSize).map(card=>[card.id,card]));
+    const d=projection.data,cards=catalog(d.deckSize);
     const random=context.random||(()=>.5),difficulty=context.difficulty||'medium',level=botLevels[difficulty];
     const remembered=CardMemory.recall(memory.seen,memory.order,level.memory,d.matched);
     const knownCard=index=>cards.get(remembered[index]);
@@ -125,5 +136,5 @@
   function result(position){const values=position.data.scores;return {winners:position.winners,
     places:values.map(value=>1+new Set(values.filter(other=>other>value)).size),metrics:[{id:'pairs',values}]};}
   function localChoices(p){if(p.actor<0||p.status!=='playing')return [];return actions(p,p.actor);}
- return Object.freeze({contractVersion:1,id:'pexeso',minPlayers:2,maxPlayers:4,botHandlesDifficulty:true,prepareLobby,create,validate,actions,localChoices,reduce,project,observe,bot,result});
+ return Object.freeze({contractVersion:1,id:'pexeso',localViewEvents:'none',minPlayers:2,maxPlayers:4,botHandlesDifficulty:true,prepareLobby,create,validate,actions,localChoices,reduce,project,observe,bot,result});
 });

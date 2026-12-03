@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["one-oh-one"] = {
   "id": "one-oh-one",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "cards",
   "tagline": {
     "key": "manifest.tagline"
@@ -625,9 +625,6 @@
   "estimatedDurationMin": [
     10,
     20
-  ],
-  "replaces": [
-    "uno"
   ],
   "sharedAssetPacks": [
     "standard-deck",

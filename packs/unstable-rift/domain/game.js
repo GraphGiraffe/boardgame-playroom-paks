@@ -92,15 +92,20 @@
   function finishTurn(p,now){
     const d=p.data,actor=p.turn,events=[];
     if(d.phase==='collect'){
+      // Only collection replaces hidden stock or changes public scores.
+      d.scores=d.scores.slice();
       d.scores[p.turn]+=score(d).total;
       const collected=d.open.filter(index=>isCharge(d,d.board[index]));
       const replenished=collected.length>0&&d.stock.length>0;
       // Retain the last collected face for historical projections and saved games.
       if(collected.length)d.discardTop=d.board[Math.max(...collected)];
+      if(collected.length){
+        d.board=d.board.slice();d.stock=d.stock.slice();d.seen={...d.seen};
+        if(d.seenOrder)d.seenOrder=d.seenOrder.filter(slot=>!collected.includes(slot));
+      }
       for(const index of collected){
         d.board[index]=d.stock.shift()??null;
         delete d.seen[index];
-        if(d.seenOrder)d.seenOrder=d.seenOrder.filter(slot=>slot!==index);
       }
       if(replenished)events.push(cue('refill',actor));
       if(d.board.includes(null)){
@@ -113,7 +118,8 @@
         return {position:p,events};
       }
     }else if(d.phase==='closing'&&d.breaks===0){
-      d.stable.push(d.reserve.shift());
+      d.stable=[...d.stable,d.reserve[0]];
+      d.reserve=d.reserve.slice(1);
       d.breaks=1;
       d.tuning=(d.tuning??0)+1;
     }else reset(p);
@@ -165,11 +171,12 @@
     },
     reduce(previous,actor,command,{now}){
       const source=previous.data;
-      const p={...previous,data:{...source,open:[...source.open],seen:{...source.seen}}},d=p.data;
+      const p={...previous,data:{...source,seen:source.seen??{}}},d=p.data;
       if(command.type==='bank'){
         phase(d,'bank',now,resultMs);
       }else{
-        d.open.push(command.index);
+        d.open=[...source.open,command.index];
+        d.seen={...source.seen};
         // Remember public reveals only. Replenishment invalidates the old slot memory.
         d.seenOrder=CardMemory.remember(d.seen,d.seenOrder,command.index);
         d.seen[command.index]=d.board[command.index];
@@ -188,7 +195,7 @@
     advance(previous,now){
       const d=previous.data;
       if(!due(d,now))return null;
-      const p={...previous,data:{...d,board:[...d.board],stock:[...d.stock],seen:{...d.seen},scores:[...d.scores],stable:[...d.stable],reserve:[...d.reserve]}};
+      const p={...previous,data:{...d,seen:d.seen??{}}};
       if(follow(p.data,now,turnTransitions))return {position:p,events:[]};
       if(d.phase==='bank-recall'){
         const paired=score(d).pairs>0;

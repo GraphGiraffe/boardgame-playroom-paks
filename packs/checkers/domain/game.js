@@ -42,17 +42,23 @@
  const project=position=>JSON.parse(JSON.stringify(position.data));
  function bot(s,actor,actions,memory,context={}){
 
+      const legal = moves(s,actor);
+      const weight = {1:0,2:1,3:1.6}[context.depth??2];
       const candidates = actions.map(a => {
         const piece = s.data.board[a.from], row = Math.floor(a.to / 8), col = a.to % 8;
         const promotion = !piece.king && row === (actor === (s.data.lightPlayer??0) ? 0 : 7);
+        const take = legal.find(move => move.from === a.from && move.to === a.to);
         let risk = 0;
-        const trial = JSON.parse(JSON.stringify(s.data)); trial.board[a.to] = trial.board[a.from]; trial.board[a.from] = null;
-        const take = moves(s, actor).find(m => m.from === a.from && m.to === a.to);
-        if (take.victim != null) trial.board[take.victim] = null;
-        if (promotion) trial.board[a.to].king = true;
-        trial.captured = [];
-        for (let i = 0; i < 64; i++) if (trial.board[i]?.owner === 1 - actor && captures(trial, i).some(m => m.victim === a.to)) risk = 5;
-        return { a, value: (promotion ? 10 : 0) + (take.victim != null ? 4 : 0) - risk*({1:0,2:1,3:1.6}[context.depth??2]) + (piece.king ? 0 : (actor === (s.data.lightPlayer??0) ? 7 - row : row) * 0.15) + (col > 1 && col < 6 ? 0.1 : 0) };
+        if(weight){
+          // Threat evaluation reads only occupancy and pending captures.
+          const board = s.data.board.slice();
+          board[a.from] = null;
+          board[a.to] = promotion ? {...piece,king:true} : piece;
+          if(take.victim != null)board[take.victim] = null;
+          const trial = {board,captured:[]};
+          if(board.some((other,cell) => other?.owner === 1-actor && captures(trial,cell).some(move => move.victim === a.to)))risk=5;
+        }
+        return { a, value: (promotion ? 10 : 0) + (take.victim != null ? 4 : 0) - risk*weight + (piece.king ? 0 : (actor === (s.data.lightPlayer??0) ? 7 - row : row) * 0.15) + (col > 1 && col < 6 ? 0.1 : 0) };
       });
       const best = Math.max(...candidates.map(c => c.value));
       const chosen = candidates.filter(c => c.value === best);
@@ -62,5 +68,5 @@
  function result(position){const values=Array.from({length:2},(_,player)=>position.winners.includes(player)?1:0);
   return {winners:position.winners,lastPlayers:position.winners.length===1?[1-position.winners[0]]:[],places:values.map(value=>1+new Set(values.filter(other=>other>value)).size),metrics:[{id:'wins',values}]};}
  function localChoices(p){if(p.actor<0||p.status!=='playing')return [];return actions(p,p.actor);}
- return Object.freeze({contractVersion:1,id:'checkers',minPlayers:2,maxPlayers:2,create,validate,actions,localChoices,reduce,project,bot,result});
+ return Object.freeze({contractVersion:1,id:'checkers',localViewEvents:'none',minPlayers:2,maxPlayers:2,create,validate,actions,localChoices,reduce,project,bot,result});
 });

@@ -9,7 +9,7 @@
   const effects=figure('effects','effectsCaption');
   const cancellation=figure('cancellation','cancelCaption');
   root.PlayroomPackPresentation={
-    metadata:{name:msg('meta.name'),cover:{kind:'asset',id:'assets/cover.svg'},saveProgress:'timeline',eventPresentation:'frame',
+    metadata:{name:msg('meta.name'),cover:{kind:'asset',id:'assets/cover.svg'},saveProgress:'timeline',sceneEvents:'revision',eventPresentation:'frame',
       presets:[{id:'classic',label:msg('preset.classic')}],
       rules:paragraphs('goal','setup','sequence','flip','choose','stableEffect','unstableEffect','neutralEffect','lightEffect',
         'darkEffect','bank','break','firstBreak','secondBreak','charge','exampleBank','empty','end'),

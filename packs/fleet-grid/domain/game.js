@@ -189,18 +189,32 @@
     const ready=commands.find(a=>a.type==='ready'),auto=commands.find(a=>a.type==='auto');
     if(ready||auto)return ready||auto;
     const d=projection.data,shots=d.shots[actor],knownSunk=d.announceSinking?d.sunk[actor]:[];
-    const blocked=new Set([...shots.filter(x=>!x.hit).map(x=>x.cell),...d.marks[actor],...knownSunk.flat()]);
-    const hits=shots.filter(x=>x.hit&&!knownSunk.flat().includes(x.cell)).map(x=>x.cell),available=new Set(commands.map(a=>a.cell));
+    const sunkCells=new Set(knownSunk.flat());
+    const blocked=new Set([...shots.filter(x=>!x.hit).map(x=>x.cell),...d.marks[actor],...sunkCells]);
+    const hits=shots.filter(x=>x.hit&&!sunkCells.has(x.cell)).map(x=>x.cell),available=new Set(commands.map(a=>a.cell));
     const sizes=G.fleets[projection.preset].slice();
     for(const ship of knownSunk){const index=sizes.indexOf(ship.length);if(index>=0)sizes.splice(index,1);}
     const score=new Map();
-    if(hits.length)for(const length of sizes)for(let start=0;start<100;start++)for(const vertical of [false,true]){
-      const line=G.cells(start,length,vertical);if(!line||line.some(cell=>blocked.has(cell)))continue;
-      const matched=hits.filter(cell=>line.includes(cell));if(!matched.length)continue;
-      if(G.halo(line).some(cell=>hits.includes(cell)&&!line.includes(cell)))continue;
-      for(const cell of line)if(available.has(cell))score.set(cell,(score.get(cell)||0)+matched.length*matched.length);
+    if(context.depth===1){
+      for(const hit of hits)for(const cell of [hit-10,hit+10,...(hit%10?[hit-1]:[]),...(hit%10<9?[hit+1]:[])])if(available.has(cell))score.set(cell,1);
+    }else if(hits.length){
+      // Only placements through a known hit can contribute. Count each line
+      // once per remaining ship, even when it contains several hits.
+      for(const length of sizes)for(const vertical of [false,true]){
+        const starts=new Set(),stride=vertical?10:1;
+        for(const hit of hits)for(let offset=0;offset<length;offset++){
+          const start=hit-offset*stride;
+          if(start>=0)starts.add(start);
+        }
+        for(const start of starts){
+          const line=G.cells(start,length,vertical);
+          if(!line||line.some(cell=>blocked.has(cell)))continue;
+          const matched=hits.filter(cell=>line.includes(cell)).length;
+          if(G.halo(line).some(cell=>hits.includes(cell)&&!line.includes(cell)))continue;
+          for(const cell of line)if(available.has(cell))score.set(cell,(score.get(cell)||0)+matched*matched);
+        }
+      }
     }
-    if((context.depth??2)===1&&hits.length){score.clear();for(const hit of hits)for(const cell of [hit-10,hit+10,...(hit%10?[hit-1]:[]),...(hit%10<9?[hit+1]:[])])if(available.has(cell))score.set(cell,1);}
     const best=Math.max(0,...score.values()),choices=best?commands.filter(a=>score.get(a.cell)===best):commands;
     const randomState={rng:context.rng??1};
     return choices[Math.floor(ports.random(randomState)*choices.length)];
@@ -211,5 +225,5 @@
       {id:'hits',values:position.data.shots.map(shots=>shots.filter(shot=>shot.hit).length)}]};
   }
   function localChoices(p){if(p.actor<0||p.status!=='playing'||p.data.phase==='setup'&&p.actor!==p.viewer)return [];return actions(p,p.actor,true);}
- return Object.freeze({contractVersion:1,id:'fleet-grid',minPlayers:2,maxPlayers:2,rounds:true,draft,editDraft,inputs,structuredCommandTypes:['confirm-fleet'],preparing:position=>position.data.phase==='setup',botContext:position=>({rng:position.rng}),decisionWindow:position=>position.status==='playing'&&position.data.phase==='setup'?{id:'fleet-setup',participants:[0,1],ready:[0,1].filter(i=>position.data.ready[i]),versions:{0:position.data.setupVersions?.[0]||0,1:position.data.setupVersions?.[1]||0}}:null,create,validate,actions,localChoices,reduce,project,bot,result});
+ return Object.freeze({contractVersion:1,id:'fleet-grid',localViewEvents:'none',minPlayers:2,maxPlayers:2,rounds:true,draft,editDraft,inputs,structuredCommandTypes:['confirm-fleet'],preparing:position=>position.data.phase==='setup',botContext:position=>({rng:position.rng}),decisionWindow:position=>position.status==='playing'&&position.data.phase==='setup'?{id:'fleet-setup',participants:[0,1],ready:[0,1].filter(i=>position.data.ready[i]),versions:{0:position.data.setupVersions?.[0]||0,1:position.data.setupVersions?.[1]||0}}:null,create,validate,actions,localChoices,reduce,project,bot,result});
 });

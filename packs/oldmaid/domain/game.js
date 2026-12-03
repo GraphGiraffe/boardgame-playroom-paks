@@ -67,5 +67,5 @@
   function result(position){const values=position.data.points;return {winners:position.winners,
     ...(position.data.ending?Ending.result(position.data.ending):{}),places:position.data.ending?Ending.places({...position.data.ending,mode:'last'},values):values.map(value=>1+new Set(values.filter(other=>other>value)).size),metrics:[{id:'points',values}]};}
   function localChoices(p){if(p.actor<0||p.status!=='playing')return [];return actions(p,p.actor);}
- return Object.freeze({contractVersion:1,rounds:true,id:'oldmaid',turnOrder:p=>({players:p.data.hands.flatMap((h,i)=>h.length?[i]:[])}),minPlayers:2,maxPlayers:6,create,validate,actions,localChoices,reduce,project,score,bot,result});
+ return Object.freeze({contractVersion:1,rounds:true,id:'oldmaid',localViewEvents:'none',turnOrder:p=>({players:p.data.hands.flatMap((h,i)=>h.length?[i]:[])}),minPlayers:2,maxPlayers:6,create,validate,actions,localChoices,reduce,project,score,bot,result});
 });

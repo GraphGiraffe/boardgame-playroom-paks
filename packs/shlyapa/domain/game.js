@@ -1,7 +1,17 @@
 (function(root){
  'use strict';
  const seats=n=>Array.from({length:n},(_,i)=>i);
- const copy=value=>JSON.parse(JSON.stringify(value));
+ // The stock, settings and completed history rows belong to the immutable
+ // position. Each transition replaces only the collections it writes.
+ const fork=p=>({...p,data:{...p.data}});
+ function editRow(d,index){
+  d.log=d.log.slice();
+  return d.log[index]={...d.log[index]};
+ }
+ function deferTop(d){
+  d.deferred=[...d.deferred,d.deck[0]];
+  d.deck=d.deck.slice(1);
+ }
  function shuffle(p,items){
   const deck=items.slice();
   for(let i=deck.length-1;i>0;i--){
@@ -91,6 +101,7 @@
    if(d.round===d.settings.rounds){finish(p);return;}
    d.round++;d.roundStart=d.log.length;d.deck=shuffle(p,seats(d.stock.length));d.voted=false;
   }
+  d.rotations=d.rotations.slice();
   d.rotations[d.team]=(d.rotations[d.team]+1)%d.teams[d.team].length;
   d.team=(d.team+1)%d.teams.length;p.turn=d.teams[d.team][d.rotations[d.team]];
   d.turnId++;d.turnStart=d.log.length;d.passes=0;prepareTheme(p);phase(d,'ready',now);
@@ -155,12 +166,12 @@
   const now=context.now;
   if(previous.data.deadline&&now>=previous.data.deadline)throw Error('HAT_TIME');
   if(!actions(previous,actor).some(({command:a})=>Object.keys(a).length===Object.keys(c).length&&Object.keys(a).every(k=>a[k]===c[k])))throw Error('HAT_STALE');
-  const p=copy(previous),d=p.data;
+  const p=fork(previous),d=p.data;
   let turnEnded=false,roundEnded=false;
   if(c.type==='protest'||c.type==='accept'){
-   const row=d.log[c.index];
+   const row=editRow(d,c.index);
    if(now>=row.until)throw Error('HAT_TIME');
-   row.decisions[actor]=c.type;
+   row.decisions={...row.decisions,[actor]:c.type};
    if(d.phase==='review')updateReviewDeadline(p,now);
    // Independent votes must not invalidate another player's pending card command.
    return {position:p,events:[],turnEnded:false,roundEnded:false};
@@ -171,30 +182,33 @@
    if(d.rerolls>0)d.rerolls--;
   }
   else if(['guess','skip'].includes(c.type)){
-   const card=d.deck.shift();
-   d.log.push({card,...(d.settings.fixedTheme?{theme:d.turnTheme}:{}),team:d.team,round:d.round,turn:d.turnId,speaker:p.turn,kind:c.type,guesser:-1,revealedAt:now,...(c.type==='guess'&&!d.shared?{until:now+5000,decisions:{}}:{})});
-   if(c.type==='skip'){d.passes++;d.deferred.push(card);}
+   const card=d.deck[0];
+   d.deck=d.deck.slice(1);
+   d.log=d.log.concat({card,...(d.settings.fixedTheme?{theme:d.turnTheme}:{}),team:d.team,round:d.round,turn:d.turnId,speaker:p.turn,kind:c.type,guesser:-1,revealedAt:now,...(c.type==='guess'&&!d.shared?{until:now+5000,decisions:{}}:{})});
+   if(c.type==='skip'){d.passes++;d.deferred=[...d.deferred,card];}
    if(d.phase==='overtime'||!d.deck.length||d.settings.fixedTheme&&!inTurnTheme(d,d.deck[0])||d.settings.passes===-1&&c.type!=='guess')review(p,now);
   }else if(c.type==='end'){
-   d.deferred.push(d.deck.shift());review(p,now);
+   deferTop(d);review(p,now);
   }else if(c.type==='next'){
    const turn=d.log.slice(d.turnStart);
    const earned=Math.max(0,turn.reduce((sum,row)=>sum+(row.kind==='guess'?1:row.kind==='skip'?-1:0),0));
+   d.scores=d.scores.slice();
    d.scores[d.team]+=earned;
    if(d.settings.assign){
+    d.personalScores=d.personalScores.slice();
     d.personalScores[p.turn]+=earned;
     for(const row of turn)if(row.kind==='guess'&&row.guesser>=0)d.personalScores[row.guesser]++;
    }
    roundEnded=!d.deck.length;turnEnded=true;next(p,now);
   }else if(c.type==='correct'){
-   const row=d.log[c.index];
-   if(row.kind==='guess'){row.kind='skip';row.guesser=-1;d.deck.push(row.card);}
+   const row=editRow(d,c.index);
+   if(row.kind==='guess'){row.kind='skip';row.guesser=-1;d.deck=[...d.deck,row.card];}
    else{row.kind='guess';d.deck=d.deck.filter(id=>id!==row.card);}
-  }else if(c.type==='assign')d.log[c.index].guesser=c.player;
+  }else if(c.type==='assign')editRow(d,c.index).guesser=c.player;
   else if(c.type==='ballot'){
    d.voted=true;d.votes=[];d.voter=0;phase(d,'vote',now,30000);
   }else{
-   d.votes.push({player:d.shared?d.voter++:actor,stop:c.type==='stop'});
+   d.votes=d.votes.concat({player:d.shared?d.voter++:actor,stop:c.type==='stop'});
    const yes=d.votes.filter(v=>v.stop).length;
    if(yes>p.playerCount/2)finish(p);
    else if(d.votes.length-yes>=Math.ceil(p.playerCount/2))phase(d,'review',now);
@@ -203,14 +217,14 @@
  }
  function advance(previous,now){
   if(!previous.data.deadline||now<previous.data.deadline)return null;
-  const p=copy(previous),d=p.data;
+  const p=fork(previous),d=p.data;
   while(d.deadline&&now>=d.deadline){
    const at=d.deadline;
    if(d.phase==='countdown')phase(d,'explain',at,d.settings.seconds*1000);
    else if(d.phase==='explain'&&d.settings.extra)phase(d,'overtime',at,d.settings.extra*1000);
    else if(d.phase==='review')phase(d,'review',at);
    else if(d.phase==='vote')phase(d,'review',at);
-   else{d.deferred.push(d.deck.shift());review(p,at);}
+   else{deferTop(d);review(p,at);}
   }
   return transition(p,'clock',null);
  }

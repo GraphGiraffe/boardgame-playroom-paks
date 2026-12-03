@@ -64,7 +64,7 @@
     let closed=0,open=0;
     const cards=col.map((c,index)=>{
      const top=`top:calc(${closed}*var(--closed-step) + var(--ch)*${open}*var(--open-step))`;if(c.hidden)closed++;else open++;
-     const spec=specs[index],card=descriptors?C.renderCard(descriptors[index]):C.card(spec.card,spec.attrs,spec.className);
+     const spec=specs[index],card=descriptors?C.renderCard(descriptors[index],i,index):C.card(spec.card,spec.attrs,spec.className);
      return `<div class="solitaire-card-position" data-drag-stack-member="${index}" data-motion-anchor="tableau-${i}-${index}" style="${top}">${card}</div>`;
     }).join('');
     return `<div class="solitaire-column" data-motion-anchor="tableau-${i}" data-drag-stack data-column="${i}" data-empty="${!col.length}" style="height:calc(var(--ch) + ${closed}*var(--closed-step) + var(--ch)*${Math.max(0,open-1)}*var(--open-step))"><button class="solitaire-empty ${hintEmpty?'solitaire-hint':''}" ${emptyAttrs} aria-label="${emptyLabel}"></button>${cards}</div>`;

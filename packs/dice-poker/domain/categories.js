@@ -6,7 +6,20 @@
 })(globalThis,function(){
   'use strict';
   const categories=Object.freeze(['ones','twos','threes','fours','fives','sixes','pair','twoPairs','three','four','smallStraight','largeStraight','fullHouse','chance','yatzy']);
- function value(dice,key){const counts=Array.from({length:7},(_,n)=>dice.filter(d=>d===n).length),sum=dice.reduce((a,b)=>a+b,0),groups=counts.map((n,i)=>({n,i})).filter(g=>g.n>0);
+ function summarize(dice){
+  const counts=[0,0,0,0,0,0,0];
+  let sum=0;
+  for(const face of dice){counts[face]++;sum+=face;}
+  const groups=[];
+  for(let i=1;i<=6;i++)if(counts[i])groups.push({n:counts[i],i});
+  return {counts,sum,groups};
+ }
+ function value(dice,key){return score(summarize(dice),key);}
+ function previews(dice){
+  const roll=summarize(dice);
+  return Object.fromEntries(categories.map(key=>[key,score(roll,key)]));
+ }
+ function score({counts,sum,groups},key){
   if(categories.indexOf(key)<6)return counts[categories.indexOf(key)+1]*(categories.indexOf(key)+1);
   if(key==='pair')return 2*Math.max(0,...groups.filter(g=>g.n>=2).map(g=>g.i));
   if(key==='twoPairs'){const p=groups.filter(g=>g.n>=2).map(g=>g.i).sort((a,b)=>b-a);return p.length>=2?2*(p[0]+p[1]):0;}
@@ -29,5 +42,5 @@
  }
  function total(row){const upper=categories.slice(0,6).reduce((n,k)=>n+(row[k]||0),0);return categories.reduce((n,k)=>n+(row[k]||0),0)+(upper>=63?50:0);}
   const upper=row=>categories.slice(0,6).reduce((sum,key)=>sum+(row[key]||0),0);
-  return Object.freeze({keys:categories,value,total,upper,participation});
+  return Object.freeze({keys:categories,value,previews,total,upper,participation});
 });

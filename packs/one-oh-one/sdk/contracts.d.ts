@@ -82,6 +82,8 @@ export interface Scene {
  layout?:{focus?:'hands'|'field'|'balanced';seats?:('north'|'north-west'|'north-east'|'west'|'east'|'south-west'|'south-east'|'south')[];duplicateSelf?:boolean;wideHand?:boolean;overrides?:{fieldColumns?:3;opponentsAlign?:'start'|'end';playerIndicators?:'below-avatar';mirrorIndicators?:boolean}};
  fieldAspect?:number;
  cellStyle?:'mark-token';
+ /** Public deck print used to reserve the same index area throughout a hand. */
+ handPrint?:string;
  handLayout?:'row'|'fan'|'overlap'|'tiles';
  /** Host layout slot and physical die profile; neither changes game rules. */
  dicePlacement?:'field'|'actions'|'status';diceStyle?:'flat'|'raised';

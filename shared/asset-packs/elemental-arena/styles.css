@@ -112,15 +112,16 @@
 .mage-scene .mage-phase-card{position:relative;margin-bottom:16px}
 
 /* The shrinking rim remains visible above every terrain illustration. */
-@property --mage-warning-opacity{syntax:"<number>";inherits:true;initial-value:.4}
-.mage-scene:has(.mage-risk,.mage-shrink-counter.is-scheduled){animation:mage-warning-clock 2.4s ease-in-out infinite}
-@keyframes mage-warning-clock{0%,100%{--mage-warning-opacity:.4}50%{--mage-warning-opacity:.85}}
-.mage-scene .mage-risk::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#d83c3680;pointer-events:none;opacity:var(--mage-warning-opacity,.4)}
+@keyframes playroom-sync-warning{0%,100%{opacity:.4}50%{opacity:.85}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.reduced-motion) .mage-scene .mage-risk::after,
+ body:not(.reduced-motion) .mage-scene .mage-shrink-counter.is-scheduled .mage-shrink-corner{animation:playroom-sync-warning 2.4s ease-in-out infinite}
+}
+.mage-scene .mage-risk::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#d83c3680;pointer-events:none;opacity:.65}
 .mage-scene .mage-token.is-selected{outline-offset:2px!important;--color-interaction-selected:#dfb83d}
 .mage-scene .mage-preview{outline-color:color-mix(in srgb,var(--mage-selected) var(--piece-highlight-strength),transparent)}
 .mage-scene [data-score-id="kills"]::before,.result-scores[data-game="mage-brawl"] [data-score-id="kills"]::before{content:"⚔";margin-right:3px}
 
-@media(prefers-reduced-motion:reduce){.mage-scene:has(.mage-risk,.mage-shrink-counter.is-scheduled){animation:none;--mage-warning-opacity:.65}}
 
 .mage-scene .mage-cell.is-playable{outline:var(--mage-cell-outline) solid var(--piece-interaction-color);outline-offset:calc(-1*var(--mage-cell-outline))!important}
 
@@ -235,7 +236,7 @@
 .mage-scene .mage-shrink-center{fill:#fff9e9;stroke:#526158;stroke-width:3}
 .mage-scene .mage-shrink-corner{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
 .mage-scene .mage-shrink-corner.is-filled{fill:currentColor}
-.mage-scene .mage-shrink-counter.is-scheduled .mage-shrink-corner{fill:currentColor;opacity:var(--mage-warning-opacity,.4)}
+.mage-scene .mage-shrink-counter.is-scheduled .mage-shrink-corner{fill:currentColor;opacity:.65}
 .mage-scene .mage-team-lives{display:inline-flex;align-items:center;gap:3px;flex:none;white-space:nowrap;font-size:10px;line-height:1}
 .mage-scene .mage-team-pool{display:inline-flex;align-items:center;gap:2px;flex:none}
 .mage-scene .mage-team-pool>.counter-token{width:10px;height:13px;fill:currentColor;stroke:currentColor;stroke-width:1.5;flex:none}
@@ -243,7 +244,6 @@
 .mage-scene .mage-team-pool b{min-width:1ch;font:inherit;font-weight:700;text-align:center}
 .mage-scene .mage-team-separator{color:var(--color-text-secondary,#526158)}
 
-body.reduced-motion .mage-scene:has(.mage-risk,.mage-shrink-counter.is-scheduled){animation:none;--mage-warning-opacity:.65}
 
 .mage-scene [data-mage-aim-direction]{cursor:pointer}
 .mage-scene [data-mage-swipe-origin]{cursor:grab;touch-action:none}

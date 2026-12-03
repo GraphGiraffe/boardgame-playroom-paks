@@ -384,7 +384,7 @@ Capture only objects needed by the effect; do not clone whole hands or layouts f
 
 Паки используют общий input приложения, без собственных pointer-обработчиков. Источник — `data-drag-piece` с уникальным ID; цель — `H.target(id, legalAction)` (для фишек также `H.boardTarget` с тем же `data-drop-piece`). `data-drop-snap` включает центрирование призрака. `data-drop-zone` расширяет попадание до контейнера и выбирает ближайшую разрешённую позицию. `fieldDropZone:true` предоставляет зону на общей оболочке поля, в том числе для групп `display:contents`.
 
-Лудо сохраняет выбор фишки через `data-drag-view-key="pawn"`. Змеи и лестницы предлагают только текущие разрешённые клетки выбранного броска/поправки. Дурак допускает сброс в поле для атаки и защиты; несколько защит выбираются по позиции, перевод остаётся явной командой. UNO оставляет явный выбор цвета джокера. Домино выбирает ближайший разрешённый конец. Обработка не вычисляет правила и не раскрывает скрытые карты.
+Лудо сохраняет выбор фишки через `data-drag-view-key="pawn"`. Змеи и лестницы предлагают только текущие разрешённые клетки выбранного броска/поправки. Дурак допускает сброс в поле для атаки и защиты; несколько защит выбираются по позиции, перевод остаётся явной командой. Домино выбирает ближайший разрешённый конец. Обработка не вычисляет правила и не раскрывает скрытые карты.
 
 Опубликовано в стабильной линии приложения 0.19.3 / коллекции 0.8.3 и сохранено в текущей 0.19.5 / 0.8.5. Контракт: [UI API](https://github.com/GraphGiraffe/boardgame-playroom/blob/main/docs/GAME-ELEMENTS-API.md).
 
@@ -432,9 +432,7 @@ Host готовит только изменившиеся строки и сох
 
 A pack may supply `turnPreview(index)` to `H.playerContent` (or the optional
 `playerContent.turnPreview` field) with `positive`/`negative` tones. Targets must
-come from authorized semantic data; choosing a card is local UI state. UNO uses
-owner-only `turnPreviewByCard` metadata for skip/reverse/+2/+4, with no card IDs in
-spectator projections. Reverse marks the old next player negative and the new
+come from authorized semantic data; choosing a card is local UI state.  Reverse marks the old next player negative and the new
 next player positive. The common host owns the pulse and finite turn-handoff
 animation. The engine schedules the handoff on the final scene after the event groups finish. Packs expose semantic events and participant data and can rely on this ordering in SDK Studio and the app.
 
@@ -442,7 +440,7 @@ animation. The engine schedules the handoff on the final scene after the event g
 
 Public motion sequences may declare `arrival:"after-departures"` and a bounded `departures:[EntityRef,...]` list (1–32 unique public objects, excluding the arriving entity). The arriving piece approaches and hovers over its final route anchor; the declared pieces move to their actual final scene positions; the arriving piece then settles into its final slot. This supports capture to a base and exchanges in either direction. Declare `sdkFeatures:[...,"arrival-departures-v1"]` and app 0.21.0-preview.79 or later. Every moving reference must have real before/after public geometry; an entry cell with zero dimensions is not an animation anchor. No rules or collision resolution runs in the motion player.
 
-`concurrent-reactions-v1` requires app 0.21.0-preview.79 or later: ordinary bot turns and independent reaction deadlines are scheduled together. UNO declares this capability so an older application cannot install a pack that assumes the corrected scheduler. Protected challenge/advance commands keep their own declared deadline.
+`concurrent-reactions-v1` requires app 0.21.0-preview.79 or later: ordinary bot turns and independent reaction deadlines are scheduled together. Protected challenge/advance commands keep their own declared deadline.
 
 ### Зоны, панели и обмен
 

@@ -204,10 +204,15 @@
   const s=JSON.parse(JSON.stringify(position)),events=[];s.revision=(s.revision||0)+1;
   perform(s,actor,action,events);return {position:s,events,turnEnded:!reactionTypes.includes(action.type)&&s.turn!==actor};
  }
+ const hiddenCard=Object.freeze({hidden:true});
+ function concealed(cards){return Array(cards.length).fill(hiddenCard);}
  function project(s,viewer){
-  const d=JSON.parse(JSON.stringify(s.data));d.hands=d.hands.map((hand,i)=>s.openHands||i===viewer?hand:hand.map(()=>({hidden:true})));
-  d.drawPile=d.drawPile.map(()=>({hidden:true}));if(viewer!==s.turn)d.drawn=d.drawn?true:null;
-  d.mau.declarationOpen=d.mau.situations.map(w=>w.open&&!w.settled&&!w.called);return d;
+  const d=s.data;
+  // The SDK serializes the authorized projection. Only concealed zones and
+  // viewer-dependent fields need new containers in this immutable position.
+  const hands=s.openHands?d.hands:d.hands.map((hand,i)=>i===viewer?hand:concealed(hand));
+  const mau={...d.mau,declarationOpen:d.mau.situations.map(w=>w.open&&!w.settled&&!w.called)};
+  return {...d,hands,drawPile:concealed(d.drawPile),drawn:viewer===s.turn?d.drawn:d.drawn?true:null,mau};
  }
  function localData(p){
   const d=p.data,nextPlayerByCard={};
@@ -223,6 +228,6 @@
  const localChoices=p=>p.actor<0?[]:[...(p.actor===p.viewer?actions(p,p.actor):[]),...reactions(p,p.actor)];
  const score=s=>s.data.points;
  const result=s=>({winners:s.winners,places:score(s).map(v=>1+score(s).filter(n=>n<v).length),metrics:[{id:'points',values:score(s),order:'asc'}]});
- return {contractVersion:1,id:'one-oh-one',minPlayers:2,maxPlayers:8,create,validate,actions,localChoices,localData,localReaction:(p,c)=>reactionControl(p,p.actor,c),reactions,reactionWindows,reactionControl,reduce,project,observe,botReaction,botReactionDelay,bot:(s,i,moves)=>moves[0],score,result,
+ return {contractVersion:1,id:'one-oh-one',localViewEvents:'none',minPlayers:2,maxPlayers:8,create,validate,actions,localChoices,localData,localReaction:(p,c)=>reactionControl(p,p.actor,c),reactions,reactionWindows,reactionControl,reduce,project,observe,botReaction,botReactionDelay,bot:(s,i,moves)=>moves[0],score,result,
   turnOrder:p=>({players:Array.from({length:p.playerCount},(_,i)=>i).filter(i=>!p.data.out.includes(i)),direction:p.data.direction})};
 });

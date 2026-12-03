@@ -67,7 +67,7 @@
     const d=position.data,upper=d.scores.map(categories.upper);
     return {...JSON.parse(JSON.stringify(d)),totals:d.scores.map(categories.total),upper,
       bonuses:upper.map(value=>value>=63?50:0),
-      previews:Object.fromEntries(categories.keys.map(key=>[key,categories.value(d.dice,key)]))};
+      previews:categories.previews(d.dice)};
   }
   function bot(projection,actor,commands,memory,context={}){
     const d=projection.data,depth=context.depth??2;
@@ -114,5 +114,5 @@
   function draft(p){return p.status==='playing'&&p.actor===p.turn&&p.data.rolls>0&&p.data.rolls<3?{mode:'coalesce',select:['hold'],commit:['roll','score'],max:8,delayMs:50,toggleKey:'index'}:null;}
   function draftProjection(p,actions){const d=JSON.parse(JSON.stringify(p.data));for(const c of actions)if(c.type==='hold')d.held[c.index]=!d.held[c.index];return {...p,data:d};}
   function localChoices(p){if(p.actor<0||p.status!=='playing')return [];return actions(p,p.actor);}
- return Object.freeze({contractVersion:1,id:'dice-poker',minPlayers:2,maxPlayers:6,create,validate,actions,localChoices,localData,draft,draftProjection,reduce,project,bot,result});
+ return Object.freeze({contractVersion:1,id:'dice-poker',localViewEvents:'none',minPlayers:2,maxPlayers:6,create,validate,actions,localChoices,localData,draft,draftProjection,reduce,project,bot,result});
 });
