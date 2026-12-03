@@ -30,6 +30,7 @@ validate_asset = _compiler['validate_asset']
 validate_bundle = _compiler['validate_bundle']
 local_file = _compiler['local_file']
 read_manifest = _compiler['read_manifest']
+resolve_pack_text = _compiler['resolve_pack_text']
 pack_files = _compiler['pack_files']
 bundle_source_modules = _compiler['bundle_source_modules']
 build_pack = _compiler['build_pack']
@@ -39,7 +40,7 @@ MAX_PACK_FILES = _compiler['MAX_PACK_FILES']
 TEXT_EXTENSIONS = _compiler['TEXT_EXTENSIONS']
 ENTRY_POINTS = _compiler['ENTRY_POINTS']
 SEMVER = _compiler['SEMVER']
-VERSION = "0.10.4"
+VERSION = "0.10.5"
 
 
 def compatibility_manifest(manifest):
@@ -123,6 +124,14 @@ def main():
     if args.include_sdk_examples:
         packs += sorted(path.parent for path in (ROOT / "sdk/examples").glob("*/manifest.json"))
     bundles = [build_pack(pack) for pack in packs]
+    for pack, bundle in zip(packs, bundles):
+        if pack.parent != ROOT / "packs":
+            continue
+        manifest = bundle["manifest"]
+        tagline = resolve_pack_text(manifest.get("tagline"), bundle.get("lang", {}),
+                                    fallback=manifest.get("defaultLanguage", "ru"))
+        if not isinstance(tagline, str) or not tagline.strip():
+            parser.error(f"{pack.name}: укажите непустой слоган в manifest.json (tagline)")
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     current_names = {f"{bundle['manifest']['id']}-{bundle['manifest']['version']}.playroom-pack.json"
