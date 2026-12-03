@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["durak"] = {
   "id": "durak",
-  "version": "0.7.9",
+  "version": "0.7.11",
   "category": "cards",
   "tagline": {
     "key": "manifest.tagline"

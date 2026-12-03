@@ -10,6 +10,7 @@
     "shared/presentation/asset.js",
     "shared/presentation/card-face-asset.js",
     "shared/presentation/card-asset.js",
+    "shared/presentation/playing-card-asset.js",
     "presentation/scene.js"
   ],
   "helpers": [],

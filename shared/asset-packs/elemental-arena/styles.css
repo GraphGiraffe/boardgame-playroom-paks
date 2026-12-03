@@ -122,7 +122,7 @@
 
 @media(prefers-reduced-motion:reduce){.mage-scene:has(.mage-risk,.mage-shrink-counter.is-scheduled){animation:none;--mage-warning-opacity:.65}}
 
-.mage-scene .mage-cell.is-playable{outline:var(--mage-cell-outline) solid var(--piece-interaction-color);outline-offset:calc(-1*var(--mage-cell-outline))!important}
+.mage-scene .mage-cell:focus-visible{outline:var(--mage-cell-outline) solid var(--piece-interaction-color);outline-offset:calc(-1*var(--mage-cell-outline))!important}
 
 .mage-scene .piece-indicator{fill:#fff;stroke:#fff;stroke-width:1.2}
 .mage-scene .piece-indicator.is-empty{fill:var(--mage-color)}

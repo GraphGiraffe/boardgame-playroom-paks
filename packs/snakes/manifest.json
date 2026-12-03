@@ -1,6 +1,6 @@
 {
   "id": "snakes",
-  "version": "0.6.6",
+  "version": "0.6.8",
   "category": "board",
   "tagline": {
     "key": "manifest.tagline"

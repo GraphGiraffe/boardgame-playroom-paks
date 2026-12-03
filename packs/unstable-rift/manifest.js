@@ -9,7 +9,7 @@
     "logic"
   ],
   "id": "unstable-rift",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,

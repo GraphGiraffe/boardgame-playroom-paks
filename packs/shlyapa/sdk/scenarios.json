@@ -82,8 +82,23 @@
         {
           "actor": 0,
           "command": {
+            "type": "assign",
+            "step": 8,
+            "index": 2,
+            "player": 2
+          }
+        },
+        {
+          "advance": 68000,
+          "expect": {
+            "data.deadline": 0
+          }
+        },
+        {
+          "actor": 0,
+          "command": {
             "type": "next",
-            "step": 8
+            "step": 10
           },
           "expect": {
             "turn": 1,
@@ -262,24 +277,30 @@
           }
         },
         {
+          "advance": 8000,
+          "expect": {
+            "data.deadline": 0
+          }
+        },
+        {
           "actor": 0,
           "command": {
             "type": "ballot",
-            "step": 22
+            "step": 23
           }
         },
         {
           "actor": 0,
           "command": {
             "type": "stop",
-            "step": 23
+            "step": 24
           }
         },
         {
           "actor": 1,
           "command": {
             "type": "stop",
-            "step": 24
+            "step": 25
           },
           "expect": {
             "status": "finished"

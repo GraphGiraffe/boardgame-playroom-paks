@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["klondike"] = {
   "id": "klondike",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "name": {
     "key": "klondike.meta.name"
   },
