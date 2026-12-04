@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["gofish"] = {
   "id": "gofish",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "name": {
     "key": "gofish.meta.name"
   },

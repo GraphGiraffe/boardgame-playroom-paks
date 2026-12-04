@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["dice-poker"] = {
   "id": "dice-poker",
-  "version": "0.4.10",
+  "version": "0.4.11",
   "matchSeries": {
     "scoreMetric": "points"
   },

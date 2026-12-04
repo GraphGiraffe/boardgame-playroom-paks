@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["one-oh-one"] = {
   "id": "one-oh-one",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "category": "cards",
   "tagline": {
     "key": "manifest.tagline"
@@ -638,16 +638,7 @@
   "skinFamilies": [
     "card-back"
   ],
-  "releases": [
-    {
-      "version": "0.1.5",
-      "changes": [
-        {
-          "key": "release.parameter-groups"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "sdkFeatures": [
     "parameter-illustrations-v1",
     "local-input-v1",
