@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["doodling"] = {
   "id": "doodling",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -110,7 +110,7 @@
           "key": "doodling.questionRounds"
         },
         "control": "slider",
-        "default": 1,
+        "default": 3,
         "options": [
           {
             "value": 1,
@@ -202,7 +202,7 @@
           "key": "doodling.drawSeconds"
         },
         "control": "slider",
-        "default": 3,
+        "default": 5,
         "options": [
           {
             "value": 2,
@@ -282,7 +282,7 @@
           "key": "doodling.answerSeconds"
         },
         "control": "slider",
-        "default": 5,
+        "default": 10,
         "options": [
           {
             "value": 3,
@@ -370,7 +370,7 @@
           "key": "doodling.answerMode"
         },
         "control": "slider",
-        "default": "text",
+        "default": "oral",
         "options": [
           {
             "value": "text",
@@ -416,7 +416,7 @@
           "key": "doodling.cycles"
         },
         "control": "slider",
-        "default": 2,
+        "default": 3,
         "options": [
           {
             "value": 1,
@@ -535,10 +535,10 @@
   "defaultLanguage": "ru",
   "releases": [
     {
-      "version": "0.1.10",
+      "version": "0.1.11",
       "changes": [
         {
-          "key": "release.manual-verdict"
+          "key": "release.new-defaults"
         }
       ]
     }
