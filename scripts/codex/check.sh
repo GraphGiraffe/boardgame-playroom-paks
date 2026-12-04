@@ -7,10 +7,12 @@ full=false
 
 usage() {
   cat <<'HELP'
-Usage: scripts/codex/check.sh [--full --app-dir PATH]
+Usage: scripts/codex/check.sh [--app-dir PATH [--full]]
 
-Check every pack JavaScript file, rebuild the distribution and verify hashes.
---full --app-dir PATH   Then run the application's full checks using these packs.
+Check pack JavaScript, build the distribution and verify hashes. A sibling
+boardgame-playroom checkout with SDK review is used automatically.
+--app-dir PATH          Also review player-facing materials in the companion SDK.
+--full                  Then run the full companion application checks.
 Run setup.sh first to prepare any application development dependencies.
 HELP
 }
@@ -30,8 +32,10 @@ while (($#)); do
 done
 
 if [[ "$full" == true && -z "$app_dir" ]]; then fail '--full requires --app-dir'; fi
+if [[ -z "$app_dir" && -f "$repo_dir/../boardgame-playroom/sdk/review.cjs" ]]; then
+  app_dir="$repo_dir/../boardgame-playroom"
+fi
 if [[ -n "$app_dir" ]]; then
-  [[ "$full" == true ]] || fail '--app-dir requires --full'
   [[ -d "$app_dir" ]] || fail "Application checkout does not exist: $app_dir"
   app_dir="$(cd -- "$app_dir" && pwd)"
   [[ -f "$app_dir/scripts/codex/check.sh" ]] || fail "Application checks are missing: $app_dir/scripts/codex/check.sh"
@@ -62,7 +66,7 @@ for manifest in sorted((Path(sys.argv[1]) / "examples").glob("*/manifest.json"))
     print(f"Example bundle validated: {manifest.parent.name}")
 PY
 
-python3 -m unittest discover -s "$repo_dir/tests" -p test_pack_artifact.py
+python3 -m unittest discover -s "$repo_dir/tests" -p "test_*.py"
 bash "$repo_dir/build.sh"
 python3 - "$repo_dir/dist" <<'PY'
 from pathlib import Path
@@ -87,9 +91,17 @@ for line in lines:
 print(f"SHA256: {len(lines)} distribution files verified.")
 PY
 
+if [[ -n "$app_dir" ]]; then
+  for manifest in "$repo_dir"/packs/*/manifest.json; do
+    node "$app_dir/sdk/cli.cjs" review "${manifest%/manifest.json}" --shared "$repo_dir/shared"
+  done
+fi
+
 if [[ "$full" == true ]]; then
   bash "$app_dir/scripts/codex/check.sh" --full --packs-dir "$repo_dir/packs"
   printf 'Passed: packs and full application checks.\n'
+elif [[ -n "$app_dir" ]]; then
+  printf 'Passed: standalone pack checks and companion SDK review.\n'
 else
-  printf 'Passed: standalone pack syntax, build and checksums.\n'
+  printf 'Passed: standalone pack checks. Player materials require a companion SDK (--app-dir PATH).\n'
 fi
