@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["klondike"] = {
   "id": "klondike",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "name": {
     "key": "klondike.meta.name"
   },
@@ -390,24 +390,50 @@
         "valueType": "string"
       }
     ],
-    "groups": [],
+    "groups": [
+      {
+        "id": "stock",
+        "label": {
+          "key": "settings.group.stock"
+        },
+        "fields": [
+          "draw",
+          "scoring",
+          "maxPasses"
+        ]
+      },
+      {
+        "id": "assistance",
+        "label": {
+          "key": "settings.group.assistance"
+        },
+        "fields": [
+          "undo",
+          "autoFlip",
+          "autoCollect"
+        ]
+      }
+    ],
     "standardGroups": {
       "order": [],
       "parameters": [
-        "preset",
-        "draw",
-        "scoring",
-        "undo",
-        "maxPasses",
-        "autoFlip",
-        "autoCollect"
+        "preset"
       ],
       "ending": [
         "seriesFormat"
       ]
     }
   },
-  "releases": [],
+  "releases": [
+    {
+      "version": "0.3.9",
+      "changes": [
+        {
+          "key": "release.parameter-groups"
+        }
+      ]
+    }
+  ],
   "sdkFeatures": [
     "standard-deck-v1",
     "local-input-v1",

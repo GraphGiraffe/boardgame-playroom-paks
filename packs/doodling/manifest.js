@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["doodling"] = {
   "id": "doodling",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -465,42 +465,41 @@
     ],
     "groups": [
       {
-        "id": "sheets",
+        "id": "drawing",
         "label": {
-          "key": "doodling.group.sheets"
+          "key": "settings.group.drawing"
         },
         "fields": [
           "gridSize",
-          "questionRounds"
-        ],
-        "placement": "main"
-      },
-      {
-        "id": "timers",
-        "label": {
-          "key": "doodling.group.timers"
-        },
-        "fields": [
           "showSeconds",
-          "drawSeconds",
-          "answerSeconds"
-        ],
-        "placement": "main"
+          "drawSeconds"
+        ]
       },
       {
-        "id": "match",
+        "id": "questions",
         "label": {
-          "key": "doodling.group.match"
+          "key": "settings.group.questions"
         },
         "fields": [
+          "questionRounds",
           "answerMode",
-          "cycles"
-        ],
-        "placement": "main"
+          "answerSeconds"
+        ]
       }
-    ]
+    ],
+    "standardGroups": {
+      "order": [
+        "firstPlayerMode",
+        "seatOrder"
+      ],
+      "parameters": [],
+      "ending": [
+        "cycles"
+      ]
+    }
   },
   "sdkFeatures": [
+    "parameter-groups-v1",
     "word-pool-ru-v1",
     "isolated-execution-v1",
     "transport-modes-v1",
@@ -522,10 +521,10 @@
   "defaultLanguage": "ru",
   "releases": [
     {
-      "version": "0.1.5",
+      "version": "0.1.6",
       "changes": [
         {
-          "key": "doodling.release.setting-symbols"
+          "key": "release.parameter-groups"
         }
       ]
     }

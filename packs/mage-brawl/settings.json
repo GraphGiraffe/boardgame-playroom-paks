@@ -345,19 +345,36 @@
       "valueType": "string"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "id": "actions",
+      "label": {
+        "key": "settings.group.actions"
+      },
+      "fields": [
+        "actionsPerTurn",
+        "differentActionTypes",
+        "handLimit"
+      ]
+    },
+    {
+      "id": "arena",
+      "label": {
+        "key": "settings.group.arena"
+      },
+      "fields": [
+        "health",
+        "extraLives",
+        "shrinkMode"
+      ]
+    }
+  ],
   "standardGroups": {
     "order": [
       "seatOrder"
     ],
     "parameters": [
-      "preset",
-      "actionsPerTurn",
-      "differentActionTypes",
-      "handLimit",
-      "health",
-      "extraLives",
-      "shrinkMode"
+      "preset"
     ],
     "ending": [
       "seriesFormat"

@@ -1,6 +1,6 @@
 {
   "id": "one-oh-one",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "category": "cards",
   "tagline": {
     "key": "manifest.tagline"
@@ -64,6 +64,10 @@
     "card-back"
   ],
   "releases": [
+    {
+      "version": "0.1.5",
+      "changes": [{"key": "release.parameter-groups"}]
+    },
     { "version": "0.1.1-preview.18", "changes": [{ "key": "release.suit-art" }] },
     { "version": "0.1.1-preview.17", "changes": [{ "key": "release.duel-eight" }] },
     {

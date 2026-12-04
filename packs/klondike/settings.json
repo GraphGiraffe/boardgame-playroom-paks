@@ -306,17 +306,34 @@
       "valueType": "string"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "id": "stock",
+      "label": {
+        "key": "settings.group.stock"
+      },
+      "fields": [
+        "draw",
+        "scoring",
+        "maxPasses"
+      ]
+    },
+    {
+      "id": "assistance",
+      "label": {
+        "key": "settings.group.assistance"
+      },
+      "fields": [
+        "undo",
+        "autoFlip",
+        "autoCollect"
+      ]
+    }
+  ],
   "standardGroups": {
     "order": [],
     "parameters": [
-      "preset",
-      "draw",
-      "scoring",
-      "undo",
-      "maxPasses",
-      "autoFlip",
-      "autoCollect"
+      "preset"
     ],
     "ending": [
       "seriesFormat"

@@ -72,9 +72,6 @@
   "doodling.cycles.3": "4",
   "doodling.cycles.4": "5",
   "doodling.cycles.5": "Без ограничения",
-  "doodling.group.sheets": "Скетчи и вопросы",
-  "doodling.group.timers": "Таймеры",
-  "doodling.group.match": "Партия",
   "doodling.gridSize.detail": "Каждое слово занимает один лист в галерее.",
   "doodling.questionRounds.help": "За один круг каждый наблюдатель задаёт по одному вопросу художнику. Один рисунок нельзя спросить дважды.",
   "doodling.questionRounds.detail": "По столько вопросов задаст каждый наблюдатель за ход художника.",
@@ -126,5 +123,8 @@
   "doodling.guide.review-ready": "Рассмотрите рисунки и нажмите «Готов к раунду», чтобы передать роль художника.",
   "doodling.release.stable-previews": "Иллюстрации параметров больше не смещаются при смене значения.",
   "doodling.release.setting-symbols": "Стандартные значки для таймеров, кругов и способа ответа.",
-  "doodling.release.cover-timer": "Облегчённая обложка с механическим таймером."
+  "doodling.release.cover-timer": "Облегчённая обложка с механическим таймером.",
+  "settings.group.drawing": "Рисование",
+  "settings.group.questions": "Вопросы и ответы",
+  "release.parameter-groups": "Настройки партии сгруппированы по темам."
 }

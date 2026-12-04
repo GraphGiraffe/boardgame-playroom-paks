@@ -432,38 +432,36 @@
   ],
   "groups": [
     {
-      "id": "sheets",
+      "id": "drawing",
       "label": {
-        "key": "doodling.group.sheets"
+        "key": "settings.group.drawing"
       },
       "fields": [
         "gridSize",
-        "questionRounds"
-      ],
-      "placement": "main"
-    },
-    {
-      "id": "timers",
-      "label": {
-        "key": "doodling.group.timers"
-      },
-      "fields": [
         "showSeconds",
-        "drawSeconds",
-        "answerSeconds"
-      ],
-      "placement": "main"
+        "drawSeconds"
+      ]
     },
     {
-      "id": "match",
+      "id": "questions",
       "label": {
-        "key": "doodling.group.match"
+        "key": "settings.group.questions"
       },
       "fields": [
+        "questionRounds",
         "answerMode",
-        "cycles"
-      ],
-      "placement": "main"
+        "answerSeconds"
+      ]
     }
-  ]
+  ],
+  "standardGroups": {
+    "order": [
+      "firstPlayerMode",
+      "seatOrder"
+    ],
+    "parameters": [],
+    "ending": [
+      "cycles"
+    ]
+  }
 }
