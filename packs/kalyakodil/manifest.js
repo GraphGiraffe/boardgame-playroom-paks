@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["kalyakodil"] = {
   "id": "kalyakodil",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -188,24 +188,206 @@
         "label": {
           "key": "settings.wordTheme.label"
         },
-        "default": "general",
+        "default": "home,it,science,nature,sports,space,food,animals,travel,professions,weather,feelings,everyday",
         "control": "select",
         "help": {
           "key": "settings.wordTheme.help"
         },
         "options": [
           {
-            "value": "general",
+            "value": "home",
             "label": {
-              "key": "settings.wordTheme.general"
+              "key": "settings.wordTheme.home"
             },
             "counts": {
-              "easy": 500,
-              "medium": 500,
-              "hard": 500
+              "easy": 121,
+              "medium": 92,
+              "hard": 88
             },
             "description": {
-              "key": "settings.wordTheme.caption.general"
+              "key": "settings.wordTheme.caption.home"
+            }
+          },
+          {
+            "value": "it",
+            "label": {
+              "key": "settings.wordTheme.it"
+            },
+            "counts": {
+              "easy": 83,
+              "medium": 89,
+              "hard": 83
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.it"
+            }
+          },
+          {
+            "value": "science",
+            "label": {
+              "key": "settings.wordTheme.science"
+            },
+            "counts": {
+              "easy": 82,
+              "medium": 116,
+              "hard": 100
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.science"
+            }
+          },
+          {
+            "value": "nature",
+            "label": {
+              "key": "settings.wordTheme.nature"
+            },
+            "counts": {
+              "easy": 125,
+              "medium": 90,
+              "hard": 94
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.nature"
+            }
+          },
+          {
+            "value": "sports",
+            "label": {
+              "key": "settings.wordTheme.sports"
+            },
+            "counts": {
+              "easy": 80,
+              "medium": 104,
+              "hard": 92
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.sports"
+            }
+          },
+          {
+            "value": "space",
+            "label": {
+              "key": "settings.wordTheme.space"
+            },
+            "counts": {
+              "easy": 84,
+              "medium": 95,
+              "hard": 84
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.space"
+            }
+          },
+          {
+            "value": "food",
+            "label": {
+              "key": "settings.wordTheme.food"
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.food"
+            },
+            "counts": {
+              "easy": 100,
+              "medium": 86,
+              "hard": 96
+            }
+          },
+          {
+            "value": "animals",
+            "label": {
+              "key": "settings.wordTheme.animals"
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.animals"
+            },
+            "counts": {
+              "easy": 89,
+              "medium": 97,
+              "hard": 96
+            }
+          },
+          {
+            "value": "travel",
+            "label": {
+              "key": "settings.wordTheme.travel"
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.travel"
+            },
+            "counts": {
+              "easy": 88,
+              "medium": 89,
+              "hard": 88
+            }
+          },
+          {
+            "value": "professions",
+            "label": {
+              "key": "settings.wordTheme.professions"
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.professions"
+            },
+            "counts": {
+              "easy": 86,
+              "medium": 90,
+              "hard": 87
+            }
+          },
+          {
+            "value": "weather",
+            "label": {
+              "key": "settings.wordTheme.weather"
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.weather"
+            },
+            "counts": {
+              "easy": 90,
+              "medium": 86,
+              "hard": 83
+            }
+          },
+          {
+            "value": "feelings",
+            "label": {
+              "key": "settings.wordTheme.feelings"
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.feelings"
+            },
+            "counts": {
+              "easy": 93,
+              "medium": 99,
+              "hard": 141
+            }
+          },
+          {
+            "value": "everyday",
+            "label": {
+              "key": "settings.wordTheme.everyday"
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.everyday"
+            },
+            "counts": {
+              "easy": 609,
+              "medium": 634,
+              "hard": 721
+            }
+          },
+          {
+            "value": "cartoons",
+            "label": {
+              "key": "settings.wordTheme.cartoons"
+            },
+            "counts": {
+              "easy": 83,
+              "medium": 114,
+              "hard": 94
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.cartoons"
             }
           },
           {
@@ -214,9 +396,9 @@
               "key": "settings.wordTheme.films"
             },
             "counts": {
-              "easy": 66,
-              "medium": 106,
-              "hard": 28
+              "easy": 94,
+              "medium": 122,
+              "hard": 89
             },
             "description": {
               "key": "settings.wordTheme.caption.films"
@@ -228,138 +410,12 @@
               "key": "settings.wordTheme.series"
             },
             "counts": {
-              "easy": 64,
-              "medium": 109,
-              "hard": 27
+              "easy": 101,
+              "medium": 119,
+              "hard": 92
             },
             "description": {
               "key": "settings.wordTheme.caption.series"
-            }
-          },
-          {
-            "value": "cartoons",
-            "label": {
-              "key": "settings.wordTheme.cartoons"
-            },
-            "counts": {
-              "easy": 70,
-              "medium": 100,
-              "hard": 30
-            },
-            "description": {
-              "key": "settings.wordTheme.caption.cartoons"
-            }
-          },
-          {
-            "value": "science",
-            "label": {
-              "key": "settings.wordTheme.science"
-            },
-            "counts": {
-              "easy": 59,
-              "medium": 111,
-              "hard": 30
-            },
-            "description": {
-              "key": "settings.wordTheme.caption.science"
-            }
-          },
-          {
-            "value": "it",
-            "label": {
-              "key": "settings.wordTheme.it"
-            },
-            "counts": {
-              "easy": 82,
-              "medium": 88,
-              "hard": 30
-            },
-            "description": {
-              "key": "settings.wordTheme.caption.it"
-            }
-          },
-          {
-            "value": "space",
-            "label": {
-              "key": "settings.wordTheme.space"
-            },
-            "counts": {
-              "easy": 71,
-              "medium": 95,
-              "hard": 34
-            },
-            "description": {
-              "key": "settings.wordTheme.caption.space"
-            }
-          },
-          {
-            "value": "art",
-            "label": {
-              "key": "settings.wordTheme.art"
-            },
-            "counts": {
-              "easy": 70,
-              "medium": 100,
-              "hard": 30
-            },
-            "description": {
-              "key": "settings.wordTheme.caption.art"
-            }
-          },
-          {
-            "value": "sports",
-            "label": {
-              "key": "settings.wordTheme.sports"
-            },
-            "counts": {
-              "easy": 70,
-              "medium": 100,
-              "hard": 30
-            },
-            "description": {
-              "key": "settings.wordTheme.caption.sports"
-            }
-          },
-          {
-            "value": "home",
-            "label": {
-              "key": "settings.wordTheme.home"
-            },
-            "counts": {
-              "easy": 105,
-              "medium": 65,
-              "hard": 30
-            },
-            "description": {
-              "key": "settings.wordTheme.caption.home"
-            }
-          },
-          {
-            "value": "nature",
-            "label": {
-              "key": "settings.wordTheme.nature"
-            },
-            "counts": {
-              "easy": 105,
-              "medium": 65,
-              "hard": 30
-            },
-            "description": {
-              "key": "settings.wordTheme.caption.nature"
-            }
-          },
-          {
-            "value": "boardGames",
-            "label": {
-              "key": "settings.wordTheme.boardGames"
-            },
-            "counts": {
-              "easy": 68,
-              "medium": 102,
-              "hard": 30
-            },
-            "description": {
-              "key": "settings.wordTheme.caption.boardgames"
             }
           },
           {
@@ -368,12 +424,40 @@
               "key": "settings.wordTheme.characters"
             },
             "counts": {
-              "easy": 88,
-              "medium": 77,
-              "hard": 35
+              "easy": 105,
+              "medium": 92,
+              "hard": 97
             },
             "description": {
               "key": "settings.wordTheme.caption.characters"
+            }
+          },
+          {
+            "value": "boardGames",
+            "label": {
+              "key": "settings.wordTheme.boardGames"
+            },
+            "counts": {
+              "easy": 80,
+              "medium": 116,
+              "hard": 87
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.boardgames"
+            }
+          },
+          {
+            "value": "art",
+            "label": {
+              "key": "settings.wordTheme.art"
+            },
+            "counts": {
+              "easy": 85,
+              "medium": 105,
+              "hard": 88
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.art"
             }
           },
           {
@@ -382,12 +466,54 @@
               "key": "settings.wordTheme.other"
             },
             "counts": {
-              "easy": 105,
-              "medium": 65,
-              "hard": 30
+              "easy": 121,
+              "medium": 86,
+              "hard": 84
             },
             "description": {
               "key": "settings.wordTheme.caption.other"
+            }
+          },
+          {
+            "value": "music",
+            "label": {
+              "key": "settings.wordTheme.music"
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.music"
+            },
+            "counts": {
+              "easy": 103,
+              "medium": 98,
+              "hard": 119
+            }
+          },
+          {
+            "value": "literature",
+            "label": {
+              "key": "settings.wordTheme.literature"
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.literature"
+            },
+            "counts": {
+              "easy": 94,
+              "medium": 88,
+              "hard": 99
+            }
+          },
+          {
+            "value": "history",
+            "label": {
+              "key": "settings.wordTheme.history"
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.history"
+            },
+            "counts": {
+              "easy": 85,
+              "medium": 86,
+              "hard": 87
             }
           }
         ],
@@ -1432,10 +1558,10 @@
   },
   "releases": [
     {
-      "version": "0.2.6",
+      "version": "0.2.7",
       "changes": [
         {
-          "key": "release.drawing-table"
+          "key": "release.word-pool-v2"
         }
       ]
     }
@@ -1451,7 +1577,7 @@
   "view": "view.js",
   "styles": "styles.css",
   "sdkFeatures": [
-    "word-pool-ru-v1",
+    "word-pool-ru-v2",
     "isolated-execution-v1",
     "parameter-previews-v2",
     "parameter-illustrations-v1",

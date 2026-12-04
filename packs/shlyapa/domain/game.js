@@ -43,7 +43,7 @@
   const cardsPerPlayer=timer('cardsPerPlayer',10,5,15,1,[0]);
   settings.fixedTheme=cardsPerPlayer===0&&raw.themeMode==='turn';
   settings.rerolls=number('themeChanges',0,[-1,0,1,3,5,10]);
-  const themes=raw.wordTheme?root.PlayroomWordPool.migrateThemes(String(raw.wordTheme)).split(','):null;
+  const themes=root.PlayroomWordPool.migrateThemes(String(raw.wordTheme??root.PlayroomWordPool.defaultThemes)).split(',');
   const levels=String(raw.difficulty||'easy,medium').split(',');
   const pool=[];
   for(const [word,level,tags] of root.PlayroomWordPool.entries()){
