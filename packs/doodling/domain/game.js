@@ -1,5 +1,6 @@
 'use strict';
 const gridSizes=[12,16,20,25],MAX_OPERATIONS=160,MAX_POINTS=3072,INK_TAIL_MS=650;
+const normal=text=>text.normalize('NFC').toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
 const seats=n=>Array.from({length:n},(_,i)=>i);
 const clone=p=>({...p,data:{...p.data}});
@@ -18,19 +19,19 @@ function wordList(p){
  p.rng=rng;return [...Array(p.data.settings.gridSize)].map((_,i)=>words[take.get(i)]);
 }
 function setup(p,artist,now){
- const d=p.data;d.roundId++;d.artist=artist;d.index=0;d.question=0;d.readyPlayers=[];delete d.inkSurface;d.active=-1;d.response=null;d.verdictAfter=0;delete d.inkEndsAt;
+ const d=p.data;d.roundId++;d.artist=artist;d.index=0;d.question=0;d.readyPlayers=[];delete d.inkSurface;d.active=-1;d.response=null;d.responseRevision=0;d.verdictAfter=0;delete d.inkEndsAt;
  d.askers=Array.from({length:p.playerCount-1},(_,i)=>(artist+1+i)%p.playerCount);
  d.sheets=wordList(p).map(word=>({word,operations:[],points:0,verdict:null}));p.turn=artist;phase(d,'ready',now);
 }
 const asker=d=>d.askers[d.question%d.askers.length];
 function grade(p,verdict,now){
  const d=p.data,entry=d.sheets[d.active];
- d.sheets=d.sheets.slice();d.sheets[d.active]={...entry,verdict};d.response=null;
+ d.sheets=d.sheets.slice();d.sheets[d.active]={...entry,verdict};
  if(verdict!=='timeout'){d.scores=d.scores.slice();d.scores[verdict==='correct'?d.artist:asker(d)]++;}
  phase(d,'result',now,900);
 }
 function nextQuestion(p,now){
- const d=p.data;d.question++;d.active=-1;
+ const d=p.data;if(d.settings.hotseat)p.turn=asker(d);d.question++;d.active=-1;
  if(d.question>=d.askers.length*d.settings.questionRounds){
   phase(d,'review',now);return {};
  }
@@ -58,12 +59,12 @@ const inkOpen=(d,now)=>d.inkEndsAt===undefined||drawing(d)||now<d.inkEndsAt+INK_
 const judging=d=>['question-opening','answer','overtime'].includes(d.phase);
 const beginAnswer=(d,now)=>{d.verdictAfter=now+500;phase(d,'answer',now,d.settings.answerSeconds*1000);};
 const mayGrade=d=>d.phase==='answer'||d.phase==='overtime';
-const canAnswer=(d,actor)=>d.phase==='answer'&&d.artist===actor&&d.settings.answerMode==='text'&&d.response===null;
+const canAnswer=(d,actor)=>d.phase==='answer'&&d.artist===actor;
 const definition={
  contractVersion:1,id:'doodling',rounds:true,minPlayers:2,maxPlayers:12,
  create(o){
-  const raw=o.options??{},settings={hotseat:raw.mode==='pass',tableChoice:raw.drawingTableChoice===true,gridSize:Number(raw.gridSize??16),questionRounds:Number(raw.questionRounds??3),cycles:Number(raw.cycles??3),showSeconds:Number(raw.showSeconds??1),drawSeconds:Number(raw.drawSeconds??5),answerSeconds:Number(raw.answerSeconds??10),answerMode:raw.sharedDevice||raw.mode==='pass'?'oral':String(raw.answerMode??'oral')};
-  if(!gridSizes.includes(settings.gridSize)||!int(settings.questionRounds,1,3)||!int(settings.cycles,0,5)||!int(settings.showSeconds*2,1,4)||!int(settings.drawSeconds,2,10)||settings.answerSeconds!==0&&!int(settings.answerSeconds,3,10)||!['oral','text'].includes(settings.answerMode)||settings.gridSize<(o.playerCount-1)*settings.questionRounds)throw Error('DOODLING_OPTIONS');
+  const raw=o.options??{},settings={hotseat:raw.mode==='pass',tableChoice:raw.drawingTableChoice===true,gridSize:Number(raw.gridSize??16),questionRounds:Number(raw.questionRounds??3),cycles:Number(raw.cycles??3),showSeconds:Number(raw.showSeconds??1),drawSeconds:Number(raw.drawSeconds??5),answerSeconds:Number(raw.answerSeconds??10)};
+  if(!gridSizes.includes(settings.gridSize)||!int(settings.questionRounds,1,3)||!int(settings.cycles,0,5)||!int(settings.showSeconds*2,1,4)||!int(settings.drawSeconds,2,10)||settings.answerSeconds!==0&&!int(settings.answerSeconds,3,10)||settings.gridSize<(o.playerCount-1)*settings.questionRounds)throw Error('DOODLING_OPTIONS');
   const p={playerCount:o.playerCount,turn:o.firstPlayer,status:'playing',winners:[],rng:o.rng,data:{settings,scores:seats(o.playerCount).map(()=>0),roundId:0,stopRequested:false}};
   setup(p,o.firstPlayer,o.now??0);return p;
  },
@@ -74,7 +75,11 @@ const definition={
   if(d.phase==='gallery'&&actor===asker(d))return d.sheets.flatMap((sheet,index)=>sheet.verdict===null?[choice(command(d,'ask',{index}))]:[]);
   if(d.phase==='question-opening'&&actor===d.artist)return [choice(command(d,'question-seen',{index:d.active}))];
   if(d.phase==='review'&&int(actor,0,p.playerCount-1)&&(!d.settings.hotseat||p.turn===actor&&!d.readyPlayers.includes(actor)))return [choice(command(d,'review-ready'))];
-  if(mayGrade(d)&&actor===asker(d))return ['correct','incorrect'].map(verdict=>choice(command(d,'grade',{index:d.active,verdict})));
+  if(mayGrade(d)){
+   const out=actor===asker(d)?['correct','incorrect'].map(verdict=>choice(command(d,'grade',{index:d.active,verdict}))):[];
+   if(d.settings.hotseat&&actor===p.turn){if(actor===asker(d))out.push(choice(command(d,'pass-to-artist')));else if(actor===d.artist)out.push(choice(command(d,'pass-to-asker')));}
+   return out;
+  }
   return [];
  },
  inputs(p,actor){const d=p.data;if(p.status!=='playing')return [];
@@ -94,10 +99,13 @@ const definition={
    if(points>MAX_POINTS)throw Error('DOODLING_INK_LIMIT');
    d.sheets=d.sheets.slice();d.sheets[c.wordRevision]={...sheet,points,operations:[...sheet.operations,...incoming]};
   }else if(c.type==='ask'&&d.phase==='gallery'&&actor===asker(d)&&int(c.index,0,d.sheets.length-1)&&d.sheets[c.index].verdict===null){
-   d.active=c.index;d.response=null;
+   d.active=c.index;d.response=null;d.responseRevision=0;
    if(d.settings.hotseat)beginAnswer(d,now);else phase(d,'question-opening',now);
   }else if(c.type==='question-seen'&&d.phase==='question-opening'&&actor===d.artist&&c.index===d.active)beginAnswer(d,now);
-  else if(c.type==='answer'&&canAnswer(d,actor)&&c.index===d.active&&typeof c.text==='string'&&c.text.trim()&&c.text.length<=80)d.response=c.text.trim();
+  else if(c.type==='answer'&&canAnswer(d,actor)&&c.index===d.active&&typeof c.text==='string'&&normal(c.text)&&c.text.length<=80){
+   d.response=c.text.trim();d.responseRevision=(d.responseRevision??0)+1;if(normal(c.text)===normal(d.sheets[d.active].word))grade(p,'correct',now);
+  }
+  else if(d.settings.hotseat&&mayGrade(d)&&actor===p.turn&&((c.type==='pass-to-artist'&&actor===asker(d))||(c.type==='pass-to-asker'&&actor===d.artist))){p.turn=c.type==='pass-to-artist'?d.artist:asker(d);return result(p,'change',{turnEnded:true});}
   else if(c.type==='grade'&&mayGrade(d)&&actor===asker(d)&&c.index===d.active&&now>=d.verdictAfter&&['correct','incorrect'].includes(c.verdict))grade(p,c.verdict,now);
   else if(c.type==='review-ready'&&d.phase==='review'&&(!d.settings.hotseat||actor===p.turn))return result(p,'change',reviewReady(p,actor,now));
   else throw Error('DOODLING_COMMAND');
@@ -126,7 +134,7 @@ const definition={
   const d=p.data,sheet=d.sheets[d.index],work=['ready','reveal','drawing','slide'].includes(d.phase),current=d.sheets[d.active];
   return {phase:d.phase,startedAt:d.startedAt,deadline:d.deadline,artist:d.artist,asker:asker(d),roundId:d.roundId,index:d.index,total:d.sheets.length,scores:d.scores,question:Math.min(d.question+1,d.askers.length*d.settings.questionRounds),questionCount:d.askers.length*d.settings.questionRounds,
    ...(work?{sheet:{operations:sheet.operations,...(d.phase!=='ready'?{word:sheet.word}:{})}}:{gallery:d.sheets.map((entry,index)=>({index,operations:entry.operations,verdict:entry.verdict,...(entry.verdict!==null||d.phase==='review'||d.phase==='finished'||index===d.active&&viewer===asker(d)&&judging(d)?{word:entry.word}:{})}))}),
-   active:d.active,...(d.phase==='review'?{readyPlayers:d.readyPlayers}:{}),verdictAfter:d.verdictAfter,answerMode:d.settings.answerMode,answerSeconds:d.settings.answerSeconds,...(viewer===d.artist&&d.inkSurface==='table'?{personalCard:true}:{}), ...(current&&viewer===asker(d)&&judging(d)&&d.response!==null?{response:d.response}:{})};
+   active:d.active,...(d.phase==='review'?{readyPlayers:d.readyPlayers}:{}),verdictAfter:d.verdictAfter,answerSeconds:d.settings.answerSeconds,...(viewer===d.artist&&d.inkSurface==='table'?{personalCard:true}:{}), ...(current&&['answer','overtime','result'].includes(d.phase)&&d.response!==null?{response:d.response,responseRevision:d.responseRevision??0}:{})};
  },
  score(p){return p.data.scores;},
  result(p){const values=p.data.scores;return {winners:p.winners,places:values.map(s=>1+values.filter(v=>v>s).length),metrics:[{id:'points',values,order:'desc'}]};}

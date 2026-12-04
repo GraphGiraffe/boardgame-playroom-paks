@@ -1,6 +1,6 @@
 {
   "id": "doodling",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -51,6 +51,10 @@
   "defaultLanguage": "ru",
   "releases": [
     {
+      "version": "0.1.12",
+      "changes": [{"key": "release.answer-together"}]
+    },
+    {
       "version": "0.1.11",
       "changes": [{"key": "release.new-defaults"}]
     },
@@ -88,19 +92,11 @@
     },
     {
       "version": "0.1.2",
-      "changes": [
-        {
-          "key": "doodling.release.guide"
-        }
-      ]
+      "changes": [{"key": "doodling.release.guide"}]
     },
     {
       "version": "0.1.1",
-      "changes": [
-        {
-          "key": "doodling.release"
-        }
-      ]
+      "changes": [{"key": "doodling.release"}]
     }
   ],
   "tags": [

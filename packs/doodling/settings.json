@@ -332,52 +332,6 @@
       }
     },
     {
-      "key": "answerMode",
-      "label": {
-        "key": "doodling.answerMode"
-      },
-      "control": "slider",
-      "default": "oral",
-      "options": [
-        {
-          "value": "text",
-          "label": {
-            "key": "doodling.answerMode.0"
-          },
-          "description": {
-            "key": "doodling.answerMode.detail.text"
-          },
-          "preview": {
-            "ids": [
-              "setting-answer-text"
-            ]
-          }
-        },
-        {
-          "value": "oral",
-          "label": {
-            "key": "doodling.answerMode.1"
-          },
-          "description": {
-            "key": "doodling.answerMode.detail.oral"
-          },
-          "preview": {
-            "ids": [
-              "setting-answer-oral"
-            ]
-          }
-        }
-      ],
-      "help": {
-        "key": "doodling.answerMode.help"
-      },
-      "kind": "option",
-      "valueType": "string",
-      "preview": {
-        "kind": "illustrations"
-      }
-    },
-    {
       "key": "cycles",
       "label": {
         "key": "doodling.cycles"
@@ -463,7 +417,6 @@
       },
       "fields": [
         "questionRounds",
-        "answerMode",
         "answerSeconds"
       ]
     }

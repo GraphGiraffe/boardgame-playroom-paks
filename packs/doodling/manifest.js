@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["doodling"] = {
   "id": "doodling",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -365,52 +365,6 @@
         }
       },
       {
-        "key": "answerMode",
-        "label": {
-          "key": "doodling.answerMode"
-        },
-        "control": "slider",
-        "default": "oral",
-        "options": [
-          {
-            "value": "text",
-            "label": {
-              "key": "doodling.answerMode.0"
-            },
-            "description": {
-              "key": "doodling.answerMode.detail.text"
-            },
-            "preview": {
-              "ids": [
-                "setting-answer-text"
-              ]
-            }
-          },
-          {
-            "value": "oral",
-            "label": {
-              "key": "doodling.answerMode.1"
-            },
-            "description": {
-              "key": "doodling.answerMode.detail.oral"
-            },
-            "preview": {
-              "ids": [
-                "setting-answer-oral"
-              ]
-            }
-          }
-        ],
-        "help": {
-          "key": "doodling.answerMode.help"
-        },
-        "preview": {
-          "kind": "illustrations"
-        },
-        "kind": "option",
-        "valueType": "string"
-      },
-      {
         "key": "cycles",
         "label": {
           "key": "doodling.cycles"
@@ -496,7 +450,6 @@
         },
         "fields": [
           "questionRounds",
-          "answerMode",
           "answerSeconds"
         ]
       }
@@ -535,10 +488,10 @@
   "defaultLanguage": "ru",
   "releases": [
     {
-      "version": "0.1.11",
+      "version": "0.1.12",
       "changes": [
         {
-          "key": "release.new-defaults"
+          "key": "release.answer-together"
         }
       ]
     }

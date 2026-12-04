@@ -6,8 +6,7 @@
  const tutorial=({state,actions=[]})=>{
   const available=new Set(actions.map(action=>action.type));
   const inputs=new Set((state.inputs||[]).map(input=>input.command.type));
-  // Oral transport has no answer input. Keep that objective optional until a
-  // text input is actually offered, just like optional actions in Kalyakodil.
+  // A spoken answer does not require the optional text-input objective.
   const required=ids.filter(id=>id!=='answer'||inputs.has(id));
   const steps=lessons.filter(([id,binding])=>(binding==='input'?inputs:available).has(id)).map(([id,binding])=>({
    id,text:text(id),actions:[id],...(binding==='input'?{input:id}:{binding:'control'}),
