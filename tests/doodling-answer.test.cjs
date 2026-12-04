@@ -20,26 +20,26 @@ test('wrong text can be retried and exact normalized answer scores artist',()=>{
  assert.equal(game.project(p,1).response,'ошибка');assert.equal(game.project(p,0).gallery[0].word,undefined);
  p=answer(p,0,'ЕЛКА — ДОМ');assert.equal(p.data.phase,'result');assert.equal(p.data.sheets[0].verdict,'correct');assert.equal(p.data.scores[0],1);
 });
-test('only artist can submit on shared device and all viewers see final answer',()=>{
- let p=position(true);assert.equal(game.inputs(p,1).length,0);assert.equal(game.inputs(p,0)[0].command.type,'answer');
- p=answer(p,0,'елка дом');assert.equal(p.data.scores[0],1);assert.equal(p.data.phase,'result');
- assert.equal(game.project(p,1).response,'елка дом');assert.equal(game.project(p,null).responseRevision,1);
-});
 test('network asker cannot submit and punctuation-only text is rejected',()=>{
  const p=position();assert.equal(game.inputs(p,1).length,0);
  assert.throws(()=>answer(p,1,'елка дом'));assert.throws(()=>answer(p,0,'!!!'));
 });
-test('hotseat handoff is optional, actor-bound and preserves deadline',()=>{
- let p=position(true);const deadline=p.data.deadline;
- const pass=game.actions(p,1).find(x=>x.command.type==='pass-to-artist').command;
- assert.throws(()=>game.reduce(p,0,pass,{now:700}));
- let r=game.reduce(p,1,pass,{now:700});p=r.position;
- assert.equal(r.turnEnded,true);assert.equal(p.turn,0);assert.equal(p.data.deadline,deadline);
- p=answer(p,0,'попытка');assert.equal(p.data.phase,'answer');
- const back=game.actions(p,0).find(x=>x.command.type==='pass-to-asker').command;
- p=game.reduce(p,0,back,{now:800}).position;
- assert.equal(p.turn,1);assert.equal(p.data.deadline,deadline);
- assert.equal(game.actions(p,1).filter(x=>x.command.type==='grade').length,2);
+test('shared device uses spoken answers; only asker grades without leaving the turn',()=>{
+ const p=position(true);
+ assert.equal(game.inputs(p,1).length,0);
+ assert.equal(game.inputs(p,0).length,0);
+ assert.throws(()=>answer(p,0,'елка дом'),/DOODLING_COMMAND/);
+ assert.deepEqual(Array.from(game.actions(p,1),x=>x.command.type),['grade','grade']);
+ assert.equal(game.actions(p,0).length,0);
+ const yes=game.actions(p,1).find(x=>x.command.verdict==='correct').command;
+ assert.throws(()=>game.reduce(p,0,yes,{now:700}),/DOODLING_COMMAND/);
+ assert.throws(()=>game.reduce(p,1,yes,{now:599}),/DOODLING_COMMAND/);
+ const result=game.reduce(p,1,yes,{now:700});
+ assert.equal(result.turnEnded,undefined);
+ assert.equal(result.position.turn,1);
+ assert.equal(result.position.data.scores[0],1);
+ assert.equal(result.position.data.phase,'result');
+ assert.equal(game.project(result.position,null).gallery[0].word,'Ёлка, дом');
 });
 
 test('word choices use both settings, filter entries, and avoid duplicates',()=>{
