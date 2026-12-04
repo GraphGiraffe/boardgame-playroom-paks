@@ -15,6 +15,7 @@ from runpy import run_path
 
 ROOT = Path(__file__).resolve().parent
 findings = run_path(str(ROOT / "tooling/authoring.py"))["findings"]
+validate_contracts = run_path(str(ROOT / "tooling/contracts.py"))["validate_contracts"]
 
 # Both repositories use the same pinned read-only compiler; isolated guest code is data.
 _compiler_path = ROOT / "shared/pack_compiler.py"
@@ -40,7 +41,7 @@ MAX_PACK_FILES = _compiler['MAX_PACK_FILES']
 TEXT_EXTENSIONS = _compiler['TEXT_EXTENSIONS']
 ENTRY_POINTS = _compiler['ENTRY_POINTS']
 SEMVER = _compiler['SEMVER']
-VERSION = "0.10.6"
+VERSION = "0.10.7"
 
 
 def compatibility_manifest(manifest):
@@ -67,7 +68,7 @@ def notice_files():
 
 
 def source_files(packs):
-    result = {ROOT / "build.py", ROOT / "build.sh", ROOT / "tooling/authoring.py", *notice_files()}
+    result = {ROOT / "build.py", ROOT / "build.sh", ROOT / "tooling/authoring.py", ROOT / "tooling/contracts.py", *notice_files()}
     for name in ("README.md", ".gitignore", ".gitattributes", ".nvmrc", "AGENTS.md", "CONTRIBUTING.md", "CHANGELOG.md"):
         if (ROOT / name).is_file():
             result.add(ROOT / name)
@@ -127,6 +128,7 @@ def main():
     for pack, bundle in zip(packs, bundles):
         if pack.parent != ROOT / "packs":
             continue
+        validate_contracts(pack, bundle)
         manifest = bundle["manifest"]
         tagline = resolve_pack_text(manifest.get("tagline"), bundle.get("lang", {}),
                                     fallback=manifest.get("defaultLanguage", "ru"))
@@ -138,7 +140,7 @@ def main():
                      for bundle in bundles}
     artifacts = []
     for pack, bundle in zip(packs, bundles):
-        for row in findings(bundle["manifest"]):
+        for row in findings(bundle["manifest"]) if pack.parent != ROOT / "packs" else ():
             print(f"Author review: {pack.name} / {row['field']} / {row['missing']}")
         wrapper = compatibility_manifest(bundle["manifest"])
         target = pack / "manifest.js"

@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["mage-brawl"] = {
   "id": "mage-brawl",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "name": {
     "key": "mage-brawl.meta.name"
   },
@@ -466,26 +466,52 @@
         "valueType": "string"
       }
     ],
-    "groups": [],
+    "groups": [
+      {
+        "id": "actions",
+        "label": {
+          "key": "settings.group.actions"
+        },
+        "fields": [
+          "actionsPerTurn",
+          "differentActionTypes",
+          "handLimit"
+        ]
+      },
+      {
+        "id": "arena",
+        "label": {
+          "key": "settings.group.arena"
+        },
+        "fields": [
+          "health",
+          "extraLives",
+          "shrinkMode"
+        ]
+      }
+    ],
     "standardGroups": {
       "order": [
         "seatOrder"
       ],
       "parameters": [
-        "preset",
-        "actionsPerTurn",
-        "differentActionTypes",
-        "handLimit",
-        "health",
-        "extraLives",
-        "shrinkMode"
+        "preset"
       ],
       "ending": [
         "seriesFormat"
       ]
     }
   },
-  "releases": [],
+  "releases": [
+    {
+      "version": "0.3.11",
+      "changes": [
+        {
+          "key": "release.parameter-groups"
+        }
+      ]
+    }
+  ],
   "sdkFeatures": [
     "parameter-card-shape-v1",
     "local-input-v1",

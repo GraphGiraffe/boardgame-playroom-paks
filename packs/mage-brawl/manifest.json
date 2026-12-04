@@ -1,6 +1,6 @@
 {
   "id": "mage-brawl",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "name": {
     "key": "mage-brawl.meta.name"
   },
@@ -117,6 +117,10 @@
   "sounds": "sounds.js",
   "settings": "settings.json",
   "releases": [
+    {
+      "version": "0.3.11",
+      "changes": [{"key": "release.parameter-groups"}]
+    },
     {
       "version": "0.3.8-preview.13",
       "changes": [

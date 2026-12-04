@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["one-oh-one"] = {
   "id": "one-oh-one",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "category": "cards",
   "tagline": {
     "key": "manifest.tagline"
@@ -537,24 +537,56 @@
         "valueType": "string"
       }
     ],
-    "groups": [],
+    "groups": [
+      {
+        "id": "deck",
+        "label": {
+          "key": "settings.group.deck"
+        },
+        "fields": [
+          "size",
+          "skin",
+          "hand"
+        ]
+      },
+      {
+        "id": "ranks",
+        "label": {
+          "key": "settings.group.ranks"
+        },
+        "fields": [
+          "six",
+          "fireKing",
+          "queen"
+        ]
+      },
+      {
+        "id": "penalties",
+        "label": {
+          "key": "settings.group.penalties"
+        },
+        "fields": [
+          "transfer",
+          "mix"
+        ]
+      },
+      {
+        "id": "turn",
+        "label": {
+          "key": "settings.group.turn"
+        },
+        "fields": [
+          "afterDraw",
+          "mauMode"
+        ]
+      }
+    ],
     "standardGroups": {
       "order": [
         "firstPlayerMode",
         "seatOrder"
       ],
-      "parameters": [
-        "size",
-        "hand",
-        "skin",
-        "six",
-        "fireKing",
-        "transfer",
-        "mix",
-        "afterDraw",
-        "queen",
-        "mauMode"
-      ],
+      "parameters": [],
       "ending": [
         "endMode",
         "seriesFormat"
@@ -606,7 +638,16 @@
   "skinFamilies": [
     "card-back"
   ],
-  "releases": [],
+  "releases": [
+    {
+      "version": "0.1.5",
+      "changes": [
+        {
+          "key": "release.parameter-groups"
+        }
+      ]
+    }
+  ],
   "sdkFeatures": [
     "parameter-illustrations-v1",
     "local-input-v1",

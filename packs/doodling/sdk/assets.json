@@ -1,0 +1,7 @@
+{
+  "assets/cover.webp": {
+    "source": "docs/design/catalog-covers/doodling.svg",
+    "license": "See repository LICENSING.md",
+    "sha256": "11b3761bb26a817a0362622769d4cb75fd69c8321fc2c780e474b4f67a9c9c8a"
+  }
+}

@@ -412,5 +412,8 @@
   "mage-brawl.book.survival": "Выживание",
   "mage-brawl.book.plan": "План раунда",
   "mage-brawl.book.reveal": "Раскрытие планов",
-  "mage-brawl.book.plan-example": "Пример плана: движение Воздухом и атака Огнём."
+  "mage-brawl.book.plan-example": "Пример плана: движение Воздухом и атака Огнём.",
+  "settings.group.actions": "Действия и рука",
+  "settings.group.arena": "Выживание на арене",
+  "release.parameter-groups": "Настройки партии сгруппированы по темам."
 }
