@@ -26,6 +26,13 @@ function wordList(p){
  }
  p.rng=rng;return [...Array(p.data.settings.gridSize)].map((_,i)=>words[take.get(i)]);
 }
+function shownWord(word,settings){
+ const pool=globalThis.PlayroomWordPool,entry=pool.entry?.(word);
+ if(!entry)return {word};
+ const topics=pool.migrateThemes(settings.wordTheme??'general').split(',');
+ const topic=topics.find(theme=>theme!=='general'&&entry[2].includes(theme))||topics.find(theme=>entry[2].includes(theme));
+ return {word,...(topic?{topic,difficulty:entry[1]}:{})};
+}
 function setup(p,artist,now){
  const d=p.data;d.roundId++;d.artist=artist;d.index=0;d.question=0;d.readyPlayers=[];delete d.inkSurface;d.active=-1;d.response=null;d.responseRevision=0;d.verdictAfter=0;delete d.inkEndsAt;
  d.askers=Array.from({length:p.playerCount-1},(_,i)=>(artist+1+i)%p.playerCount);
@@ -141,7 +148,7 @@ const definition={
  project(p,viewer){
   const d=p.data,sheet=d.sheets[d.index],work=['ready','reveal','drawing','slide'].includes(d.phase),current=d.sheets[d.active];
   return {phase:d.phase,startedAt:d.startedAt,deadline:d.deadline,artist:d.artist,asker:asker(d),roundId:d.roundId,index:d.index,total:d.sheets.length,scores:d.scores,question:Math.min(d.question+1,d.askers.length*d.settings.questionRounds),questionCount:d.askers.length*d.settings.questionRounds,
-   ...(work?{sheet:{operations:sheet.operations,...(d.phase!=='ready'?{word:sheet.word}:{})}}:{gallery:d.sheets.map((entry,index)=>({index,operations:entry.operations,verdict:entry.verdict,...(entry.verdict!==null||d.phase==='review'||d.phase==='finished'||index===d.active&&viewer===asker(d)&&judging(d)?{word:entry.word}:{})}))}),
+   ...(work?{sheet:{operations:sheet.operations,...(d.phase!=='ready'?shownWord(sheet.word,d.settings):{})}}:{gallery:d.sheets.map((entry,index)=>({index,operations:entry.operations,verdict:entry.verdict,...(entry.verdict!==null||d.phase==='review'||d.phase==='finished'||index===d.active&&viewer===asker(d)&&judging(d)?shownWord(entry.word,d.settings):{})}))}),
    active:d.active,...(d.phase==='review'?{readyPlayers:d.readyPlayers}:{}),verdictAfter:d.verdictAfter,answerSeconds:d.settings.answerSeconds,...(viewer===d.artist&&d.inkSurface==='table'?{personalCard:true}:{}), ...(current&&['answer','overtime','result'].includes(d.phase)&&d.response!==null?{response:d.response,responseRevision:d.responseRevision??0}:{})};
  },
  score(p){return p.data.scores;},
