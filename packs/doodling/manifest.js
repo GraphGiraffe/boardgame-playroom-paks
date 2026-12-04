@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["doodling"] = {
   "id": "doodling",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -13,7 +13,9 @@
       "domain/game.js"
     ],
     "view": [
-      "presentation/scene.js"
+      "presentation/scene.js",
+      "presentation/tutorial.js",
+      "presentation/rule-illustrations.js"
     ],
     "locales": {
       "ru": [
@@ -43,32 +45,64 @@
             "value": 12,
             "label": {
               "key": "doodling.gridSize.0"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-grid-12"
+              ]
             }
           },
           {
             "value": 16,
             "label": {
               "key": "doodling.gridSize.1"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-grid-16"
+              ]
             }
           },
           {
             "value": 20,
             "label": {
               "key": "doodling.gridSize.2"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-grid-20"
+              ]
             }
           },
           {
             "value": 25,
             "label": {
               "key": "doodling.gridSize.3"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-grid-25"
+              ]
             }
           }
         ],
         "help": {
           "key": "doodling.gridSize.help"
         },
+        "preview": {
+          "kind": "illustrations"
+        },
         "kind": "option",
-        "valueType": "integer"
+        "valueType": "integer",
+        "optionDefaults": {
+          "description": {
+            "key": "doodling.gridSize.detail"
+          }
+        }
       },
       {
         "key": "questionRounds",
@@ -82,23 +116,52 @@
             "value": 1,
             "label": {
               "key": "doodling.questionRounds.0"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-questions-1"
+              ]
             }
           },
           {
             "value": 2,
             "label": {
               "key": "doodling.questionRounds.1"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-questions-2"
+              ]
             }
           },
           {
             "value": 3,
             "label": {
               "key": "doodling.questionRounds.2"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-questions-3"
+              ]
             }
           }
         ],
+        "help": {
+          "key": "doodling.questionRounds.help"
+        },
+        "preview": {
+          "kind": "illustrations"
+        },
         "kind": "option",
-        "valueType": "integer"
+        "valueType": "integer",
+        "optionDefaults": {
+          "description": {
+            "key": "doodling.questionRounds.detail"
+          }
+        }
       },
       {
         "key": "showSeconds",
@@ -112,29 +175,64 @@
             "value": 0.5,
             "label": {
               "key": "doodling.showSeconds.0"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-show-0-5"
+              ]
             }
           },
           {
             "value": 1.0,
             "label": {
               "key": "doodling.showSeconds.1"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-show-1"
+              ]
             }
           },
           {
             "value": 1.5,
             "label": {
               "key": "doodling.showSeconds.2"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-show-1-5"
+              ]
             }
           },
           {
             "value": 2.0,
             "label": {
               "key": "doodling.showSeconds.3"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-show-2"
+              ]
             }
           }
         ],
+        "help": {
+          "key": "doodling.showSeconds.help"
+        },
+        "preview": {
+          "kind": "illustrations"
+        },
         "kind": "option",
-        "valueType": "number"
+        "valueType": "number",
+        "optionDefaults": {
+          "description": {
+            "key": "doodling.showSeconds.detail"
+          }
+        }
       },
       {
         "key": "drawSeconds",
@@ -148,59 +246,124 @@
             "value": 2,
             "label": {
               "key": "doodling.drawSeconds.0"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-draw-2"
+              ]
             }
           },
           {
             "value": 3,
             "label": {
               "key": "doodling.drawSeconds.1"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-draw-3"
+              ]
             }
           },
           {
             "value": 4,
             "label": {
               "key": "doodling.drawSeconds.2"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-draw-4"
+              ]
             }
           },
           {
             "value": 5,
             "label": {
               "key": "doodling.drawSeconds.3"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-draw-5"
+              ]
             }
           },
           {
             "value": 6,
             "label": {
               "key": "doodling.drawSeconds.4"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-draw-6"
+              ]
             }
           },
           {
             "value": 7,
             "label": {
               "key": "doodling.drawSeconds.5"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-draw-7"
+              ]
             }
           },
           {
             "value": 8,
             "label": {
               "key": "doodling.drawSeconds.6"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-draw-8"
+              ]
             }
           },
           {
             "value": 9,
             "label": {
               "key": "doodling.drawSeconds.7"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-draw-9"
+              ]
             }
           },
           {
             "value": 10,
             "label": {
               "key": "doodling.drawSeconds.8"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-draw-10"
+              ]
             }
           }
         ],
+        "help": {
+          "key": "doodling.drawSeconds.help"
+        },
+        "preview": {
+          "kind": "illustrations"
+        },
         "kind": "option",
-        "valueType": "integer"
+        "valueType": "integer",
+        "optionDefaults": {
+          "description": {
+            "key": "doodling.drawSeconds.detail"
+          }
+        }
       },
       {
         "key": "answerSeconds",
@@ -214,62 +377,127 @@
             "value": 3,
             "label": {
               "key": "doodling.answerSeconds.0"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-answer-3"
+              ]
             }
           },
           {
             "value": 4,
             "label": {
               "key": "doodling.answerSeconds.1"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-answer-4"
+              ]
             }
           },
           {
             "value": 5,
             "label": {
               "key": "doodling.answerSeconds.2"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-answer-5"
+              ]
             }
           },
           {
             "value": 6,
             "label": {
               "key": "doodling.answerSeconds.3"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-answer-6"
+              ]
             }
           },
           {
             "value": 7,
             "label": {
               "key": "doodling.answerSeconds.4"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-answer-7"
+              ]
             }
           },
           {
             "value": 8,
             "label": {
               "key": "doodling.answerSeconds.5"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-answer-8"
+              ]
             }
           },
           {
             "value": 9,
             "label": {
               "key": "doodling.answerSeconds.6"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-answer-9"
+              ]
             }
           },
           {
             "value": 10,
             "label": {
               "key": "doodling.answerSeconds.7"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-answer-10"
+              ]
             }
           },
           {
+            "description": {
+              "key": "doodling.answerSeconds.unlimited"
+            },
             "value": 0,
             "label": {
               "key": "doodling.answerSeconds.8"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-answer-0"
+              ]
             }
           }
         ],
         "help": {
           "key": "doodling.answerSeconds.help"
         },
+        "preview": {
+          "kind": "illustrations"
+        },
         "kind": "option",
-        "valueType": "integer"
+        "valueType": "integer",
+        "optionDefaults": {
+          "description": {
+            "key": "doodling.answerSeconds.detail"
+          }
+        }
       },
       {
         "key": "answerMode",
@@ -283,17 +511,38 @@
             "value": "text",
             "label": {
               "key": "doodling.answerMode.0"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-text"
+              ]
+            },
+            "description": {
+              "key": "doodling.answerMode.detail.text"
             }
           },
           {
             "value": "oral",
             "label": {
               "key": "doodling.answerMode.1"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-oral"
+              ]
+            },
+            "description": {
+              "key": "doodling.answerMode.detail.oral"
             }
           }
         ],
         "help": {
           "key": "doodling.answerMode.help"
+        },
+        "preview": {
+          "kind": "illustrations"
         },
         "kind": "option",
         "valueType": "string"
@@ -310,41 +559,91 @@
             "value": 1,
             "label": {
               "key": "doodling.cycles.0"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-cycles-1"
+              ]
             }
           },
           {
             "value": 2,
             "label": {
               "key": "doodling.cycles.1"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-cycles-2"
+              ]
             }
           },
           {
             "value": 3,
             "label": {
               "key": "doodling.cycles.2"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-cycles-3"
+              ]
             }
           },
           {
             "value": 4,
             "label": {
               "key": "doodling.cycles.3"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-cycles-4"
+              ]
             }
           },
           {
             "value": 5,
             "label": {
               "key": "doodling.cycles.4"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-cycles-5"
+              ]
             }
           },
           {
+            "description": {
+              "key": "doodling.cycles.unlimited"
+            },
             "value": 0,
             "label": {
               "key": "doodling.cycles.5"
+            },
+            "preview": {
+              "kind": "illustrations",
+              "ids": [
+                "setting-cycles-0"
+              ]
             }
           }
         ],
+        "help": {
+          "key": "doodling.cycles.help"
+        },
+        "preview": {
+          "kind": "illustrations"
+        },
         "kind": "option",
-        "valueType": "integer"
+        "valueType": "integer",
+        "optionDefaults": {
+          "description": {
+            "key": "doodling.cycles.detail"
+          }
+        }
       }
     ],
     "groups": [
@@ -389,7 +688,8 @@
     "isolated-execution-v1",
     "transport-modes-v1",
     "doodling-scene-v1",
-    "doodling-review-v1"
+    "doodling-review-v1",
+    "parameter-illustrations-v1"
   ],
   "capabilities": {
     "bots": false,
@@ -405,10 +705,10 @@
   "defaultLanguage": "ru",
   "releases": [
     {
-      "version": "0.1.1",
+      "version": "0.1.2",
       "changes": [
         {
-          "key": "doodling.release"
+          "key": "doodling.release.guide"
         }
       ]
     }

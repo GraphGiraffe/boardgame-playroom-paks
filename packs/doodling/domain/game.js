@@ -1,5 +1,5 @@
 'use strict';
-const gridSizes=[12,16,20,25],MAX_OPERATIONS=160,MAX_POINTS=3072;
+const gridSizes=[12,16,20,25],MAX_OPERATIONS=160,MAX_POINTS=3072,INK_TAIL_MS=650;
 const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
 const seats=n=>Array.from({length:n},(_,i)=>i);
 const clone=p=>({...p,data:{...p.data}});
@@ -18,7 +18,7 @@ function wordList(p){
  p.rng=rng;return [...Array(p.data.settings.gridSize)].map((_,i)=>words[take.get(i)]);
 }
 function setup(p,artist,now){
- const d=p.data;d.roundId++;d.artist=artist;d.index=0;d.question=0;d.readyPlayers=[];delete d.inkSurface;d.active=-1;d.response=null;d.verdictAfter=0;
+ const d=p.data;d.roundId++;d.artist=artist;d.index=0;d.question=0;d.readyPlayers=[];delete d.inkSurface;d.active=-1;d.response=null;d.verdictAfter=0;delete d.inkEndsAt;
  d.askers=Array.from({length:p.playerCount-1},(_,i)=>(artist+1+i)%p.playerCount);
  d.sheets=wordList(p).map(word=>({word,operations:[],points:0,verdict:null}));p.turn=artist;phase(d,'ready',now);
 }
@@ -51,6 +51,10 @@ function reviewReady(p,actor,now){
  return {turnEnded:true,roundEnded:true};
 }
 const drawing=d=>d.phase==='drawing';
+// The artist's reliable ink commit may cross a clock revision in transit.
+// Keep the outgoing sheet writable only during the slide/next word reveal.
+const inkIndex=d=>drawing(d)||d.phase==='slide'?d.index:d.phase==='reveal'?d.index-1:-1;
+const inkOpen=(d,now)=>d.inkEndsAt===undefined||drawing(d)||now<d.inkEndsAt+INK_TAIL_MS;
 const judging=d=>['question-opening','answer','overtime'].includes(d.phase);
 const beginAnswer=(d,now)=>{d.verdictAfter=now+500;phase(d,'answer',now,d.settings.answerSeconds*1000);};
 const mayGrade=d=>(d.phase==='answer'||d.phase==='overtime')&&(d.settings.answerMode==='oral'||d.settings.answerSeconds===0||d.response!==null||d.phase==='overtime');
@@ -74,19 +78,21 @@ const definition={
   return [];
  },
  inputs(p,actor){const d=p.data;if(p.status!=='playing')return [];
-  if(drawing(d)&&actor===d.artist&&d.sheets[d.index].operations.length<MAX_OPERATIONS&&d.sheets[d.index].points<MAX_POINTS)return [{...choice(command(d,'draw',d.inkSurface?{inkSurface:d.inkSurface}:undefined),'public'),fields:{operation:{kind:'ink',batch:true}}}];
+  const index=inkIndex(d),sheet=d.sheets[index];
+  if(sheet&&actor===d.artist&&inkOpen(d,p.clock??d.startedAt)&&sheet.operations.length<MAX_OPERATIONS&&sheet.points<MAX_POINTS)
+   return [{...choice(command(d,'draw',{wordRevision:index,...(d.inkSurface?{inkSurface:d.inkSurface}:{})}),'public'),fields:{operation:{kind:'ink',batch:true}}}];
   return canAnswer(d,actor)?[{...choice(command(d,'answer',{index:d.active})),fields:{text:{kind:'text',maxLength:80}}}]:[];
  },
  reduce(previous,actor,c,{now}){
   const p=clone(previous),d=p.data;
-  if(p.status!=='playing'||c.roundId!==d.roundId||c.wordRevision!==d.index||d.deadline&&now>=d.deadline)throw Error('DOODLING_STALE');
+  if(p.status!=='playing'||c.roundId!==d.roundId||c.wordRevision!==(c.type==='draw'?inkIndex(d):d.index)||d.deadline&&now>=d.deadline)throw Error('DOODLING_STALE');
   if(c.type==='start'&&d.phase==='ready'&&actor===d.artist){if(d.settings.tableChoice){if(!['player','table'].includes(c.inkSurface))throw Error('DOODLING_SURFACE');d.inkSurface=c.inkSurface;}phase(d,'reveal',now,d.settings.showSeconds*1000);}
-  else if(c.type==='draw'&&drawing(d)&&actor===d.artist){
-   const sheet=d.sheets[d.index],incoming=c.operation?.kind==='batch'?c.operation.strokes:[c.operation],ids=new Set(sheet.operations.map(op=>op.id));let points=sheet.points;
+  else if(c.type==='draw'&&inkOpen(d,now)&&int(c.wordRevision,0,d.sheets.length-1)&&actor===d.artist){
+   const sheet=d.sheets[c.wordRevision],incoming=c.operation?.kind==='batch'?c.operation.strokes:[c.operation],ids=new Set(sheet.operations.map(op=>op.id));let points=sheet.points;
    if(!Array.isArray(incoming)||!incoming.length||sheet.operations.length+incoming.length>MAX_OPERATIONS)throw Error('DOODLING_INK');
    for(const op of incoming){if(!op||op.kind!=='stroke'||op.tool!=='brush'||op.width!==3||op.color?.toUpperCase()!=='#20242B'||ids.has(op.id)||!Array.isArray(op.points)||!op.points.length)throw Error('DOODLING_INK');ids.add(op.id);points+=op.points.length;}
    if(points>MAX_POINTS)throw Error('DOODLING_INK_LIMIT');
-   d.sheets=d.sheets.slice();d.sheets[d.index]={...sheet,points,operations:[...sheet.operations,...incoming]};
+   d.sheets=d.sheets.slice();d.sheets[c.wordRevision]={...sheet,points,operations:[...sheet.operations,...incoming]};
   }else if(c.type==='ask'&&d.phase==='gallery'&&actor===asker(d)&&int(c.index,0,d.sheets.length-1)&&d.sheets[c.index].verdict===null){
    d.active=c.index;d.response=null;
    if(d.settings.hotseat)beginAnswer(d,now);else phase(d,'question-opening',now);
@@ -105,7 +111,7 @@ const definition={
   for(let i=0;i<100&&d.deadline&&d.deadline<=now&&p.status==='playing';i++){
    const at=d.deadline;
    if(d.phase==='reveal')phase(d,'drawing',at,d.settings.drawSeconds*1000);
-   else if(d.phase==='drawing')phase(d,'slide',at,220);
+   else if(d.phase==='drawing'){d.inkEndsAt=at;phase(d,'slide',at,d.index+1===d.sheets.length?INK_TAIL_MS:220);}
    else if(d.phase==='slide'){
     if(d.index+1<d.sheets.length){d.index++;phase(d,'reveal',at,d.settings.showSeconds*1000);}
     else{p.turn=asker(d);phase(d,'gallery',at);flags={turnEnded:true};}

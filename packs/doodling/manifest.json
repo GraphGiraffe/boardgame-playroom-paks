@@ -1,6 +1,6 @@
 {
   "id": "doodling",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -9,7 +9,9 @@
       "domain/game.js"
     ],
     "view": [
-      "presentation/scene.js"
+      "presentation/scene.js",
+      "presentation/tutorial.js",
+      "presentation/rule-illustrations.js"
     ],
     "locales": {
       "ru": [
@@ -31,7 +33,8 @@
     "isolated-execution-v1",
     "transport-modes-v1",
     "doodling-scene-v1",
-    "doodling-review-v1"
+    "doodling-review-v1",
+    "parameter-illustrations-v1"
   ],
   "capabilities": {
     "bots": false,
@@ -46,6 +49,14 @@
   },
   "defaultLanguage": "ru",
   "releases": [
+    {
+      "version": "0.1.2",
+      "changes": [
+        {
+          "key": "doodling.release.guide"
+        }
+      ]
+    },
     {
       "version": "0.1.1",
       "changes": [
