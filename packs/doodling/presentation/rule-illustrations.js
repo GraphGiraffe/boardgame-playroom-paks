@@ -30,8 +30,8 @@
    `<g transform="translate(9 10) scale(1.7)" stroke="#293f37"><path d="${lines[0]}"/></g>`+
    card(84,4,false)+icon('help',98,46,24)+icon('arrow',149,24,18)+card(178,4)+
    rect(178,46,24,24,bad)+rect(208,46,24,24,good)+icon('close',183,51,14)+icon('check',213,51,14),236,76);
-  const timer=(action,dial='clock')=>art(icon(action,24,17,38)+icon(dial,72,22,28),120,72,true);
-  const figures={'timer-showSeconds':()=>timer('eye'),'timer-drawSeconds':()=>timer('brush'),
+  const timer=(action,dial='clock')=>art(icon(action,16,17,38)+icon(dial,64,16,40),120,72,true);
+  const figures={'timer-showSeconds':()=>timer('eye'),'timer-drawSeconds':()=>timer('edit'),
    'timer-answerSeconds':()=>timer('chat'),'timer-unlimited':()=>timer('chat','infinity'),
    'table-overview':()=>art(grid(4,3,{verdicts:true}),159,120),drawing,question};
   const sizes={12:[4,3],16:[4,4],20:[5,4],25:[5,5]};
