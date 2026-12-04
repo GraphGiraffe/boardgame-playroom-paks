@@ -168,5 +168,10 @@
   "release.cover-and-deck-count": "Updated the cover and corrected the combined deck size shown in settings. Added a stock button and manual penalty draws when passing is enabled.",
   "mau.actions.draw-count": "Draw · {count}",
   "settings.ending-group": "Ending",
-  "release.standard-ending": "The game ending now uses the shared settings section."
+  "release.standard-ending": "The game ending now uses the shared settings section.",
+  "settings.group.deck": "Deck and deal",
+  "settings.group.ranks": "Special cards",
+  "settings.group.penalties": "Passing penalties",
+  "settings.group.turn": "Player turn",
+  "release.parameter-groups": "Game settings are grouped by topic."
 }

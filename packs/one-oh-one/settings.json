@@ -514,24 +514,56 @@
       "valueType": "string"
     }
   ],
-  "groups": [],
+  "groups": [
+    {
+      "id": "deck",
+      "label": {
+        "key": "settings.group.deck"
+      },
+      "fields": [
+        "size",
+        "skin",
+        "hand"
+      ]
+    },
+    {
+      "id": "ranks",
+      "label": {
+        "key": "settings.group.ranks"
+      },
+      "fields": [
+        "six",
+        "fireKing",
+        "queen"
+      ]
+    },
+    {
+      "id": "penalties",
+      "label": {
+        "key": "settings.group.penalties"
+      },
+      "fields": [
+        "transfer",
+        "mix"
+      ]
+    },
+    {
+      "id": "turn",
+      "label": {
+        "key": "settings.group.turn"
+      },
+      "fields": [
+        "afterDraw",
+        "mauMode"
+      ]
+    }
+  ],
   "standardGroups": {
     "order": [
       "firstPlayerMode",
       "seatOrder"
     ],
-    "parameters": [
-      "size",
-      "hand",
-      "skin",
-      "six",
-      "fireKing",
-      "transfer",
-      "mix",
-      "afterDraw",
-      "queen",
-      "mauMode"
-    ],
+    "parameters": [],
     "ending": [
       "endMode",
       "seriesFormat"

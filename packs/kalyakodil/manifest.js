@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["kalyakodil"] = {
   "id": "kalyakodil",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -1432,10 +1432,10 @@
   },
   "releases": [
     {
-      "version": "0.2.5",
+      "version": "0.2.6",
       "changes": [
         {
-          "key": "release.ink-stream"
+          "key": "release.drawing-table"
         }
       ]
     }
@@ -1460,6 +1460,7 @@
   ],
   "capabilities": {
     "bots": false,
+    "publicDrawingTable": true,
     "privateHandoff": true,
     "devicePlayerOptions": {
       "answerMode": "oral"

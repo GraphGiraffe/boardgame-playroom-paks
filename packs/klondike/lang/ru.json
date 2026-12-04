@@ -150,5 +150,8 @@
   "settings.groups.preset-draw-scoring-undo-maxPasses-autoFlip-autoCollect.label": "Правила",
   "settings.maxPasses.optionDefaults.description": "Включая первый проход; кроме Vegas.",
   "book.intro.flavor": "Разберите семь столбцов и поднимите карты в четыре стопки. Сначала найдите тузов, затем освободите закрытые карты.",
-  "book.intro.table": "Сверху колода и четыре стопки для мастей. Ниже начало расклада с открытыми и закрытыми картами."
+  "book.intro.table": "Сверху колода и четыре стопки для мастей. Ниже начало расклада с открытыми и закрытыми картами.",
+  "settings.group.stock": "Запас и подсчёт очков",
+  "settings.group.assistance": "Помощь игроку",
+  "release.parameter-groups": "Настройки партии сгруппированы по темам."
 }

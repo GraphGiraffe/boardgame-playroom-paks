@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 300 180">
+<ellipse id="shadow" data-cover-shadow="" cx="151" cy="158" rx="112" ry="14" fill="#365e47" fill-opacity="0.12549"/>
+<g id="artwork" data-cover-art="">
+  <g stroke="#35594b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="rotate(-15 106 71)">
+    <rect x="55" y="36" width="107" height="79" rx="9" fill="#83aa94"/>
+    <rect x="55" y="32" width="107" height="79" rx="9" fill="#bad0a6"/>
+   </g>
+   <g transform="rotate(14 181 68)">
+    <rect x="127" y="28" width="107" height="79" rx="9" fill="#c27d64"/>
+    <rect x="127" y="24" width="107" height="79" rx="9" fill="#e3a286"/>
+   </g>
+   <rect x="79" y="53" width="140" height="105" rx="10" fill="#bfa98a"/>
+   <rect x="79" y="47" width="140" height="106" rx="10" fill="#fff4d9"/>
+   <g fill="none" stroke="#416055" stroke-width="3.7">
+    <path d="M105 106q6-28 40-30 32 0 48 29-10-8-18 1-11-9-25 0-11-9-24 0-10-8-21 0Z"/>
+    <path d="M149 70v52q0 11 9 11 7 0 7-7"/>
+    <path d="m113 66-4 7m57-11-3 6m20 3-4 7" stroke="#6c9995" stroke-width="2.8"/>
+   </g>
+   <g transform="rotate(37 221 115)">
+    <rect x="213" y="65" width="16" height="70" rx="4" fill="#e5b55d"/>
+    <path d="M218 69v62" stroke="#f9df9c" stroke-width="2.4"/>
+    <path d="M213 133l8 19 8-19Z" fill="#f5dcba"/>
+    <path d="m218 145 3 7 3-7Z" fill="#35594b"/>
+    <path d="M213 76V67q0-5 5-5h6q5 0 5 5v9Z" fill="#df907a"/>
+   </g>
+   <g transform="rotate(-9 67 125)">
+    <rect x="60" y="91" width="14" height="10" rx="2.5" fill="#e4af5e"/>
+    <path d="M62 94h10" fill="none" stroke="#f8d99b" stroke-width="1.5"/>
+    <circle cx="67" cy="128" r="26" fill="#537b68"/>
+    <circle cx="67" cy="124" r="26" fill="#87aa89"/>
+    <circle cx="67" cy="124" r="20" fill="#fff1d1"/>
+    <path d="M67 124V106a18 18 0 0 1 17 12Z" stroke="none" fill="#e5ad62"/>
+    <path d="M67 108v3M83 124h-3M67 140v-3M51 124h3" fill="none" stroke-width="1.6"/>
+    <path d="m67 124 10-13" fill="none" stroke-width="2.4"/>
+    <circle cx="67" cy="124" r="1.8" stroke="none" fill="#35594b"/>
+   </g>
+  </g>
+</g>
+</svg>
