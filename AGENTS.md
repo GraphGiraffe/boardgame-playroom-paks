@@ -4,7 +4,7 @@
 
 - Проверить root/status/ветку; сохранять чужую работу. Игра целиком в packs/<id>; manifest.json источник метаданных, manifest.js генерирует build.py.
 - Domain чистый, без DOM/имён/переводов/часов/storage. RNG явный. Presentation получает projection, renderer не пересчитывает правила.
-- Не копировать SDK приложения. Shared helpers/assets канонические в shared, host синхронизирует digest явной сборкой.
+- До правки найдите готовый аналог в паке и в shared. Для карточек параметров используйте SDK Studio и [краткий маршрут автора](https://github.com/GraphGiraffe/boardgame-playroom-utils/blob/main/docs/PARAMETER-WORKFLOW.md). Не копируйте SDK приложения. Shared helpers/assets канонические в shared, host синхронизирует digest явной сборкой.
 - Только API 4; каждое изменение опубликованного пака — новая версия. Точные старые bytes/теги сохранять. Не конвертировать сохранения молча.
 - UI использует общие Source/Target/Hand/Board/Reveal/ScoreTable, fixed scene; стили ограничены паком. Переключение skin не меняет semantics.
 - Не коммитить dist, временные экспорты, секреты, личные сохранения и соседние проекты.
