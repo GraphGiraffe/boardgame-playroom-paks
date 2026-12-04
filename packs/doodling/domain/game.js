@@ -74,7 +74,7 @@ const inkOpen=(d,now)=>d.inkEndsAt===undefined||drawing(d)||now<d.inkEndsAt+INK_
 const judging=d=>['question-opening','answer','overtime'].includes(d.phase);
 const beginAnswer=(d,now)=>{d.verdictAfter=now+500;phase(d,'answer',now,d.settings.answerSeconds*1000);};
 const mayGrade=d=>d.phase==='answer'||d.phase==='overtime';
-const canAnswer=(d,actor)=>d.phase==='answer'&&d.artist===actor;
+const canAnswer=(d,actor)=>!d.settings.hotseat&&d.phase==='answer'&&d.artist===actor;
 const definition={
  contractVersion:1,id:'doodling',rounds:true,minPlayers:2,maxPlayers:12,
  create(o){
@@ -90,11 +90,7 @@ const definition={
   if(d.phase==='gallery'&&actor===asker(d))return d.sheets.flatMap((sheet,index)=>sheet.verdict===null?[choice(command(d,'ask',{index}))]:[]);
   if(d.phase==='question-opening'&&actor===d.artist)return [choice(command(d,'question-seen',{index:d.active}))];
   if(d.phase==='review'&&int(actor,0,p.playerCount-1)&&(!d.settings.hotseat||p.turn===actor&&!d.readyPlayers.includes(actor)))return [choice(command(d,'review-ready'))];
-  if(mayGrade(d)){
-   const out=actor===asker(d)?['correct','incorrect'].map(verdict=>choice(command(d,'grade',{index:d.active,verdict}))):[];
-   if(d.settings.hotseat&&actor===p.turn){if(actor===asker(d))out.push(choice(command(d,'pass-to-artist')));else if(actor===d.artist)out.push(choice(command(d,'pass-to-asker')));}
-   return out;
-  }
+  if(mayGrade(d)&&actor===asker(d))return ['correct','incorrect'].map(verdict=>choice(command(d,'grade',{index:d.active,verdict})));
   return [];
  },
  inputs(p,actor){const d=p.data;if(p.status!=='playing')return [];
@@ -120,7 +116,6 @@ const definition={
   else if(c.type==='answer'&&canAnswer(d,actor)&&c.index===d.active&&typeof c.text==='string'&&normal(c.text)&&c.text.length<=80){
    d.response=c.text.trim();d.responseRevision=(d.responseRevision??0)+1;if(normal(c.text)===normal(d.sheets[d.active].word))grade(p,'correct',now);
   }
-  else if(d.settings.hotseat&&mayGrade(d)&&actor===p.turn&&((c.type==='pass-to-artist'&&actor===asker(d))||(c.type==='pass-to-asker'&&actor===d.artist))){p.turn=c.type==='pass-to-artist'?d.artist:asker(d);return result(p,'change',{turnEnded:true});}
   else if(c.type==='grade'&&mayGrade(d)&&actor===asker(d)&&c.index===d.active&&now>=d.verdictAfter&&['correct','incorrect'].includes(c.verdict))grade(p,c.verdict,now);
   else if(c.type==='review-ready'&&d.phase==='review'&&(!d.settings.hotseat||actor===p.turn))return result(p,'change',reviewReady(p,actor,now));
   else throw Error('DOODLING_COMMAND');
