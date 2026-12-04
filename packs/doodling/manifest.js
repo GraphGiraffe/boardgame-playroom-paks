@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["doodling"] = {
   "id": "doodling",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -183,8 +183,10 @@
           "key": "doodling.showSeconds.help"
         },
         "preview": {
-          "kind": "symbol",
-          "icon": "clock"
+          "kind": "illustrations",
+          "ids": [
+            "timer-showSeconds"
+          ]
         },
         "kind": "option",
         "valueType": "number",
@@ -261,8 +263,10 @@
           "key": "doodling.drawSeconds.help"
         },
         "preview": {
-          "kind": "symbol",
-          "icon": "clock"
+          "kind": "illustrations",
+          "ids": [
+            "timer-drawSeconds"
+          ]
         },
         "kind": "option",
         "valueType": "integer",
@@ -337,7 +341,9 @@
               "key": "doodling.answerSeconds.8"
             },
             "preview": {
-              "icon": "infinity"
+              "ids": [
+                "timer-unlimited"
+              ]
             }
           }
         ],
@@ -345,8 +351,10 @@
           "key": "doodling.answerSeconds.help"
         },
         "preview": {
-          "kind": "symbol",
-          "icon": "clock"
+          "kind": "illustrations",
+          "ids": [
+            "timer-answerSeconds"
+          ]
         },
         "kind": "option",
         "valueType": "integer",
@@ -521,10 +529,10 @@
   "defaultLanguage": "ru",
   "releases": [
     {
-      "version": "0.1.6",
+      "version": "0.1.7",
       "changes": [
         {
-          "key": "release.parameter-groups"
+          "key": "release.phase-timers"
         }
       ]
     }

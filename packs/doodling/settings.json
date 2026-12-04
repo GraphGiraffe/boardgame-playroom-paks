@@ -152,8 +152,10 @@
         "key": "doodling.showSeconds.help"
       },
       "preview": {
-        "kind": "symbol",
-        "icon": "clock"
+        "kind": "illustrations",
+        "ids": [
+          "timer-showSeconds"
+        ]
       },
       "optionDefaults": {
         "description": {
@@ -230,8 +232,10 @@
         "key": "doodling.drawSeconds.help"
       },
       "preview": {
-        "kind": "symbol",
-        "icon": "clock"
+        "kind": "illustrations",
+        "ids": [
+          "timer-drawSeconds"
+        ]
       },
       "optionDefaults": {
         "description": {
@@ -304,7 +308,9 @@
             "key": "doodling.answerSeconds.unlimited"
           },
           "preview": {
-            "icon": "infinity"
+            "ids": [
+              "timer-unlimited"
+            ]
           }
         }
       ],
@@ -314,8 +320,10 @@
       "kind": "option",
       "valueType": "integer",
       "preview": {
-        "kind": "symbol",
-        "icon": "clock"
+        "kind": "illustrations",
+        "ids": [
+          "timer-answerSeconds"
+        ]
       },
       "optionDefaults": {
         "description": {

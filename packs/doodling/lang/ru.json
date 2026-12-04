@@ -126,5 +126,6 @@
   "doodling.release.cover-timer": "Облегчённая обложка с механическим таймером.",
   "settings.group.drawing": "Рисование",
   "settings.group.questions": "Вопросы и ответы",
+  "release.phase-timers": "Значки таймеров показывают этап игры: просмотр слова, рисование и ответ.",
   "release.parameter-groups": "Настройки партии сгруппированы по темам."
 }
