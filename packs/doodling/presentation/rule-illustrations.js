@@ -31,7 +31,15 @@
    card(84,4,false)+icon('help',98,46,24)+icon('arrow',149,24,18)+card(178,4)+
    rect(178,46,24,24,bad)+rect(208,46,24,24,good)+icon('close',183,51,14)+icon('check',213,51,14),236,76);
   const timer=(action,dial='clock')=>art(icon(action,16,17,38)+icon(dial,64,16,40),120,72,true);
-  const figures={'timer-showSeconds':()=>timer('eye'),'timer-drawSeconds':()=>timer('edit'),
+  const answerPreview=oral=>{
+   const artist='<circle cx="50" cy="32" r="23" fill="var(--color-surface-selected,#e0eacb)" stroke-width="1"/>'+icon('player',37,19,26);
+   const message=oral
+    ?'<path d="M92 15h119a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9H98l-13 7v-9a8 8 0 0 1-3-7V24a9 9 0 0 1 10-9Z" fill="var(--color-material-card-face,#fffbed)" stroke-width="1.5"/>'
+    :rect(82,15,138,34,pale,17)+icon('send',191,22,20);
+   return art(artist+message+V.text(word,{x:oral?150:132,y:32,size:16,weight:600,attrs:'stroke="none"'}),240,64,true);
+  };
+  const figures={'setting-answer-oral':()=>answerPreview(true),'setting-answer-text':()=>answerPreview(false),
+   'timer-showSeconds':()=>timer('eye'),'timer-drawSeconds':()=>timer('edit'),
    'timer-answerSeconds':()=>timer('chat'),'timer-unlimited':()=>timer('chat','infinity'),
    'table-overview':()=>art(grid(4,3,{verdicts:true}),159,120),drawing,question};
   const sizes={12:[4,3],16:[4,4],20:[5,4],25:[5,5]};

@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["doodling"] = {
   "id": "doodling",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -379,6 +379,11 @@
             },
             "description": {
               "key": "doodling.answerMode.detail.text"
+            },
+            "preview": {
+              "ids": [
+                "setting-answer-text"
+              ]
             }
           },
           {
@@ -390,7 +395,9 @@
               "key": "doodling.answerMode.detail.oral"
             },
             "preview": {
-              "icon": "mic"
+              "ids": [
+                "setting-answer-oral"
+              ]
             }
           }
         ],
@@ -398,8 +405,7 @@
           "key": "doodling.answerMode.help"
         },
         "preview": {
-          "kind": "symbol",
-          "icon": "chat"
+          "kind": "illustrations"
         },
         "kind": "option",
         "valueType": "string"
@@ -529,10 +535,10 @@
   "defaultLanguage": "ru",
   "releases": [
     {
-      "version": "0.1.8",
+      "version": "0.1.9",
       "changes": [
         {
-          "key": "release.timer-scale"
+          "key": "release.answer-previews"
         }
       ]
     }

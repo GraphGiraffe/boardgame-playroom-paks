@@ -346,6 +346,11 @@
           },
           "description": {
             "key": "doodling.answerMode.detail.text"
+          },
+          "preview": {
+            "ids": [
+              "setting-answer-text"
+            ]
           }
         },
         {
@@ -357,7 +362,9 @@
             "key": "doodling.answerMode.detail.oral"
           },
           "preview": {
-            "icon": "mic"
+            "ids": [
+              "setting-answer-oral"
+            ]
           }
         }
       ],
@@ -367,8 +374,7 @@
       "kind": "option",
       "valueType": "string",
       "preview": {
-        "kind": "symbol",
-        "icon": "chat"
+        "kind": "illustrations"
       }
     },
     {
