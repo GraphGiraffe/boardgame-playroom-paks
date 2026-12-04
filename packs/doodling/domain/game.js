@@ -57,7 +57,7 @@ const inkIndex=d=>drawing(d)||d.phase==='slide'?d.index:d.phase==='reveal'?d.ind
 const inkOpen=(d,now)=>d.inkEndsAt===undefined||drawing(d)||now<d.inkEndsAt+INK_TAIL_MS;
 const judging=d=>['question-opening','answer','overtime'].includes(d.phase);
 const beginAnswer=(d,now)=>{d.verdictAfter=now+500;phase(d,'answer',now,d.settings.answerSeconds*1000);};
-const mayGrade=d=>(d.phase==='answer'||d.phase==='overtime')&&(d.settings.answerMode==='oral'||d.settings.answerSeconds===0||d.response!==null||d.phase==='overtime');
+const mayGrade=d=>d.phase==='answer'||d.phase==='overtime';
 const canAnswer=(d,actor)=>d.phase==='answer'&&d.artist===actor&&d.settings.answerMode==='text'&&d.response===null;
 const definition={
  contractVersion:1,id:'doodling',rounds:true,minPlayers:2,maxPlayers:12,

@@ -40,7 +40,7 @@
   };
   const figures={'setting-answer-oral':()=>answerPreview(true),'setting-answer-text':()=>answerPreview(false),
    'timer-showSeconds':()=>timer('eye'),'timer-drawSeconds':()=>timer('edit'),
-   'timer-answerSeconds':()=>timer('chat'),'timer-unlimited':()=>timer('chat','infinity'),
+   'timer-answerSeconds':()=>timer('help'),'timer-unlimited':()=>timer('help','infinity'),
    'table-overview':()=>art(grid(4,3,{verdicts:true}),159,120),drawing,question};
   const sizes={12:[4,3],16:[4,4],20:[5,4],25:[5,5]};
   return id=>{
