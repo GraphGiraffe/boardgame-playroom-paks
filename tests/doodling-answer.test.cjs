@@ -4,7 +4,7 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../packs/doodling/domain/game.js'),'utf8');
-const ctx={PlayroomWordPool:{words:()=>Array.from({length:30},(_,i)=>'слово '+i)}};
+const ctx={PlayroomWordPool:{migrateThemes:value=>value,words:()=>Array.from({length:30},(_,i)=>'слово '+String.fromCharCode(1072+i))}};
 vm.runInNewContext(source,ctx);
 const game=ctx.PlayroomPackDefinition;
 function position(hotseat=false){
@@ -40,4 +40,17 @@ test('hotseat handoff is optional, actor-bound and preserves deadline',()=>{
  p=game.reduce(p,0,back,{now:800}).position;
  assert.equal(p.turn,1);assert.equal(p.data.deadline,deadline);
  assert.equal(game.actions(p,1).filter(x=>x.command.type==='grade').length,2);
+});
+
+test('word choices use both settings, filter entries, and avoid duplicates',()=>{
+ const medium=Array.from({length:25},(_,i)=>'термин '+String.fromCharCode(1072+i));
+ const words=({theme,difficulty})=>difficulty==='medium'&&['science','it'].includes(theme)?
+  [...medium,'число 123','Полное предложение!']:['посторонний'];
+ const testContext={PlayroomWordPool:{words,migrateThemes:value=>value}};
+ vm.runInNewContext(source,testContext);
+ const options={wordTheme:'science,it',difficulty:'medium',gridSize:25,questionRounds:1};
+ const create=()=>testContext.PlayroomPackDefinition.create({playerCount:2,firstPlayer:0,rng:1,now:0,options});
+ const sheets=p=>Array.from(p.data.sheets,sheet=>sheet.word);
+ assert.deepEqual(sheets(create()).sort(),medium.toSorted());
+ assert.deepEqual(sheets(create()),sheets(create()));
 });
