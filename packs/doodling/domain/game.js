@@ -18,7 +18,7 @@ function wordList(p){
  p.rng=rng;return [...Array(p.data.settings.gridSize)].map((_,i)=>words[take.get(i)]);
 }
 function setup(p,artist,now){
- const d=p.data;d.roundId++;d.artist=artist;d.index=0;d.question=0;delete d.inkSurface;d.active=-1;d.response=null;d.verdictAfter=0;
+ const d=p.data;d.roundId++;d.artist=artist;d.index=0;d.question=0;d.readyPlayers=[];delete d.inkSurface;d.active=-1;d.response=null;d.verdictAfter=0;
  d.askers=Array.from({length:p.playerCount-1},(_,i)=>(artist+1+i)%p.playerCount);
  d.sheets=wordList(p).map(word=>({word,operations:[],points:0,verdict:null}));p.turn=artist;phase(d,'ready',now);
 }
@@ -30,33 +30,46 @@ function grade(p,verdict,now){
  phase(d,'result',now,900);
 }
 function nextQuestion(p,now){
- const d=p.data;d.question++;
+ const d=p.data;d.question++;d.active=-1;
  if(d.question>=d.askers.length*d.settings.questionRounds){
-  const cycles=d.roundId/p.playerCount;
-  if(Number.isInteger(cycles)&&(d.stopRequested||d.settings.cycles>0&&cycles>=d.settings.cycles)){
-   p.status='finished';p.winners=seats(p.playerCount).filter(i=>d.scores[i]===Math.max(...d.scores));phase(d,'finished',now);
-  }else setup(p,(d.artist+1)%p.playerCount,now);
-  return {turnEnded:true,roundEnded:true};
+  phase(d,'review',now);return {};
  }
- d.active=-1;p.turn=asker(d);phase(d,'gallery',now);return {turnEnded:true};
+ p.turn=asker(d);phase(d,'gallery',now);return {turnEnded:true};
+}
+function reviewReady(p,actor,now){
+ const d=p.data,already=d.readyPlayers.includes(actor);
+ if(already&&d.settings.hotseat)throw Error('DOODLING_COMMAND');
+ d.readyPlayers=already?d.readyPlayers.filter(player=>player!==actor):[...d.readyPlayers,actor];
+ if(d.readyPlayers.length<p.playerCount){
+  if(d.settings.hotseat){p.turn=seats(p.playerCount).map(i=>(actor+1+i)%p.playerCount).find(i=>!d.readyPlayers.includes(i));return {turnEnded:true};}
+  return {};
+ }
+ const cycles=d.roundId/p.playerCount;
+ if(Number.isInteger(cycles)&&(d.stopRequested||d.settings.cycles>0&&cycles>=d.settings.cycles)){
+  p.status='finished';p.winners=seats(p.playerCount).filter(i=>d.scores[i]===Math.max(...d.scores));phase(d,'finished',now);
+ }else setup(p,(d.artist+1)%p.playerCount,now);
+ return {turnEnded:true,roundEnded:true};
 }
 const drawing=d=>d.phase==='drawing';
-const judging=d=>d.phase==='answer'||d.phase==='overtime';
-const mayGrade=d=>judging(d)&&(d.settings.answerMode==='oral'||d.settings.answerSeconds===0||d.response!==null||d.phase==='overtime');
+const judging=d=>['question-opening','answer','overtime'].includes(d.phase);
+const beginAnswer=(d,now)=>{d.verdictAfter=now+500;phase(d,'answer',now,d.settings.answerSeconds*1000);};
+const mayGrade=d=>(d.phase==='answer'||d.phase==='overtime')&&(d.settings.answerMode==='oral'||d.settings.answerSeconds===0||d.response!==null||d.phase==='overtime');
 const canAnswer=(d,actor)=>d.phase==='answer'&&d.artist===actor&&d.settings.answerMode==='text'&&d.response===null;
 const definition={
  contractVersion:1,id:'doodling',rounds:true,minPlayers:2,maxPlayers:12,
  create(o){
-  const raw=o.options??{},settings={tableChoice:raw.drawingTableChoice===true,gridSize:Number(raw.gridSize??16),questionRounds:Number(raw.questionRounds??1),cycles:Number(raw.cycles??2),showSeconds:Number(raw.showSeconds??1),drawSeconds:Number(raw.drawSeconds??3),answerSeconds:Number(raw.answerSeconds??5),answerMode:raw.sharedDevice||raw.mode==='pass'?'oral':String(raw.answerMode??'text')};
+  const raw=o.options??{},settings={hotseat:raw.mode==='pass',tableChoice:raw.drawingTableChoice===true,gridSize:Number(raw.gridSize??16),questionRounds:Number(raw.questionRounds??1),cycles:Number(raw.cycles??2),showSeconds:Number(raw.showSeconds??1),drawSeconds:Number(raw.drawSeconds??3),answerSeconds:Number(raw.answerSeconds??5),answerMode:raw.sharedDevice||raw.mode==='pass'?'oral':String(raw.answerMode??'text')};
   if(!gridSizes.includes(settings.gridSize)||!int(settings.questionRounds,1,3)||!int(settings.cycles,0,5)||!int(settings.showSeconds*2,1,4)||!int(settings.drawSeconds,2,10)||settings.answerSeconds!==0&&!int(settings.answerSeconds,3,10)||!['oral','text'].includes(settings.answerMode)||settings.gridSize<(o.playerCount-1)*settings.questionRounds)throw Error('DOODLING_OPTIONS');
   const p={playerCount:o.playerCount,turn:o.firstPlayer,status:'playing',winners:[],rng:o.rng,data:{settings,scores:seats(o.playerCount).map(()=>0),roundId:0,stopRequested:false}};
   setup(p,o.firstPlayer,o.now??0);return p;
  },
- validate(p){const d=p.data;return !!d&&int(p.playerCount,2,12)&&int(p.turn,0,p.playerCount-1)&&int(d.artist,0,p.playerCount-1)&&d.sheets?.length===d.settings?.gridSize&&gridSizes.includes(d.sheets.length)&&d.scores?.length===p.playerCount&&d.scores.every(s=>int(s,0,Number.MAX_SAFE_INTEGER))&&int(d.index,0,d.sheets.length-1)&&int(d.active,-1,d.sheets.length-1)&&['ready','reveal','drawing','slide','gallery','answer','overtime','result','finished'].includes(d.phase)&&int(d.deadline,0,Number.MAX_SAFE_INTEGER);},
+ validate(p){const d=p.data;return !!d&&int(p.playerCount,2,12)&&int(p.turn,0,p.playerCount-1)&&int(d.artist,0,p.playerCount-1)&&d.sheets?.length===d.settings?.gridSize&&gridSizes.includes(d.sheets.length)&&d.scores?.length===p.playerCount&&d.scores.every(s=>int(s,0,Number.MAX_SAFE_INTEGER))&&int(d.index,0,d.sheets.length-1)&&int(d.active,-1,d.sheets.length-1)&&['ready','reveal','drawing','slide','gallery','question-opening','answer','overtime','result','review','finished'].includes(d.phase)&&Array.isArray(d.readyPlayers)&&new Set(d.readyPlayers).size===d.readyPlayers.length&&d.readyPlayers.every(actor=>int(actor,0,p.playerCount-1))&&int(d.deadline,0,Number.MAX_SAFE_INTEGER);},
  actions(p,actor){
   const d=p.data;if(p.status!=='playing')return [];
   if(d.phase==='ready'&&actor===d.artist)return d.settings.tableChoice?['player','table'].map(inkSurface=>choice(command(d,'start',{inkSurface}))):[choice(command(d,'start'))];
   if(d.phase==='gallery'&&actor===asker(d))return d.sheets.flatMap((sheet,index)=>sheet.verdict===null?[choice(command(d,'ask',{index}))]:[]);
+  if(d.phase==='question-opening'&&actor===d.artist)return [choice(command(d,'question-seen',{index:d.active}))];
+  if(d.phase==='review'&&int(actor,0,p.playerCount-1)&&(!d.settings.hotseat||p.turn===actor&&!d.readyPlayers.includes(actor)))return [choice(command(d,'review-ready'))];
   if(mayGrade(d)&&actor===asker(d))return ['correct','incorrect'].map(verdict=>choice(command(d,'grade',{index:d.active,verdict})));
   return [];
  },
@@ -75,9 +88,12 @@ const definition={
    if(points>MAX_POINTS)throw Error('DOODLING_INK_LIMIT');
    d.sheets=d.sheets.slice();d.sheets[d.index]={...sheet,points,operations:[...sheet.operations,...incoming]};
   }else if(c.type==='ask'&&d.phase==='gallery'&&actor===asker(d)&&int(c.index,0,d.sheets.length-1)&&d.sheets[c.index].verdict===null){
-   d.active=c.index;d.response=null;d.verdictAfter=now+500;phase(d,'answer',now,d.settings.answerSeconds*1000);
-  }else if(c.type==='answer'&&canAnswer(d,actor)&&c.index===d.active&&typeof c.text==='string'&&c.text.trim()&&c.text.length<=80)d.response=c.text.trim();
+   d.active=c.index;d.response=null;
+   if(d.settings.hotseat)beginAnswer(d,now);else phase(d,'question-opening',now);
+  }else if(c.type==='question-seen'&&d.phase==='question-opening'&&actor===d.artist&&c.index===d.active)beginAnswer(d,now);
+  else if(c.type==='answer'&&canAnswer(d,actor)&&c.index===d.active&&typeof c.text==='string'&&c.text.trim()&&c.text.length<=80)d.response=c.text.trim();
   else if(c.type==='grade'&&mayGrade(d)&&actor===asker(d)&&c.index===d.active&&now>=d.verdictAfter&&['correct','incorrect'].includes(c.verdict))grade(p,c.verdict,now);
+  else if(c.type==='review-ready'&&d.phase==='review'&&(!d.settings.hotseat||actor===p.turn))return result(p,'change',reviewReady(p,actor,now));
   else throw Error('DOODLING_COMMAND');
   return result(p,c.type==='draw'?'ink':'change');
  },
@@ -102,9 +118,9 @@ const definition={
  },
  project(p,viewer){
   const d=p.data,sheet=d.sheets[d.index],work=['ready','reveal','drawing','slide'].includes(d.phase),current=d.sheets[d.active];
-  return {phase:d.phase,startedAt:d.startedAt,deadline:d.deadline,artist:d.artist,asker:asker(d),roundId:d.roundId,index:d.index,total:d.sheets.length,scores:d.scores,question:d.question+1,questionCount:d.askers.length*d.settings.questionRounds,
-   ...(work?{sheet:{operations:sheet.operations,...(d.phase!=='ready'?{word:sheet.word}:{})}}:{gallery:d.sheets.map((entry,index)=>({index,operations:entry.operations,verdict:entry.verdict,...(entry.verdict!==null||index===d.active&&viewer===asker(d)&&judging(d)?{word:entry.word}:{})}))}),
-   active:d.active,verdictAfter:d.verdictAfter,answerMode:d.settings.answerMode,...(viewer===d.artist&&d.inkSurface==='table'?{personalCard:true}:{}), ...(current&&viewer===asker(d)&&judging(d)&&d.response!==null?{response:d.response}:{})};
+  return {phase:d.phase,startedAt:d.startedAt,deadline:d.deadline,artist:d.artist,asker:asker(d),roundId:d.roundId,index:d.index,total:d.sheets.length,scores:d.scores,question:Math.min(d.question+1,d.askers.length*d.settings.questionRounds),questionCount:d.askers.length*d.settings.questionRounds,
+   ...(work?{sheet:{operations:sheet.operations,...(d.phase!=='ready'?{word:sheet.word}:{})}}:{gallery:d.sheets.map((entry,index)=>({index,operations:entry.operations,verdict:entry.verdict,...(entry.verdict!==null||d.phase==='review'||d.phase==='finished'||index===d.active&&viewer===asker(d)&&judging(d)?{word:entry.word}:{})}))}),
+   active:d.active,...(d.phase==='review'?{readyPlayers:d.readyPlayers}:{}),verdictAfter:d.verdictAfter,answerMode:d.settings.answerMode,answerSeconds:d.settings.answerSeconds,...(viewer===d.artist&&d.inkSurface==='table'?{personalCard:true}:{}), ...(current&&viewer===asker(d)&&judging(d)&&d.response!==null?{response:d.response}:{})};
  },
  score(p){return p.data.scores;},
  result(p){const values=p.data.scores;return {winners:p.winners,places:values.map(s=>1+values.filter(v=>v>s).length),metrics:[{id:'points',values,order:'desc'}]};}
