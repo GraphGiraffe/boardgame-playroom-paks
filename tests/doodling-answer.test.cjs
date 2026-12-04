@@ -54,3 +54,34 @@ test('word choices use both settings, filter entries, and avoid duplicates',()=>
  assert.deepEqual(sheets(create()).sort(),medium.toSorted());
  assert.deepEqual(sheets(create()),sheets(create()));
 });
+
+function review(hotseat,round=1,turn=2){
+ const p=game.create({playerCount:3,firstPlayer:0,rng:1,now:0,options:{mode:hotseat?'pass':'network',gridSize:12,questionRounds:1,cycles:1}});
+ Object.assign(p.data,{phase:'review',roundId:round,deadline:0,readyPlayers:[]});
+ p.turn=turn;return p;
+}
+const ready=(p,actor)=>game.reduce(p,actor,{type:'review-ready',roundId:p.data.roundId,wordRevision:p.data.index},{now:1000});
+test('current shared-device player confirms for everyone and opens the next round or final result',()=>{
+ const p=review(true,1,1);
+ assert.equal(game.actions(p,0).length,0);
+ assert.throws(()=>ready(p,0),/DOODLING_COMMAND/);
+ assert.equal(game.project(p,1).readyPlayers,undefined);
+ const advance=ready(p,1);
+ assert.equal(advance.turnEnded,true);
+ assert.equal(advance.roundEnded,true);
+ assert.equal(advance.position.turn,1);
+ assert.equal(advance.position.data.artist,1);
+ assert.equal(advance.position.data.roundId,2);
+ assert.equal(advance.position.data.phase,'ready');
+ assert.equal(ready(review(true,3),2).position.status,'finished');
+});
+test('online review still waits for every player and permits withdrawing readiness',()=>{
+ let p=review(false);
+ p=ready(p,2).position;
+ assert.deepEqual(Array.from(game.project(p,0).readyPlayers),[2]);
+ p=ready(p,2).position;
+ assert.equal(p.data.readyPlayers.length,0);
+ p=ready(ready(p,0).position,1).position;
+ assert.equal(p.data.phase,'review');
+ assert.equal(ready(p,2).position.data.phase,'ready');
+});
