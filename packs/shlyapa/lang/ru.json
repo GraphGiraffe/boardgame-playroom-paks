@@ -46,7 +46,7 @@
   "settings.difficulty.options.medium.label": "Средние",
   "settings.difficulty.caption.medium": "Слова посложнее.",
   "settings.difficulty.options.hard.label": "Сложные",
-  "settings.difficulty.caption.hard": "Редкие слова и названия.",
+  "settings.difficulty.caption.hard": "Слова с нюансами.",
   "settings.difficulty.help": "Выберите уровни сложности.",
   "setting.teamFormat": "Команды",
   "choice.teamFormat.0": "Пары",

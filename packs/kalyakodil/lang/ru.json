@@ -151,7 +151,7 @@
   "settings.answerMode.caption.oral": "Ответы вслух.",
   "settings.difficulty.caption.easy": "Знакомые слова и названия.",
   "settings.difficulty.caption.medium": "Слова посложнее.",
-  "settings.difficulty.caption.hard": "Понятия и названия, которые труднее изобразить.",
+  "settings.difficulty.caption.hard": "Слова с нюансами.",
   "settings.durationSeconds.caption": "Время до конца рисования.",
   "settings.roundLimit.caption.0": "Без лимита раундов.",
   "settings.roundLimit.caption": "Рисунков за партию.",
