@@ -6,7 +6,7 @@
   const word=tr.format({key:'doodling.art.word'});
   const pale='var(--color-material-card-face,#fffbed)',good='#d4ecd9',bad='#f6d9d6';
   const art=(content,width,height,parameter=false)=>V.viewport({width,height,content,attrs:
-   (parameter?'data-art-role="parameter-diagram" ':'')+'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'});
+   (parameter?'data-art-role="parameter-diagram" data-art-alignment="fixed" ':'')+'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'});
   const rect=(x,y,w,h,fill=pale,rx=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${rx}" stroke-width="1"/>`;
   const icon=(id,x,y,size)=>V.place(H.icon(id),{x,y,width:size,height:size});
   const text=(value,x,y,size)=>V.text(String(value),{x,y,size,weight:700,attrs:'stroke="none"'});
@@ -32,7 +32,7 @@
    rect(178,46,24,24,bad)+rect(208,46,24,24,good)+icon('close',183,51,14)+icon('check',213,51,14),236,76);
   const badge=(name,value)=>art(icon(name,12,19,34)+rect(57,18,52,36)+text(value,83,36,18),120,72,true);
   const figures={'table-overview':()=>art(grid(4,3,{verdicts:true}),159,120),drawing,question,
-   'setting-text':()=>art(rect(9,20,72,32)+text(word,45,36,11)+icon('send',88,22,27),120,72,true),
+   'setting-text':()=>art(icon('send',9,23,27)+rect(43,17,70,36)+text(word,78,35,11),120,72,true),
    'setting-oral':()=>art(icon('player',9,23,27)+rect(43,17,70,36)+text(word,78,35,11),120,72,true)};
   const sizes={12:[4,3],16:[4,4],20:[5,4],25:[5,5]};
   return id=>{
@@ -40,7 +40,9 @@
    const match=/^setting-(grid|questions|show|draw|answer|cycles)-([\d-]+)$/.exec(id);if(!match)return '';
    const [,kind,value]=match;
    if(kind==='grid'){
-    const [cols,rows]=sizes[value];return art(grid(cols,rows),cols*39+3,rows*39+3,true);
+    const [cols,rows]=sizes[value],scale=.46;
+    const left=(120-(cols*39+3)*scale)/2,top=(96-(rows*39+3)*scale)/2;
+    return art(`<g transform="translate(${left} ${top}) scale(${scale})">${grid(cols,rows)}</g>`,120,96,true);
    }
    if(kind==='show')return art(card(4,17)+text(value.replace('-',',')+' с',92,36,15),120,72,true);
    return badge({questions:'help',draw:'clock',answer:'clock',cycles:'player'}[kind],
