@@ -8,8 +8,16 @@ const phase=(d,name,now,milliseconds=0)=>{d.phase=name;d.startedAt=now;d.deadlin
 const command=(d,type,extra)=>({type,roundId:d.roundId,wordRevision:d.index,...extra});
 const choice=(command,visibility='private')=>({command,visibility});
 const result=(position,type,flags={})=>({position,events:[{type:'doodling.'+type,actor:null,params:{phase:position.data.phase,roundId:position.data.roundId},visibility:{kind:'public'}}],...flags});
+function eligibleWords({wordTheme='general',difficulty='easy'}){
+ const pool=globalThis.PlayroomWordPool;
+ const themes=pool.migrateThemes(wordTheme).split(','),levels=difficulty.split(',');
+ // Keep words and phrases made of words, including hyphenated compounds.
+ return [...new Set(themes.flatMap(theme=>levels.flatMap(level=>pool.words({theme,difficulty:level})))
+  .filter(word=>/^\p{L}+(?:[ -]\p{L}+)*$/u.test(word)))];
+}
 function wordList(p){
- const words=globalThis.PlayroomWordPool.words({language:'ru',theme:'general',difficulty:'easy'});
+ const words=eligibleWords(p.data.settings);
+ if(words.length<p.data.settings.gridSize)throw Error('DOODLING_OPTIONS');
  const take=new Map();let rng=p.rng>>>0;
  for(let i=0;i<p.data.settings.gridSize;i++){
   rng=(Math.imul(rng,1664525)+1013904223)>>>0;
@@ -63,7 +71,7 @@ const canAnswer=(d,actor)=>d.phase==='answer'&&d.artist===actor;
 const definition={
  contractVersion:1,id:'doodling',rounds:true,minPlayers:2,maxPlayers:12,
  create(o){
-  const raw=o.options??{},settings={hotseat:raw.mode==='pass',tableChoice:raw.drawingTableChoice===true,gridSize:Number(raw.gridSize??16),questionRounds:Number(raw.questionRounds??3),cycles:Number(raw.cycles??3),showSeconds:Number(raw.showSeconds??1),drawSeconds:Number(raw.drawSeconds??5),answerSeconds:Number(raw.answerSeconds??10)};
+  const raw=o.options??{},settings={hotseat:raw.mode==='pass',tableChoice:raw.drawingTableChoice===true,wordTheme:String(raw.wordTheme??'general'),difficulty:String(raw.difficulty??'easy'),gridSize:Number(raw.gridSize??16),questionRounds:Number(raw.questionRounds??3),cycles:Number(raw.cycles??3),showSeconds:Number(raw.showSeconds??1),drawSeconds:Number(raw.drawSeconds??5),answerSeconds:Number(raw.answerSeconds??10)};
   if(!gridSizes.includes(settings.gridSize)||!int(settings.questionRounds,1,3)||!int(settings.cycles,0,5)||!int(settings.showSeconds*2,1,4)||!int(settings.drawSeconds,2,10)||settings.answerSeconds!==0&&!int(settings.answerSeconds,3,10)||settings.gridSize<(o.playerCount-1)*settings.questionRounds)throw Error('DOODLING_OPTIONS');
   const p={playerCount:o.playerCount,turn:o.firstPlayer,status:'playing',winners:[],rng:o.rng,data:{settings,scores:seats(o.playerCount).map(()=>0),roundId:0,stopRequested:false}};
   setup(p,o.firstPlayer,o.now??0);return p;

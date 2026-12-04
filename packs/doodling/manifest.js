@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["doodling"] = {
   "id": "doodling",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -145,6 +145,279 @@
             "key": "doodling.questionRounds.detail"
           }
         }
+      },
+      {
+        "key": "wordTheme",
+        "label": {
+          "key": "settings.wordTheme.label"
+        },
+        "default": "general",
+        "control": "select",
+        "help": {
+          "key": "settings.wordTheme.help"
+        },
+        "options": [
+          {
+            "value": "general",
+            "label": {
+              "key": "settings.wordTheme.general"
+            },
+            "counts": {
+              "easy": 500,
+              "medium": 500,
+              "hard": 500
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.general"
+            }
+          },
+          {
+            "value": "films",
+            "label": {
+              "key": "settings.wordTheme.films"
+            },
+            "counts": {
+              "easy": 65,
+              "medium": 97,
+              "hard": 28
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.films"
+            }
+          },
+          {
+            "value": "series",
+            "label": {
+              "key": "settings.wordTheme.series"
+            },
+            "counts": {
+              "easy": 63,
+              "medium": 102,
+              "hard": 27
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.series"
+            }
+          },
+          {
+            "value": "cartoons",
+            "label": {
+              "key": "settings.wordTheme.cartoons"
+            },
+            "counts": {
+              "easy": 69,
+              "medium": 84,
+              "hard": 29
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.cartoons"
+            }
+          },
+          {
+            "value": "science",
+            "label": {
+              "key": "settings.wordTheme.science"
+            },
+            "counts": {
+              "easy": 59,
+              "medium": 111,
+              "hard": 30
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.science"
+            }
+          },
+          {
+            "value": "it",
+            "label": {
+              "key": "settings.wordTheme.it"
+            },
+            "counts": {
+              "easy": 82,
+              "medium": 88,
+              "hard": 30
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.it"
+            }
+          },
+          {
+            "value": "space",
+            "label": {
+              "key": "settings.wordTheme.space"
+            },
+            "counts": {
+              "easy": 71,
+              "medium": 87,
+              "hard": 34
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.space"
+            }
+          },
+          {
+            "value": "art",
+            "label": {
+              "key": "settings.wordTheme.art"
+            },
+            "counts": {
+              "easy": 70,
+              "medium": 100,
+              "hard": 30
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.art"
+            }
+          },
+          {
+            "value": "sports",
+            "label": {
+              "key": "settings.wordTheme.sports"
+            },
+            "counts": {
+              "easy": 70,
+              "medium": 100,
+              "hard": 30
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.sports"
+            }
+          },
+          {
+            "value": "home",
+            "label": {
+              "key": "settings.wordTheme.home"
+            },
+            "counts": {
+              "easy": 105,
+              "medium": 65,
+              "hard": 30
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.home"
+            }
+          },
+          {
+            "value": "nature",
+            "label": {
+              "key": "settings.wordTheme.nature"
+            },
+            "counts": {
+              "easy": 105,
+              "medium": 65,
+              "hard": 30
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.nature"
+            }
+          },
+          {
+            "value": "boardGames",
+            "label": {
+              "key": "settings.wordTheme.boardGames"
+            },
+            "counts": {
+              "easy": 68,
+              "medium": 99,
+              "hard": 30
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.boardgames"
+            }
+          },
+          {
+            "value": "characters",
+            "label": {
+              "key": "settings.wordTheme.characters"
+            },
+            "counts": {
+              "easy": 88,
+              "medium": 76,
+              "hard": 34
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.characters"
+            }
+          },
+          {
+            "value": "other",
+            "label": {
+              "key": "settings.wordTheme.other"
+            },
+            "counts": {
+              "easy": 105,
+              "medium": 65,
+              "hard": 30
+            },
+            "description": {
+              "key": "settings.wordTheme.caption.other"
+            }
+          }
+        ],
+        "multiple": true,
+        "countBy": "difficulty",
+        "preview": {
+          "kind": "symbol",
+          "icon": "rules"
+        },
+        "kind": "option",
+        "valueType": "string"
+      },
+      {
+        "key": "difficulty",
+        "label": {
+          "key": "settings.difficulty.label"
+        },
+        "default": "easy",
+        "control": "select",
+        "options": [
+          {
+            "value": "easy",
+            "label": {
+              "key": "settings.difficulty.options.easy.label"
+            },
+            "description": {
+              "key": "settings.difficulty.caption.easy"
+            },
+            "preview": {
+              "icon": "difficulty-low"
+            }
+          },
+          {
+            "value": "medium",
+            "label": {
+              "key": "settings.difficulty.options.medium.label"
+            },
+            "description": {
+              "key": "settings.difficulty.caption.medium"
+            },
+            "preview": {
+              "icon": "difficulty-medium"
+            }
+          },
+          {
+            "value": "hard",
+            "label": {
+              "key": "settings.difficulty.options.hard.label"
+            },
+            "description": {
+              "key": "settings.difficulty.caption.hard"
+            },
+            "preview": {
+              "icon": "difficulty-high"
+            }
+          }
+        ],
+        "help": {
+          "key": "settings.difficulty.help"
+        },
+        "preview": {
+          "kind": "symbol",
+          "icon": "rules"
+        },
+        "multiple": true,
+        "kind": "option",
+        "valueType": "string"
       },
       {
         "key": "showSeconds",
@@ -433,13 +706,23 @@
     ],
     "groups": [
       {
+        "id": "words",
+        "label": {
+          "key": "group.words"
+        },
+        "fields": [
+          "wordTheme",
+          "difficulty",
+          "showSeconds"
+        ]
+      },
+      {
         "id": "drawing",
         "label": {
           "key": "settings.group.drawing"
         },
         "fields": [
           "gridSize",
-          "showSeconds",
           "drawSeconds"
         ]
       },
@@ -488,10 +771,10 @@
   "defaultLanguage": "ru",
   "releases": [
     {
-      "version": "0.1.12",
+      "version": "0.1.13",
       "changes": [
         {
-          "key": "release.answer-together"
+          "key": "release.word-settings"
         }
       ]
     }
