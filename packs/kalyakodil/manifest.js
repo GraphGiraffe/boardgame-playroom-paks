@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["kalyakodil"] = {
   "id": "kalyakodil",
-  "version": "0.2.6-preview.1",
+  "version": "0.2.6",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -1432,7 +1432,7 @@
   },
   "releases": [
     {
-      "version": "0.2.6-preview.1",
+      "version": "0.2.6",
       "changes": [
         {
           "key": "release.drawing-table"
