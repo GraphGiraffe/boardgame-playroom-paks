@@ -43,7 +43,7 @@
   const cardsPerPlayer=timer('cardsPerPlayer',10,5,15,1,[0]);
   settings.fixedTheme=cardsPerPlayer===0&&raw.themeMode==='turn';
   settings.rerolls=number('themeChanges',0,[-1,0,1,3,5,10]);
-  const themes=raw.wordTheme?root.PlayroomWordPool.migrateThemes(String(raw.wordTheme)).split(','):null;
+  const themes=root.PlayroomWordPool.migrateThemes(String(raw.wordTheme??root.PlayroomWordPool.defaultThemes)).split(',');
   const levels=String(raw.difficulty||'easy,medium').split(',');
   const pool=[];
   for(const [word,level,tags] of root.PlayroomWordPool.entries()){
@@ -226,17 +226,18 @@
   return transition(p,'clock',null);
  }
  function project(p,viewer){
+  const difficulty=word=>{const level=root.PlayroomWordPool.entry?.(word)?.[1];return level?{difficulty:level}:{};};
   const d=p.data,active=['explain','overtime'].includes(d.phase),card=active?d.stock[d.deck[0]]:null;
   // Only the explainer receives the already shuffled next draw, scoped to this turn.
   const next=viewer===p.turn&&d.phase==='explain'?d.stock[d.deck[1]]:null;
   const prepared=next&&(!d.settings.fixedTheme||inTurnTheme(d,d.deck[1]))?
-   {word:next.word,theme:d.settings.fixedTheme?d.turnTheme:next.theme,afterSkip:d.settings.passes!==-1}:null;
-  const publicRow=(row,i)=>({index:i,kind:row.kind,revealedAt:row.revealedAt??0,until:row.until??0,protested:Object.values(row.decisions||{}).includes('protest'),word:d.stock[row.card].word,theme:row.theme??d.stock[row.card].theme,speaker:row.speaker,guesser:row.guesser,round:row.round,turn:row.turn});
+   {word:next.word,...difficulty(next.word),theme:d.settings.fixedTheme?d.turnTheme:next.theme,afterSkip:d.settings.passes!==-1}:null;
+  const publicRow=(row,i)=>({index:i,kind:row.kind,revealedAt:row.revealedAt??0,until:row.until??0,protested:Object.values(row.decisions||{}).includes('protest'),word:d.stock[row.card].word,...difficulty(d.stock[row.card].word),theme:row.theme??d.stock[row.card].theme,speaker:row.speaker,guesser:row.guesser,round:row.round,turn:row.turn});
   const start=d.phase==='finished'?0:d.phase==='review'?d.reviewStart:d.turnStart;
   const visibleTheme=d.settings.fixedTheme?d.turnTheme:card?.theme;
   const count=ids=>d.settings.fixedTheme?ids.reduce((n,id)=>n+Number(inTurnTheme(d,id)),0):ids.length;
   const deckCount=count(d.deck);
-  return {personalScores:d.personalScores,singleTeam:d.singleTeam??(d.teams.length===1),prepared,phase:d.phase,round:d.round,turnId:d.turnId,teamIds:d.teamIds??d.teams.map((_,i)=>i),teams:d.teams,team:d.team,scores:d.scores,deadline:d.deadline,startedAt:d.startedAt,stockCount:Math.max(0,deckCount-(card?1:0)),remaining:deckCount+count(d.deferred),log:d.log.slice(start).map((r,i)=>publicRow(r,start+i)),word:card&&viewer===p.turn?card.word:'',cardTheme:card&&(viewer===p.turn||d.settings.topic)?visibleTheme:'',rerolls:d.rerolls??0,theme:d.settings.fixedTheme&&d.phase==='ready'&&(viewer===p.turn||d.settings.topic)?d.turnTheme:card&&d.settings.topic?visibleTheme:'',lengths:card&&d.settings.length?card.word.split(/\s+/).map(s=>s.length):[],assign:d.settings.assign,votes:d.votes,voter:d.shared?d.voter:-1};
+  return {personalScores:d.personalScores,singleTeam:d.singleTeam??(d.teams.length===1),prepared,phase:d.phase,round:d.round,turnId:d.turnId,teamIds:d.teamIds??d.teams.map((_,i)=>i),teams:d.teams,team:d.team,scores:d.scores,deadline:d.deadline,startedAt:d.startedAt,stockCount:Math.max(0,deckCount-(card?1:0)),remaining:deckCount+count(d.deferred),log:d.log.slice(start).map((r,i)=>publicRow(r,start+i)),word:card&&viewer===p.turn?card.word:'',...(card&&(viewer===p.turn||d.settings.topic)?difficulty(card.word):{}),cardTheme:card&&(viewer===p.turn||d.settings.topic)?visibleTheme:'',rerolls:d.rerolls??0,theme:d.settings.fixedTheme&&d.phase==='ready'&&(viewer===p.turn||d.settings.topic)?d.turnTheme:card&&d.settings.topic?visibleTheme:'',lengths:card&&d.settings.length?card.word.split(/\s+/).map(s=>s.length):[],assign:d.settings.assign,votes:d.votes,voter:d.shared?d.voter:-1};
  }
  const scores=p=>seats(p.playerCount).map(player=>p.data.scores[p.data.teams.findIndex(team=>team.includes(player))]);
  root.PlayroomPackDefinition={contractVersion:1,id:'shlyapa',rounds:true,minPlayers:2,maxPlayers:12,create,actions,reduce,advance,project,score:scores,

@@ -1,6 +1,6 @@
 {
   "id": "kalyakodil",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -65,10 +65,46 @@
   ],
   "settings": "settings.json",
   "releases": [
-    { "version": "0.2.6", "changes": [{ "key": "release.drawing-table" }] },
-    { "version": "0.2.6-preview.1", "changes": [{ "key": "release.drawing-table" }] },
-    { "version": "0.2.5", "changes": [{ "key": "release.ink-stream" }] },
-    { "version": "0.2.0-preview.37", "changes": [{ "key": "kaly.release.tutorial-hints" }] },
+    {
+      "version": "0.2.7",
+      "changes": [
+        {
+          "key": "release.word-pool-v2"
+        }
+      ]
+    },
+    {
+      "version": "0.2.6",
+      "changes": [
+        {
+          "key": "release.drawing-table"
+        }
+      ]
+    },
+    {
+      "version": "0.2.6-preview.1",
+      "changes": [
+        {
+          "key": "release.drawing-table"
+        }
+      ]
+    },
+    {
+      "version": "0.2.5",
+      "changes": [
+        {
+          "key": "release.ink-stream"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0-preview.37",
+      "changes": [
+        {
+          "key": "kaly.release.tutorial-hints"
+        }
+      ]
+    },
     {
       "version": "0.2.0-preview.36",
       "changes": [
@@ -265,7 +301,7 @@
   "view": "view.js",
   "styles": "styles.css",
   "sdkFeatures": [
-    "word-pool-ru-v1",
+    "word-pool-ru-v2",
     "isolated-execution-v1",
     "parameter-previews-v2",
     "parameter-illustrations-v1",

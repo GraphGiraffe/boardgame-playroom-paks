@@ -1,6 +1,6 @@
 {
   "id": "shlyapa",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -63,7 +63,22 @@
   ],
   "settings": "settings.json",
   "releases": [
-    { "version": "0.1.0-preview.23", "changes": [{ "key": "hat.lesson.reroll" }] },
+    {
+      "version": "0.1.5",
+      "changes": [
+        {
+          "key": "release.word-pool-v2"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0-preview.23",
+      "changes": [
+        {
+          "key": "hat.lesson.reroll"
+        }
+      ]
+    },
     {
       "version": "0.1.0-preview.22",
       "changes": [
@@ -198,7 +213,7 @@
   "view": "view.js",
   "styles": "styles.css",
   "sdkFeatures": [
-    "word-pool-ru-v1",
+    "word-pool-ru-v2",
     "isolated-execution-v1",
     "parameter-previews-v2",
     "parameter-illustrations-v1",
