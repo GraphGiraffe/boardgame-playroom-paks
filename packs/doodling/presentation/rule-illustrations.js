@@ -30,23 +30,15 @@
    `<g transform="translate(9 10) scale(1.7)" stroke="#293f37"><path d="${lines[0]}"/></g>`+
    card(84,4,false)+icon('help',98,46,24)+icon('arrow',149,24,18)+card(178,4)+
    rect(178,46,24,24,bad)+rect(208,46,24,24,good)+icon('close',183,51,14)+icon('check',213,51,14),236,76);
-  const badge=(name,value)=>art(icon(name,12,19,34)+rect(57,18,52,36)+text(value,83,36,18),120,72,true);
-  const figures={'table-overview':()=>art(grid(4,3,{verdicts:true}),159,120),drawing,question,
-   'setting-text':()=>art(icon('send',9,23,27)+rect(43,17,70,36)+text(word,78,35,11),120,72,true),
-   'setting-oral':()=>art(icon('player',9,23,27)+rect(43,17,70,36)+text(word,78,35,11),120,72,true)};
+  const figures={'table-overview':()=>art(grid(4,3,{verdicts:true}),159,120),drawing,question};
   const sizes={12:[4,3],16:[4,4],20:[5,4],25:[5,5]};
   return id=>{
    if(figures[id])return figures[id]();
-   const match=/^setting-(grid|questions|show|draw|answer|cycles)-([\d-]+)$/.exec(id);if(!match)return '';
-   const [,kind,value]=match;
-   if(kind==='grid'){
-    const [cols,rows]=sizes[value],scale=.46;
-    const left=(120-(cols*39+3)*scale)/2,top=(96-(rows*39+3)*scale)/2;
-    return art(`<g transform="translate(${left} ${top}) scale(${scale})">${grid(cols,rows)}</g>`,120,96,true);
-   }
-   if(kind==='show')return art(card(4,17)+text(value.replace('-',',')+' с',92,36,15),120,72,true);
-   return badge({questions:'help',draw:'clock',answer:'clock',cycles:'player'}[kind],
-    value==='0'?'∞':value+(['draw','answer'].includes(kind)?' с':''));
+   const match=/^setting-grid-(12|16|20|25)$/.exec(id);
+   if(!match)return '';
+   const [cols,rows]=sizes[match[1]],scale=.46;
+   const left=(120-(cols*39+3)*scale)/2,top=(96-(rows*39+3)*scale)/2;
+   return art(`<g transform="translate(${left} ${top}) scale(${scale})">${grid(cols,rows)}</g>`,120,96,true);
   };
  }
  root.PlayroomPackRuleIllustrations=Object.freeze({create});
