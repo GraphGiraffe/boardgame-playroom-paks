@@ -1,4 +1,8 @@
 {
+  "doodling.event.ink": "Штрих",
+  "doodling.event.clock": "Смена этапа",
+  "doodling.event.change": "Игровое действие",
+  "release.silent-ink": "Штрихи и точки больше не воспроизводят звук игрового действия.",
   "doodling.phase.review": "Галерея раунда",
   "doodling.phase.question-opening": "Рисунок открывается",
   "doodling.question-seen": "Рисунок открыт",

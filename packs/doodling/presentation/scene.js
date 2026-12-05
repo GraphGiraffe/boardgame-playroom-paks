@@ -19,8 +19,13 @@ const rulebook={
   section('finish',list('finish',['gallery','score','archive']))
  ]
 };
+const eventDescriptions={
+ 'doodling.ink':{kind:'ink',message:{key:'doodling.event.ink'},sound:null},
+ 'doodling.clock':{message:{key:'doodling.event.clock'},sound:null},
+ 'doodling.change':{message:{key:'doodling.event.change'}}
+};
 const presentation={
- metadata:{canvasOperations:'projection',inkCommitGraceMs:650,saveProgressCadence:'turn',cover:{kind:'asset',id:'assets/cover.webp'},name:{key:'doodling.name'},description:SDK.text('doodling.tagline'),rulebook,rules:[SDK.text('doodling.rule1'),SDK.text('doodling.rule2'),SDK.text('doodling.rule3')]},
+ metadata:{eventDescriptions,canvasOperations:'projection',inkCommitGraceMs:650,saveProgressCadence:'turn',cover:{kind:'asset',id:'assets/cover.webp'},name:{key:'doodling.name'},description:SDK.text('doodling.tagline'),rulebook,rules:[SDK.text('doodling.rule1'),SDK.text('doodling.rule2'),SDK.text('doodling.rule3')]},
  action(c){return SDK.text('doodling.'+(c.type==='grade'?c.verdict:c.type));},
  scene(p){
   const d=p.data,draw=d.phase==='drawing'&&p.inputs?.find(i=>i.command.type==='draw'&&i.command.wordRevision===d.index),answer=p.inputs?.find(i=>i.command.type==='answer');
