@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["doodling"] = {
   "id": "doodling",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -897,10 +897,10 @@
   "defaultLanguage": "ru",
   "releases": [
     {
-      "version": "0.1.16",
+      "version": "0.1.17",
       "changes": [
         {
-          "key": "release.shared-review-ready"
+          "key": "release.timed-ink-recovery"
         }
       ]
     }
