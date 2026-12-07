@@ -92,7 +92,7 @@
 @media(prefers-reduced-motion:reduce){.mage-scene .mage-spell-paint{transition:none}}
 
 /* Simultaneous choices have no displayed player order; the crown marks an available ultimate. */
-.mage-scene .mage-ultimate{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:1;display:grid;place-items:center;width:44%;height:44%}
+.mage-scene .mage-ultimate{z-index:1;display:grid;place-items:center;width:44%;height:44%}
 .mage-scene .mage-ultimate>span{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:none}
 .mage-scene .mage-ultimate svg{width:100%;height:100%;max-width:none;max-height:none}
 .mage-scene .mage-action-switch button{display:flex;align-items:center;justify-content:center}
