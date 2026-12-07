@@ -11,7 +11,7 @@ function freeze(value){
  if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);Object.values(value).forEach(freeze);}
  return value;
 }
-const wordPool={entries:()=>Array.from({length:90},(_,i)=>['word '+i,'easy',['general',i%2?'food':'sports']]),migrateThemes:value=>value};
+const wordPool={defaultThemes:'general,food,sports',entries:()=>Array.from({length:90},(_,i)=>['word '+i,'easy',['general',i%2?'food':'sports']]),migrateThemes:value=>value};
 const rules=()=>load('domain/game.js',{PlayroomWordPool:wordPool}).PlayroomPackDefinition;
 const presenter=()=>load('presentation/scene.js',{SDK:{text:key=>key}}).PlayroomPackPresentation;
 const create=(rules,options={},preset='classic')=>rules.create({firstPlayer:0,playerCount:4,rng:1,preset,options});
