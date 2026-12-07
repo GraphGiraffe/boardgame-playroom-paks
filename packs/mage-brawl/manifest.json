@@ -1,6 +1,6 @@
 {
   "id": "mage-brawl",
-  "version": "0.3.13",
+  "version": "0.3.14",
   "name": {
     "key": "mage-brawl.meta.name"
   },
@@ -119,7 +119,11 @@
   "releases": [
     {
       "version": "0.3.11",
-      "changes": [{"key": "release.parameter-groups"}]
+      "changes": [
+        {
+          "key": "release.parameter-groups"
+        }
+      ]
     },
     {
       "version": "0.3.8-preview.13",
@@ -522,6 +526,22 @@
           },
           "color": "#8055a2",
           "colorRole": "team.dark"
+        },
+        {
+          "id": "order",
+          "label": {
+            "key": "team.order"
+          },
+          "color": "#87c85f",
+          "colorRole": "team.order"
+        },
+        {
+          "id": "chaos",
+          "label": {
+            "key": "team.chaos"
+          },
+          "color": "#ef5365",
+          "colorRole": "team.chaos"
         }
       ],
       "seatTeams": [

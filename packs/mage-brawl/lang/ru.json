@@ -415,5 +415,9 @@
   "mage-brawl.book.plan-example": "Пример плана: движение Воздухом и атака Огнём.",
   "settings.group.actions": "Действия и рука",
   "settings.group.arena": "Выживание на арене",
-  "release.parameter-groups": "Настройки партии сгруппированы по темам."
+  "release.parameter-groups": "Настройки партии сгруппированы по темам.",
+  "team.order": "Порядок",
+  "team.chaos": "Хаос",
+  "mage-brawl.ui.team-order": "Порядок",
+  "mage-brawl.ui.team-chaos": "Хаос"
 }

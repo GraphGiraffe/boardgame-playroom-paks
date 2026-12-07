@@ -5,7 +5,7 @@
   const esc=H.esc,tr={format},P={healthMetric:player=>player.healthMetric,playerMetrics:player=>player.metrics};
  // Face and health share one coordinate plane; separate CSS transforms can round differently.
  const pawnWithHealth=health=>{const V=root.PlayroomGameComponents.vector,box={x:0,y:0,width:100,height:100};return V.viewport({width:100,height:100,attrs:'class="round-token-art medallion-art pawn-token-art" aria-hidden="true" focusable="false"',content:V.place(C.roundTokenArt({profile:'pawn'}),{...box,attrs:`data-asset-placement="${esc(JSON.stringify(box))}"`})+V.place(C.pieceIndicators({value:health.value,capacity:health.display.capacity,label:tr.format(health.label)}),{x:25,y:60,width:50,height:16,attrs:'data-mage-token-health="true"'})});};
- const teamIds=['water', 'fire', 'air', 'earth', 'light', 'dark'],teamColor=team=>`var(--color-team-${teamIds[team]},${['#407da5','#bb5847','#428159','#ad821e','#c76920','#8055a2'][team]})`;
+ const teamIds=['water', 'fire', 'air', 'earth', 'light', 'dark', 'order', 'chaos'],teamColor=team=>`var(--color-team-${teamIds[team]},${['#407da5','#bb5847','#428159','#ad821e','#c76920','#8055a2','#87c85f','#ef5365'][team]})`;
 
  function shrinkIndicator(counter){
   if(!counter)return '';

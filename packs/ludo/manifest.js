@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["ludo"] = {
   "id": "ludo",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "name": {
     "key": "ludo.meta.name"
   },
@@ -13,6 +13,7 @@
     "key": "manifest.tagline"
   },
   "capabilities": {
+    "lobbySeatLayout": "clockwise-four",
     "hands": false,
     "surfaces": [
       "combined",
