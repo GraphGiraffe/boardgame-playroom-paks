@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["mage-brawl"] = {
   "id": "mage-brawl",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "name": {
     "key": "mage-brawl.meta.name"
   },

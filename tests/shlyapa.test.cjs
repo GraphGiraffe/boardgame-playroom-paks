@@ -76,3 +76,9 @@ test('Shlyapa reducer retains immutable stock and copies mutable turn, decision 
  step('reroll',0);
  assert.notEqual(p.data.turnTheme,firstTheme);assert.equal(p.data.rerolls,2);
 });
+test('replacement team retains its turn and scoreboard position',()=>{
+ const model=rules(),state=create(model,{teamIndices:[4,1,4,1],teamOrder:[4,1]});
+ const view=model.project(state,-1);
+ assert.deepEqual(detached(view.teamIds),[4,1]);
+ assert.deepEqual(detached(view.teams),[[0,2],[1,3]]);
+});

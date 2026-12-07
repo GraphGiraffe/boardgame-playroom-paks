@@ -87,6 +87,9 @@
   if(!assigned&&teamCount>playerCount)throw Error('MAGE_OPTIONS_INVALID');
   d.config={steps,health,extraLives,handLimit,copies,teams:teamCount>0,teamCount,shrinkMode,differentActionTypes:!!option('differentActionTypes',1,0,1)};d.drafts={};d.lostLives=0;d.shrinkSpent=0;
 
+  if(assigned&&Array.isArray(options.teamOrder)){
+   d.config.teamOrder=[...new Set([...options.teamOrder,...assigned])].filter(id=>assigned.includes(id));
+  }
   d.board=Array(playerCount).fill('base');for(const t of ['puddle','desert','air_island','forest'])d.board.push(...Array(l).fill(t));for(const t of ['falling_floor','wall','spikes'])d.board.push(...Array(2*l).fill(t));while(d.board.length<size*size)d.board.push('ground');shuffle(d,d.board);
   d.deck=shuffle(d,elements.flatMap((element,e)=>Array.from({length:copies},(_,i)=>({id:'card:'+(e*copies+i),element}))));const spawn=shuffle(d,bases(d));d.startingBases=clone(spawn);
   for(let i=0;i<playerCount;i++){const p={pos:spawn[i],health,lives:d.config.teams?1:extraLives+1,...(d.config.teams?{team:assigned?.[i]??teamAtSeat(seatIndices[i],teamCount)}:{}),maxHand:handLimit,hand:[],ultimate:0,kills:0,damageDealt:0,eliminatedRound:null,bot:B.resolve(options.players?.[i]?.botSettings,strategies,seed,i)};d.players.push(p);draw(d,p,handLimit);openSpawn(d,p);}

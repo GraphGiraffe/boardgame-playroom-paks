@@ -37,7 +37,8 @@
   const singleTeam=o.preset==='all'||raw.teamFormat==='all';
   const assignment=seats(o.playerCount).map(i=>singleTeam?0:raw.teamIndices?.[i]??(raw.seatIndices?.[i]??i)%2);
   if(assignment.some(id=>!Number.isInteger(id)||id<0||id>5))throw Error('HAT_TEAMS');
-  const teamIds=[...new Set(assignment)].sort((a,b)=>a-b);
+  const order=Array.isArray(raw.teamOrder)?raw.teamOrder:[];
+  const teamIds=[...new Set([...order,0,1,2,3,4,5])].filter(id=>assignment.includes(id));
   const teams=teamIds.map(id=>seats(o.playerCount).filter(i=>assignment[i]===id)),team=teams.findIndex(row=>row.includes(o.firstPlayer));
   const settings={rounds:number('roundLimit',0,[0,1,2,3,5]),seconds:timer('durationSeconds',60,30,120,10,[20,45]),extra:timer('overtimeSeconds',5,0,30,5,[3]),passes:number('passLimit',0,[-1,0,1,3]),assign:yes('attribution',false),topic:yes('topicHint',true),length:yes('lengthHint',false)};
   const cardsPerPlayer=timer('cardsPerPlayer',10,5,15,1,[0]);

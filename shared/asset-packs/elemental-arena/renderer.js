@@ -18,9 +18,9 @@
   const segments=Array.from({length:capacity},(_,i)=>`<g class="mage-shrink-corner${i<counter.filled?' is-filled':''}" data-shrink-segment="${i}">${edge.slice(i*cellsPerStep,(i+1)*cellsPerStep).map(pos=>cell(pos,'data-shrink-cell')).join('')}</g>`).join('');
   return `<span class="mage-shrink-counter${counter.scheduled?' is-scheduled':''}" data-shrink-capacity="${capacity}" data-shrink-filled="${counter.filled}" data-shrink-scheduled="${!!counter.scheduled}" role="img" aria-label="${esc(label)}" title="${esc(label)}"><svg viewBox="0 0 100 100" aria-hidden="true">${center}${segments}</svg></span>`;
  }
- function teamReserve(shown){
+ function teamReserve(shown,order=shown.config?.teamOrder){
   if(!shown.teamLives)return '';
-  const teams=teamIds.flatMap((id,team)=>shown.players.some(p=>p.team===team)?[{id,team,count:shown.teamLives[team]}]:[]);
+  const teams=(order||teamIds.map((_,i)=>i)).flatMap(team=>shown.players.some(p=>p.team===team)?[{id:teamIds[team],team,count:shown.teamLives[team]}]:[]);
   const label=teams.map(t=>text('ui.team-life-pool',{team:text('ui.team-'+t.id),count:t.count})).join('; ');
   return `<span class="mage-team-lives" data-team-count="${teams.length}" role="img" aria-label="${esc(label)}" title="${esc(label)}">${teams.map((t,i)=>(i?'<span class="mage-team-separator" aria-hidden="true">:</span>':'')+`<span class="mage-team-pool" data-team-reserve="${t.team}" style="color:${teamColor(t.team)}" aria-hidden="true">${C.tokenStrip({value:1,capacity:1,icon:'meeple'})}<span>×<b>${t.count}</b></span></span>`).join('')}</span>`;
  }
@@ -239,7 +239,7 @@
   function playerContent(shown,position=false){
    const teamCount=shown.teamLives?.filter((_,team)=>shown.players.some(p=>p.team===team)).length||0;
    const scene={...s.scene,players:(s.scene?.players||[]).map(p=>{const v=shown.players[p.player];return {...p,handCount:v.maxHand,metrics:P.playerMetrics(v,d.config).map(metric=>({...metric,label:tr.format(metric.label)}))};})};
-   return H.playerContent({...s,data:shown,scene},viewer,null,{inactive:i=>shown.players[i].lives===0,ready:i=>position?shown.window?.ready.includes(i):!!shown.ready?.includes(i),decisionPlayer:i=>!ui.replay&&position&&ui.hotseat&&!s.players[i].bot&&d.window?.participants.includes(i)?i:null}).map((content,i)=>({...content,statusMinWidth:d.config.teams&&i===viewer?30+teamCount*26+(teamCount-1)*9:24,statusHTML:i===viewer?`<span class="mage-player-status">${d.config.teams&&i===viewer?teamReserve(shown):''}${shrinkIndicator(shown.shrinkCounter)}</span>`:'',orderPosition:false,showFirstPlayer:false,showSelfLabel:false,counters:content.counters.filter(c=>!['kills','ultimate'].includes(c.id)),badges:content.counters.filter(c=>c.id==='ultimate'&&c.value>0).map(c=>({label:c.label+': '+c.value,icon:'host',position:'avatar-bottom',color:'#e4c459',value:c.value}))}));
+   return H.playerContent({...s,data:shown,scene},viewer,null,{inactive:i=>shown.players[i].lives===0,ready:i=>position?shown.window?.ready.includes(i):!!shown.ready?.includes(i),decisionPlayer:i=>!ui.replay&&position&&ui.hotseat&&!s.players[i].bot&&d.window?.participants.includes(i)?i:null}).map((content,i)=>({...content,statusMinWidth:d.config.teams&&i===viewer?30+teamCount*26+(teamCount-1)*9:24,statusHTML:i===viewer?`<span class="mage-player-status">${d.config.teams&&i===viewer?teamReserve(shown,d.config.teamOrder):''}${shrinkIndicator(shown.shrinkCounter)}</span>`:'',orderPosition:false,showFirstPlayer:false,showSelfLabel:false,counters:content.counters.filter(c=>!['kills','ultimate'].includes(c.id)),badges:content.counters.filter(c=>c.id==='ultimate'&&c.value>0).map(c=>({label:c.label+': '+c.value,icon:'host',position:'avatar-bottom',color:'#e4c459',value:c.value}))}));
   }
   const panelMarkup=(shown,position=false)=>!H.playerContent||!H.playerPanel?'':playerContent(shown,position).map((content,i)=>{
    const state=feedback(shown,i);
