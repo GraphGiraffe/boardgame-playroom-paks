@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["kalyakodil"] = {
   "id": "kalyakodil",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -124,7 +124,7 @@
         "label": {
           "key": "settings.answerMode.label"
         },
-        "default": "anonymous",
+        "default": "named",
         "control": "select",
         "presentation": "mode",
         "options": [
@@ -531,7 +531,7 @@
         "label": {
           "key": "settings.difficulty.label"
         },
-        "default": "easy",
+        "default": "easy,medium",
         "control": "select",
         "options": [
           {
@@ -789,7 +789,7 @@
         "label": {
           "key": "settings.overtimeSeconds.label"
         },
-        "default": "30",
+        "default": "0",
         "control": "slider",
         "options": [
           {
@@ -907,7 +907,7 @@
         "label": {
           "key": "settings.confirmWhileDrawing.label"
         },
-        "default": false,
+        "default": true,
         "control": "select",
         "help": {
           "key": "settings.confirmWhileDrawing.help"
@@ -961,7 +961,7 @@
       {
         "key": "lengthHint",
         "control": "select",
-        "default": false,
+        "default": true,
         "options": [
           {
             "value": false,
@@ -1004,7 +1004,7 @@
       {
         "key": "firstBonus",
         "control": "select",
-        "default": false,
+        "default": true,
         "options": [
           {
             "value": false,
@@ -1162,7 +1162,7 @@
         "label": {
           "key": "settings.roundLimit.label"
         },
-        "default": "10",
+        "default": "0",
         "control": "select",
         "options": [
           {
@@ -1249,7 +1249,7 @@
         "label": {
           "key": "settings.wordChanges.label"
         },
-        "default": 0,
+        "default": 5,
         "control": "select",
         "help": {
           "key": "settings.wordChanges.help"
@@ -1355,7 +1355,7 @@
         "label": {
           "key": "settings.themeChanges.label"
         },
-        "default": 0,
+        "default": 5,
         "control": "select",
         "help": {
           "key": "settings.themeChanges.help"
