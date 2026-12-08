@@ -68,7 +68,7 @@
    [shuffled[i],shuffled[index]]=[shuffled[index],shuffled[i]];
   }
   const stock=shuffled.slice(0,limit);
-  p.data={...(raw.teamNames?{teamNames:raw.teamNames}:{}),singleTeam,stock,deck:seats(stock.length),deferred:[],teams,teamIds,team,rotations:teams.map(row=>Math.max(0,row.indexOf(o.firstPlayer))),scores:teams.map(()=>0),personalScores:seats(o.playerCount).fill(0),settings,round:1,turnId:1,revision:0,phase:'ready',startedAt:0,deadline:0,log:[],turnStart:0,roundStart:0,passes:0,votes:[],voted:false,host:Number(raw.hostPlayer??o.hostPlayer??0),shared:raw.mode==='pass',voter:0};
+  p.data={...(raw.teamNames?{teamNames:raw.teamNames}:{}),singleTeam,stock,deck:seats(stock.length),deferred:[],teams,teamIds,team,rotations:teams.map(row=>Math.max(0,row.indexOf(o.firstPlayer))),scores:teams.map(()=>0),personalScores:seats(o.playerCount).fill(0),settings,round:1,turnId:1,revision:0,phase:'ready',startedAt:0,deadline:0,log:[],turnStart:0,roundStart:0,passes:0,votes:[],voted:false,host:Number(raw.hostPlayer??o.hostPlayer??0),shared:raw.mode==='pass'||raw.sharedDevice===true,voter:0};
   prepareTheme(p);
   return p;
  }

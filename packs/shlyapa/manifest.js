@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["shlyapa"] = {
   "id": "shlyapa",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -1284,6 +1284,9 @@
   "capabilities": {
     "bots": false,
     "privateHandoff": true,
+    "devicePlayerOptions": {
+      "sharedDevice": true
+    },
     "transportModes": [
       "hotseat",
       "network",

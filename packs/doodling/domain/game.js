@@ -79,7 +79,7 @@ const canAnswer=(d,actor)=>!d.settings.hotseat&&d.phase==='answer'&&d.artist===a
 const definition={
  contractVersion:1,id:'doodling',rounds:true,minPlayers:2,maxPlayers:12,
  create(o){
-  const raw=o.options??{},settings={hotseat:raw.mode==='pass',tableChoice:raw.drawingTableChoice===true,wordTheme:String(raw.wordTheme??'general'),difficulty:String(raw.difficulty??'easy'),gridSize:Number(raw.gridSize??16),questionRounds:Number(raw.questionRounds??3),cycles:Number(raw.cycles??3),showSeconds:Number(raw.showSeconds??1),drawSeconds:Number(raw.drawSeconds??5),answerSeconds:Number(raw.answerSeconds??10)};
+  const raw=o.options??{},settings={hotseat:raw.mode==='pass'||raw.sharedDevice===true,tableChoice:raw.drawingTableChoice===true&&raw.sharedDevice!==true,wordTheme:String(raw.wordTheme??'general'),difficulty:String(raw.difficulty??'easy'),gridSize:Number(raw.gridSize??16),questionRounds:Number(raw.questionRounds??3),cycles:Number(raw.cycles??3),showSeconds:Number(raw.showSeconds??1),drawSeconds:Number(raw.drawSeconds??5),answerSeconds:Number(raw.answerSeconds??10)};
   if(!gridSizes.includes(settings.gridSize)||!int(settings.questionRounds,1,3)||!int(settings.cycles,0,5)||!int(settings.showSeconds*2,1,4)||!int(settings.drawSeconds,2,10)||settings.answerSeconds!==0&&!int(settings.answerSeconds,3,10)||settings.gridSize<(o.playerCount-1)*settings.questionRounds)throw Error('DOODLING_OPTIONS');
   const p={playerCount:o.playerCount,turn:o.firstPlayer,status:'playing',winners:[],rng:o.rng,data:{recentWordIds:raw.recentWordIds||[],settings,scores:seats(o.playerCount).map(()=>0),roundId:0,stopRequested:false}};
   setup(p,o.firstPlayer,o.now??0);return p;
