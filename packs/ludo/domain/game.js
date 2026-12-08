@@ -23,11 +23,22 @@
  function actions(position,actor){if(position.status!=='playing'||actor!==position.turn)return [];
   return (position.data.phase==='roll'?[{type:'roll'}]:B.moves(position,actor)).map(command=>({command,visibility:'public'}));
  }
+ function nextTurn(position,revision){
+  const ending=position.data.ending;
+  // Starting with the second diagonal pair gives the order 2, 1, 4, 3.
+  const reverse=position.preset==='teams'&&ending.first===1;
+  const seat=i=>reverse?i^1:i;
+  const track=reverse?{...ending,first:seat(ending.first),groups:ending.groups.map(group=>group.map(seat))}:ending;
+  const actor=seat(position.turn);
+  const next=revision===undefined?Ending.next(track,actor):Ending.advance(track,actor,{revision});
+  if(revision!==undefined)ending.round=track.round;
+  return next===null?null:seat(next);
+ }
  function completeBatch(position,actor){const d=position.data;d.phase='roll';d.die=null;d.guarantee=false;
   const repeat=d.sixReroll?d.dice.flatMap((value,index)=>value===6?[index]:[]):[];d.rollIndices=repeat;
   if(!repeat.length||Ending.done(d.ending,actor)){
    d.ending={...d.ending,starts:d.ending.starts.slice()};
-   const turn=Ending.advance(d.ending,actor,{revision:(position.revision??0)+1});if(turn===null){position.status='finished';position.winners=Ending.winners(d.ending);if(!position.winners.length){const counts=d.pawns.map(row=>row.filter(n=>n===57).length),totals=position.preset==='teams'?counts.map((n,p)=>n+counts[(p+2)%4]):counts;position.winners=totals.flatMap((n,p)=>n===Math.max(...totals)?[p]:[]);}}else position.turn=turn;
+   const turn=nextTurn(position,(position.revision??0)+1);if(turn===null){position.status='finished';position.winners=Ending.winners(d.ending);if(!position.winners.length){const counts=d.pawns.map(row=>row.filter(n=>n===57).length),totals=position.preset==='teams'?counts.map((n,p)=>n+counts[(p+2)%4]):counts;position.winners=totals.flatMap((n,p)=>n===Math.max(...totals)?[p]:[]);}}else position.turn=turn;
    d.rollIndices=Array.from({length:d.diceCount},(_,index)=>index);
   }
  }
@@ -159,5 +170,5 @@
   return {winners:position.winners,...ending,places,playerOrder,metrics:position.preset==='teams'?[{id:'team-home',values,display:'ranking'},{id:'home',values:own}]:[{id:'home',values}]};
  }
  function localChoices(p){if(p.actor<0||p.status!=='playing')return [];return actions(p,p.actor);}
- return Object.freeze({contractVersion:1,id:'ludo',turnOrder:p=>({next:Ending.next(p.data.ending,p.turn)}),minPlayers:2,maxPlayers:4,botMistakes:(p,actor,commands)=>{const exits=commands.filter(c=>c.type==='move'&&p.data.pawns[c.owner][c.pawn]<0&&p.data.dice[c.dieIndex]===6);return exits.length?exits:commands;},create,validate,actions,localChoices,reduce,project,bot,result});
+ return Object.freeze({contractVersion:1,id:'ludo',turnOrder:p=>({next:nextTurn(p)}),minPlayers:2,maxPlayers:4,botMistakes:(p,actor,commands)=>{const exits=commands.filter(c=>c.type==='move'&&p.data.pawns[c.owner][c.pawn]<0&&p.data.dice[c.dieIndex]===6);return exits.length?exits:commands;},create,validate,actions,localChoices,reduce,project,bot,result});
 });

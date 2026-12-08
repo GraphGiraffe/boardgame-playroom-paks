@@ -36,8 +36,9 @@
   const yes=(k,def)=>String(raw[k]??def)==='true';
   const singleTeam=o.preset==='all'||raw.teamFormat==='all';
   const assignment=seats(o.playerCount).map(i=>singleTeam?0:raw.teamIndices?.[i]??(raw.seatIndices?.[i]??i)%2);
-  if(assignment.some(id=>!Number.isInteger(id)||id<0||id>5))throw Error('HAT_TEAMS');
-  const teamIds=[...new Set(assignment)].sort((a,b)=>a-b);
+  if(assignment.some(id=>!Number.isInteger(id)||id<0||id>7))throw Error('HAT_TEAMS');
+  const order=Array.isArray(raw.teamOrder)?raw.teamOrder:[];
+  const teamIds=[...new Set([...order,0,1,2,3,4,5,6,7])].filter(id=>assignment.includes(id));
   const teams=teamIds.map(id=>seats(o.playerCount).filter(i=>assignment[i]===id)),team=teams.findIndex(row=>row.includes(o.firstPlayer));
   const settings={rounds:number('roundLimit',0,[0,1,2,3,5]),seconds:timer('durationSeconds',60,30,120,10,[20,45]),extra:timer('overtimeSeconds',5,0,30,5,[3]),passes:number('passLimit',0,[-1,0,1,3]),assign:yes('attribution',false),topic:yes('topicHint',true),length:yes('lengthHint',false)};
   const cardsPerPlayer=timer('cardsPerPlayer',10,5,15,1,[0]);
@@ -56,8 +57,18 @@
   // Replays can carry the old fixed deck size. Current lobby settings are per player.
   const limit=raw.cardsPerPlayer==null&&raw.stockSize!=null?number('stockSize',30,[20,30,40,60]):
    cardsPerPlayer?o.playerCount*cardsPerPlayer:pool.length;
-  const stock=shuffle(p,pool).slice(0,limit);
-  p.data={singleTeam,stock,deck:seats(stock.length),deferred:[],teams,teamIds,team,rotations:teams.map(row=>Math.max(0,row.indexOf(o.firstPlayer))),scores:teams.map(()=>0),personalScores:seats(o.playerCount).fill(0),settings,round:1,turnId:1,revision:0,phase:'ready',startedAt:0,deadline:0,log:[],turnStart:0,roundStart:0,passes:0,votes:[],voted:false,host:Number(raw.hostPlayer??o.hostPlayer??0),shared:raw.mode==='pass',voter:0};
+  const shuffled=shuffle(p,pool),seen=new Set(raw.recentWordIds||[]);
+  if(seen.size)for(let i=0;i<Math.min(limit,shuffled.length);i++){
+   if(!seen.has(root.PlayroomRecentDraw.id(shuffled[i].word)))continue;
+   let index=i;
+   for(let attempt=0;attempt<3;attempt++){
+    p.rng=(Math.imul(p.rng,1664525)+1013904223)>>>0;index=i+p.rng%(shuffled.length-i);
+    if(!seen.has(root.PlayroomRecentDraw.id(shuffled[index].word)))break;
+   }
+   [shuffled[i],shuffled[index]]=[shuffled[index],shuffled[i]];
+  }
+  const stock=shuffled.slice(0,limit);
+  p.data={...(raw.teamNames?{teamNames:raw.teamNames}:{}),singleTeam,stock,deck:seats(stock.length),deferred:[],teams,teamIds,team,rotations:teams.map(row=>Math.max(0,row.indexOf(o.firstPlayer))),scores:teams.map(()=>0),personalScores:seats(o.playerCount).fill(0),settings,round:1,turnId:1,revision:0,phase:'ready',startedAt:0,deadline:0,log:[],turnStart:0,roundStart:0,passes:0,votes:[],voted:false,host:Number(raw.hostPlayer??o.hostPlayer??0),shared:raw.mode==='pass',voter:0};
   prepareTheme(p);
   return p;
  }
@@ -237,7 +248,7 @@
   const visibleTheme=d.settings.fixedTheme?d.turnTheme:card?.theme;
   const count=ids=>d.settings.fixedTheme?ids.reduce((n,id)=>n+Number(inTurnTheme(d,id)),0):ids.length;
   const deckCount=count(d.deck);
-  return {personalScores:d.personalScores,singleTeam:d.singleTeam??(d.teams.length===1),prepared,phase:d.phase,round:d.round,turnId:d.turnId,teamIds:d.teamIds??d.teams.map((_,i)=>i),teams:d.teams,team:d.team,scores:d.scores,deadline:d.deadline,startedAt:d.startedAt,stockCount:Math.max(0,deckCount-(card?1:0)),remaining:deckCount+count(d.deferred),log:d.log.slice(start).map((r,i)=>publicRow(r,start+i)),word:card&&viewer===p.turn?card.word:'',...(card&&(viewer===p.turn||d.settings.topic)?difficulty(card.word):{}),cardTheme:card&&(viewer===p.turn||d.settings.topic)?visibleTheme:'',rerolls:d.rerolls??0,theme:d.settings.fixedTheme&&d.phase==='ready'&&(viewer===p.turn||d.settings.topic)?d.turnTheme:card&&d.settings.topic?visibleTheme:'',lengths:card&&d.settings.length?card.word.split(/\s+/).map(s=>s.length):[],assign:d.settings.assign,votes:d.votes,voter:d.shared?d.voter:-1};
+  return {...(d.teamNames?{teamNames:d.teamNames}:{}),personalScores:d.personalScores,singleTeam:d.singleTeam??(d.teams.length===1),prepared,phase:d.phase,round:d.round,turnId:d.turnId,teamIds:d.teamIds??d.teams.map((_,i)=>i),teams:d.teams,team:d.team,scores:d.scores,deadline:d.deadline,startedAt:d.startedAt,stockCount:Math.max(0,deckCount-(card?1:0)),remaining:deckCount+count(d.deferred),log:d.log.slice(start).map((r,i)=>publicRow(r,start+i)),word:card&&viewer===p.turn?card.word:'',...(card&&(viewer===p.turn||d.settings.topic)?difficulty(card.word):{}),cardTheme:card&&(viewer===p.turn||d.settings.topic)?visibleTheme:'',rerolls:d.rerolls??0,theme:d.settings.fixedTheme&&d.phase==='ready'&&(viewer===p.turn||d.settings.topic)?d.turnTheme:card&&d.settings.topic?visibleTheme:'',lengths:card&&d.settings.length?card.word.split(/\s+/).map(s=>s.length):[],assign:d.settings.assign,votes:d.votes,voter:d.shared?d.voter:-1};
  }
  const scores=p=>seats(p.playerCount).map(player=>p.data.scores[p.data.teams.findIndex(team=>team.includes(player))]);
  root.PlayroomPackDefinition={contractVersion:1,id:'shlyapa',rounds:true,minPlayers:2,maxPlayers:12,create,actions,reduce,advance,project,score:scores,

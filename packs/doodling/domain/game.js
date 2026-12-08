@@ -18,13 +18,15 @@ function eligibleWords({wordTheme='general',difficulty='easy'}){
 function wordList(p){
  const words=eligibleWords(p.data.settings);
  if(words.length<p.data.settings.gridSize)throw Error('DOODLING_OPTIONS');
- const take=new Map();let rng=p.rng>>>0;
+ const take=new Map(),seen=new Set([...(p.data.recentWordIds||[]),...(p.data.drawnWordIds||[])]);let rng=p.rng>>>0;
  for(let i=0;i<p.data.settings.gridSize;i++){
-  rng=(Math.imul(rng,1664525)+1013904223)>>>0;
-  const index=i+rng%(words.length-i),value=take.get(index)??index;
+  const draw=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return i+rng%(words.length-i);};
+  const index=globalThis.PlayroomRecentDraw.pick(draw,j=>words[take.get(j)??j],seen),value=take.get(index)??index;
   take.set(index,take.get(i)??i);take.set(i,value);
  }
- p.rng=rng;return [...Array(p.data.settings.gridSize)].map((_,i)=>words[take.get(i)]);
+ p.rng=rng;const chosen=[...Array(p.data.settings.gridSize)].map((_,i)=>words[take.get(i)]);
+ p.data.drawnWordIds=[...(p.data.drawnWordIds||[]),...chosen.map(word=>globalThis.PlayroomRecentDraw.id(word))].slice(-128);
+ return chosen;
 }
 function shownWord(word,settings){
  const pool=globalThis.PlayroomWordPool,entry=pool.entry?.(word);
@@ -79,7 +81,7 @@ const definition={
  create(o){
   const raw=o.options??{},settings={hotseat:raw.mode==='pass',tableChoice:raw.drawingTableChoice===true,wordTheme:String(raw.wordTheme??'general'),difficulty:String(raw.difficulty??'easy'),gridSize:Number(raw.gridSize??16),questionRounds:Number(raw.questionRounds??3),cycles:Number(raw.cycles??3),showSeconds:Number(raw.showSeconds??1),drawSeconds:Number(raw.drawSeconds??5),answerSeconds:Number(raw.answerSeconds??10)};
   if(!gridSizes.includes(settings.gridSize)||!int(settings.questionRounds,1,3)||!int(settings.cycles,0,5)||!int(settings.showSeconds*2,1,4)||!int(settings.drawSeconds,2,10)||settings.answerSeconds!==0&&!int(settings.answerSeconds,3,10)||settings.gridSize<(o.playerCount-1)*settings.questionRounds)throw Error('DOODLING_OPTIONS');
-  const p={playerCount:o.playerCount,turn:o.firstPlayer,status:'playing',winners:[],rng:o.rng,data:{settings,scores:seats(o.playerCount).map(()=>0),roundId:0,stopRequested:false}};
+  const p={playerCount:o.playerCount,turn:o.firstPlayer,status:'playing',winners:[],rng:o.rng,data:{recentWordIds:raw.recentWordIds||[],settings,scores:seats(o.playerCount).map(()=>0),roundId:0,stopRequested:false}};
   setup(p,o.firstPlayer,o.now??0);return p;
  },
  validate(p){const d=p.data;return !!d&&int(p.playerCount,2,12)&&int(p.turn,0,p.playerCount-1)&&int(d.artist,0,p.playerCount-1)&&d.sheets?.length===d.settings?.gridSize&&gridSizes.includes(d.sheets.length)&&d.scores?.length===p.playerCount&&d.scores.every(s=>int(s,0,Number.MAX_SAFE_INTEGER))&&int(d.index,0,d.sheets.length-1)&&int(d.active,-1,d.sheets.length-1)&&['ready','reveal','drawing','slide','gallery','question-opening','answer','overtime','result','review','finished'].includes(d.phase)&&Array.isArray(d.readyPlayers)&&new Set(d.readyPlayers).size===d.readyPlayers.length&&d.readyPlayers.every(actor=>int(actor,0,p.playerCount-1))&&int(d.deadline,0,Number.MAX_SAFE_INTEGER);},

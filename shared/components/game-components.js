@@ -139,7 +139,7 @@ const checkerArt=(king,movable)=>`<svg class="checker-art" viewBox="0 0 100 100"
  function tokenStrip({value,capacity=1,icon}={}){
   if(!Number.isSafeInteger(value)||value<0||!Number.isSafeInteger(capacity)||capacity<0||capacity>64||!Object.hasOwn(tokenShapes,icon))throw Error('TOKEN_STRIP_INVALID');
   const slots=Math.max(capacity,Math.min(value,8));
-  return Array.from({length:slots},(_,i)=>V.viewport({x:-2,y:-2,width:28,height:30,className:'counter-token'+(i>=value?' is-empty':''),attrs:`style="z-index:${i<value?slots*2-i:slots-i}" aria-hidden="true"`,content:`<path d="${tokenShapes[icon]}"/>`})).join('')+(value>slots?`<b>×${value}</b>`:'');
+  return Array.from({length:slots},(_,i)=>V.viewport({x:-2,y:icon==='crown'?-2.5:-2,width:28,height:30,className:'counter-token'+(i>=value?' is-empty':''),attrs:`style="z-index:${i<value?slots*2-i:slots-i}" aria-hidden="true"`,content:`<path d="${tokenShapes[icon]}"/>`})).join('')+(value>slots?`<b>×${value}</b>`:'');
  }
  function pieceIndicators({value,capacity,label='',className=''}={}){
   if(!Number.isSafeInteger(value)||!Number.isSafeInteger(capacity)||capacity<1||capacity>64||value<0||value>capacity)throw Error('PIECE_INDICATORS_INVALID');

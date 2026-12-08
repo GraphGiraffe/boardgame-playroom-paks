@@ -11,7 +11,7 @@ function freeze(value){
  if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);Object.values(value).forEach(freeze);}
  return value;
 }
-const wordPool={entries:()=>Array.from({length:90},(_,i)=>['word '+i,'easy',['general',i%2?'food':'sports']]),migrateThemes:value=>value};
+const wordPool={defaultThemes:'general,food,sports',entries:()=>Array.from({length:90},(_,i)=>['word '+i,'easy',['general',i%2?'food':'sports']]),migrateThemes:value=>value};
 const rules=()=>load('domain/game.js',{PlayroomWordPool:wordPool}).PlayroomPackDefinition;
 const presenter=()=>load('presentation/scene.js',{SDK:{text:key=>key}}).PlayroomPackPresentation;
 const create=(rules,options={},preset='classic')=>rules.create({firstPlayer:0,playerCount:4,rng:1,preset,options});
@@ -75,4 +75,10 @@ test('Shlyapa reducer retains immutable stock and copies mutable turn, decision 
  const firstTheme=p.data.turnTheme;
  step('reroll',0);
  assert.notEqual(p.data.turnTheme,firstTheme);assert.equal(p.data.rerolls,2);
+});
+test('replacement team retains its turn and scoreboard position',()=>{
+ const model=rules(),state=create(model,{teamIndices:[4,1,4,1],teamOrder:[4,1]});
+ const view=model.project(state,-1);
+ assert.deepEqual(detached(view.teamIds),[4,1]);
+ assert.deepEqual(detached(view.teams),[[0,2],[1,3]]);
 });
