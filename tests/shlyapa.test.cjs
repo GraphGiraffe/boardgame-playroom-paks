@@ -82,3 +82,9 @@ test('replacement team retains its turn and scoreboard position',()=>{
  assert.deepEqual(detached(view.teamIds),[4,1]);
  assert.deepEqual(detached(view.teams),[[0,2],[1,3]]);
 });
+
+test('network room with device players uses shared turns',()=>{
+ const overrides=JSON.parse(readFileSync(resolve(root,'manifest.json'))).capabilities.devicePlayerOptions;
+ assert.equal(create(rules(),{mode:'network',...overrides},'all').data.shared,true);
+ assert.equal(create(rules(),{mode:'network'},'all').data.shared,false);
+});
