@@ -86,3 +86,14 @@ test('online review still waits for every player and permits withdrawing readine
  assert.equal(p.data.phase,'review');
  assert.equal(ready(p,2).position.data.phase,'ready');
 });
+
+test('network room with device players keeps drawing on the shared device',()=>{
+ const overrides=require('../packs/doodling/manifest.json').capabilities.devicePlayerOptions;
+ const settings=options=>game.create({playerCount:2,firstPlayer:0,rng:1,now:0,options:{
+  mode:'network',drawingTableChoice:true,...options
+ }}).data.settings;
+ assert.equal(settings(overrides).hotseat,true);
+ assert.equal(settings(overrides).tableChoice,false);
+ assert.equal(settings({}).hotseat,false);
+ assert.equal(settings({}).tableChoice,true);
+});

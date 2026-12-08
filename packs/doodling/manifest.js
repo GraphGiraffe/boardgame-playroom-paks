@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["doodling"] = {
   "id": "doodling",
-  "version": "0.1.19",
+  "version": "0.1.20",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
@@ -889,6 +889,9 @@
   "capabilities": {
     "bots": false,
     "privateHandoff": true,
+    "devicePlayerOptions": {
+      "sharedDevice": true
+    },
     "transportModes": [
       "hotseat",
       "network",
