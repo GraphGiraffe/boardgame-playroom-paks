@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["one-oh-one"] = {
   "id": "one-oh-one",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "category": "cards",
   "tagline": {
     "key": "manifest.tagline"
