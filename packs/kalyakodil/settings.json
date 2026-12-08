@@ -55,7 +55,7 @@
       "label": {
         "key": "settings.answerMode.label"
       },
-      "default": "anonymous",
+      "default": "named",
       "control": "select",
       "presentation": "mode",
       "options": [
@@ -462,7 +462,7 @@
       "label": {
         "key": "settings.difficulty.label"
       },
-      "default": "easy",
+      "default": "easy,medium",
       "control": "select",
       "options": [
         {
@@ -776,7 +776,7 @@
       "label": {
         "key": "settings.overtimeSeconds.label"
       },
-      "default": "30",
+      "default": "0",
       "control": "slider",
       "options": [
         {
@@ -925,7 +925,7 @@
       "label": {
         "key": "settings.confirmWhileDrawing.label"
       },
-      "default": false,
+      "default": true,
       "control": "select",
       "kind": "option",
       "valueType": "boolean",
@@ -981,7 +981,7 @@
       "kind": "option",
       "valueType": "boolean",
       "control": "select",
-      "default": false,
+      "default": true,
       "options": [
         {
           "value": false,
@@ -1024,7 +1024,7 @@
       "kind": "option",
       "valueType": "boolean",
       "control": "select",
-      "default": false,
+      "default": true,
       "options": [
         {
           "value": false,
@@ -1184,7 +1184,7 @@
       "label": {
         "key": "settings.roundLimit.label"
       },
-      "default": "10",
+      "default": "0",
       "control": "select",
       "options": [
         {
@@ -1282,7 +1282,7 @@
       "label": {
         "key": "settings.wordChanges.label"
       },
-      "default": 0,
+      "default": 5,
       "control": "select",
       "kind": "option",
       "valueType": "integer",
@@ -1388,7 +1388,7 @@
       "label": {
         "key": "settings.themeChanges.label"
       },
-      "default": 0,
+      "default": 5,
       "control": "select",
       "kind": "option",
       "valueType": "integer",

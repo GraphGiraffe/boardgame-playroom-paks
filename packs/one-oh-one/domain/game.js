@@ -221,8 +221,20 @@
   return {...d,nextPlayerByCard};
  }
  const localChoices=p=>p.actor<0?[]:[...(p.actor===p.viewer?actions(p,p.actor):[]),...reactions(p,p.actor)];
+ // A queen played from hand no longer counts towards the requested suit.
+ function botChoices(projection,actor,moves){
+  const hand=projection.data.hands[actor],counts=Object.fromEntries(colors.map(color=>[color,0]));
+  for(const card of hand)counts[card.color]++;
+  const byId=new Map(hand.map(card=>[card.id,card]));
+  return moves.filter(move=>{
+   if(move.type!=='choose-suit'&&!(move.type==='play'&&move.color))return true;
+   const played=byId.get(move.card);
+   const remaining=color=>counts[color]-(played?.color===color?1:0);
+   return colors.every(color=>remaining(move.color)>=remaining(color));
+  });
+ }
  const score=s=>s.data.points;
  const result=s=>({winners:s.winners,places:score(s).map(v=>1+score(s).filter(n=>n<v).length),metrics:[{id:'points',values:score(s),order:'asc'}]});
- return {contractVersion:1,id:'one-oh-one',minPlayers:2,maxPlayers:8,create,validate,actions,localChoices,localData,localReaction:(p,c)=>reactionControl(p,p.actor,c),reactions,reactionWindows,reactionControl,reduce,project,observe,botReaction,botReactionDelay,bot:(s,i,moves)=>moves[0],score,result,
+ return {contractVersion:1,id:'one-oh-one',minPlayers:2,maxPlayers:8,create,validate,actions,localChoices,localData,localReaction:(p,c)=>reactionControl(p,p.actor,c),reactions,reactionWindows,reactionControl,reduce,project,observe,botReaction,botReactionDelay,bot:(s,i,moves)=>botChoices(s,i,moves)[0],botMistakes:botChoices,score,result,
   turnOrder:p=>({players:Array.from({length:p.playerCount},(_,i)=>i).filter(i=>!p.data.out.includes(i)),direction:p.data.direction})};
 });

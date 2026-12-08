@@ -1,6 +1,10 @@
 (function(root,factory){const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;root.PlayroomElementalDeck=api;})(globalThis,function(root){
  'use strict';
  const palette=Object.freeze({
+  dark:['dark','#eee7f3','#76558e','#473355',12,12,76,76,1.4],
+  light:['light','#fff0d8','#c97c2e','#774619',12,12,76,76,1.4],
+  order:['order','#eaf5df','#87c85f','#345a29',12,12,76,76,1.4],
+  chaos:['chaos','#ffe5e8','#ef5365','#871e37',12,12,76,76,1.4],
   green:['air','#e1efe3','#3e8b68','#2e694f',15.8,12.9,72.4,71.6,1.41],
   yellow:['earth','#f8ebcb','#e5ad37','#7f5b19',18,26,66,53,1.56],
   blue:['water','#deeff5','#4a9dbb','#2d6680',25,17,50,70,1.54],
@@ -40,7 +44,7 @@
    (cover?silhouette.replaceAll('#fffbed',ink):silhouette)+'</g></svg>';
  }
  function suitPicker(){
-  return Object.keys(palette).map((color,index)=>suitBadge(color,{x:65+index%2*40,y:105+Math.floor(index/2)*40,size:30})||'').join('');
+  return ["green","yellow","blue","red"].map((color,index)=>suitBadge(color,{x:65+index%2*40,y:105+Math.floor(index/2)*40,size:30})||'').join('');
  }
  function face({color,value,effect}={}){
   if(typeof color!=='string'||!Object.hasOwn(palette,color)||!values.has(value)||effect!==undefined&&!effects.has(effect))return null;

@@ -4,7 +4,7 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["mage-brawl"] = {
   "id": "mage-brawl",
-  "version": "0.3.12",
+  "version": "0.3.14",
   "name": {
     "key": "mage-brawl.meta.name"
   },
@@ -562,6 +562,22 @@
           },
           "color": "#8055a2",
           "colorRole": "team.dark"
+        },
+        {
+          "id": "order",
+          "label": {
+            "key": "team.order"
+          },
+          "color": "#87c85f",
+          "colorRole": "team.order"
+        },
+        {
+          "id": "chaos",
+          "label": {
+            "key": "team.chaos"
+          },
+          "color": "#ef5365",
+          "colorRole": "team.chaos"
         }
       ],
       "seatTeams": [
