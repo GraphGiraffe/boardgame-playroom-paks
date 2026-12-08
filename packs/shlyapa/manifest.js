@@ -4,10 +4,13 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["shlyapa"] = {
   "id": "shlyapa",
-  "version": "0.1.6",
+  "version": "0.1.9",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
+  "sharedDomain": [
+    "recent-words"
+  ],
   "sourceModules": {
     "rules": [
       "domain/game.js"
@@ -1347,6 +1350,22 @@
           },
           "color": "#8055a2",
           "colorRole": "team.dark"
+        },
+        {
+          "id": "order",
+          "label": {
+            "key": "team.order"
+          },
+          "color": "#87c85f",
+          "colorRole": "team.order"
+        },
+        {
+          "id": "chaos",
+          "label": {
+            "key": "team.chaos"
+          },
+          "color": "#ef5365",
+          "colorRole": "team.chaos"
         }
       ],
       "seatTeams": [

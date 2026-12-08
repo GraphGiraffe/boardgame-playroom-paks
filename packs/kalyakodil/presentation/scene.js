@@ -13,12 +13,12 @@ const presentation={
  action(c,p){if(c.type==='stop')return Number(p.data.voteDeadline)>0?SDK.text("presentation.73d6a7acbc00"):SDK.text("presentation.32ed9f9f917d");if(c.type==='award')return SDK.text("presentation.a99f2ebfd8c9")+(Number(c.player)+1);return c.type==='stop'?SDK.text("presentation.77ebde284a1c"):c.type==='give-up'?SDK.text("presentation.43ec7e5a73e8"):c.type==='protest'?SDK.text("presentation.6f00f2f9da97"):SDK.text("presentation.85bbaf56d9ce");},
  event(value){return describeEvent(value.type);},
  scene(p){const d=p.data,inputs=p.inputs||[],draw=inputs.find(i=>i.command.type==='draw'),guess=inputs.find(i=>i.command.type==='guess');const guesses=/** @type {{id:string,text:string,player?:number}[]} */(d.guesses);const scores=/** @type {number[]} */(d.scores);const voteCommand=p.actions.find(c=>c.type==='stop');
- const teamIds=['water','fire','air','earth','light','dark'],teamColors=['#407da5','#bb5847','#428159','#ad821e','#c76920','#8055a2'];
+ const teamIds=['water','fire','air','earth','light','dark','order','chaos'],teamColors=['#407da5','#bb5847','#428159','#ad821e','#c76920','#8055a2','#87c85f','#ef5365'];
  /** @param {number} player */
  function teamFor(player){
   if(!Array.isArray(d.teams))return {};
   const index=Number(d.teams[player]),id=teamIds[index];
-  return {team:{id,label:SDK.text('team.'+id),color:teamColors[index]}};
+  return {team:{id,label:d.teamNames?.[id]||SDK.text('team.'+id),color:teamColors[index]}};
  }
  const changeWord=p.actions.find(c=>c.type==='change-word');
  const changeTheme=p.actions.find(c=>c.type==='change-theme');

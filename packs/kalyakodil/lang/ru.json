@@ -291,5 +291,7 @@
   "settings.wordTheme.feelings": "Эмоции",
   "settings.wordTheme.caption.feelings": "Настроения, переживания и чувства.",
   "settings.wordTheme.everyday": "Общее",
-  "settings.wordTheme.caption.everyday": "Знакомые слова из повседневной жизни."
+  "settings.wordTheme.caption.everyday": "Знакомые слова из повседневной жизни.",
+  "team.order": "Порядок",
+  "team.chaos": "Хаос"
 }

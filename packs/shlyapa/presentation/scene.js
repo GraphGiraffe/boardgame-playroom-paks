@@ -26,14 +26,14 @@
  const eventDescriptions=Object.fromEntries([
   'ready','reroll','guess','skip','end','next','correct','assign','ballot','stop','keep','clock'
  ].map(type=>['hat.'+type,changed]));
- const teamNames=['water','fire','air','earth','light','dark'];
- const teamColors=['#407da5','#bb5847','#428159','#ad821e','#c76920','#8055a2'];
+ const teamNames=['water','fire','air','earth','light','dark','order','chaos'];
+ const teamColors=['#407da5','#bb5847','#428159','#ad821e','#c76920','#8055a2','#87c85f','#ef5365'];
  const teamIndex=(data,player)=>data.teams.findIndex(row=>row.includes(player));
  const teamId=(data,team)=>data.teamIds?.[team]??team;
  function teamBadge(data,team){
   if(data.singleTeam)return {};
   const index=teamId(data,team),id=teamNames[index];
-  return {team:{id,label:text('team.'+id),color:teamColors[index],colorRole:'team.'+id}};
+  return {team:{id,label:data.teamNames?.[id]||text('team.'+id),color:teamColors[index],colorRole:'team.'+id}};
  }
  root.PlayroomPackPresentation={
   metadata:{eventDescriptions,cover:{kind:'asset',id:'assets/cover.webp'},scoreLabel:text('points'),name:text('hat.name'),description:text('hat.description'),presets:[{id:'classic',label:text('mode.classic')},{id:'all',label:text('mode.all')}],rules,rulebook:{intro:{"sections":[{"paragraphs":[{"key":"book.intro.flavor"}],"figures":[{"id":"table-overview","role":"diagram","caption":{"key":"book.intro.table"}}]}]},brief,sections}},
