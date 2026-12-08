@@ -7,10 +7,10 @@
   const ranks={J:11,Q:12,K:13,A:14};
   const effects={7:'+2',8:'∞',10:'⇄',Q:'suit-picker',K:'+4',A:'⊘'};
   const face=(value,color,effect,playing=false)=>playing?
-   card({deck:'standard',rank:ranks[value]||Number(value),suit:suits[color],faceVariant:'mini-split-four-color'}):
+   card({deck:'standard',rank:ranks[value]||Number(value),suit:suits[color]}):
    card({deck:'standard',assetSet:'elemental-deck',value,color,...(effect?{effect}:{})});
   const badge=(color,playing)=>card({deck:'standard',suitOnly:true,...(playing?
-   {suit:suits[color],faceVariant:'mini-split-four-color'}:{assetSet:'elemental-deck',color})});
+   {suit:suits[color]}:{assetSet:'elemental-deck',color})});
   const tr=root.PlayroomViews.helpers.translator();
   return id=>{
    const playing=id.endsWith('-playing')&&id!=='skin-playing';
@@ -30,7 +30,7 @@
     'skin-elements':()=>face('9','blue'),
     'skin-playing':()=>face('9','blue',null,true),
     'table-overview':()=>R.scene(`<div class="rule-art-table-stage rule-art-card-table">
-      <div class="rule-art-piles">${R.row(card({hidden:true,deck:'standard',assetSet:playing?'mini-split-deck':'elemental-deck'}),`<div class="rule-art-discard-stack">${face('9','blue',null,playing)}</div>`)}</div>
+      <div class="rule-art-piles">${R.row(card({hidden:true,deck:'standard',...(playing?{}:{assetSet:'elemental-deck'})}),`<div class="rule-art-discard-stack">${face('9','blue',null,playing)}</div>`)}</div>
       <div class="rule-art-fan">${R.row(face('J','blue',null,playing),face('9','green',null,playing),face('3','red',null,playing),face('K','yellow','+4',playing))}</div>
      </div>`),
     matching:()=>R.scene(R.row(face('9','blue',null,playing),R.arrow(),face('J','blue',null,playing),face('9','green',null,playing))),
