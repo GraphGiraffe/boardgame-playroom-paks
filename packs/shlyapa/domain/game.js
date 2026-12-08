@@ -57,7 +57,17 @@
   // Replays can carry the old fixed deck size. Current lobby settings are per player.
   const limit=raw.cardsPerPlayer==null&&raw.stockSize!=null?number('stockSize',30,[20,30,40,60]):
    cardsPerPlayer?o.playerCount*cardsPerPlayer:pool.length;
-  const stock=shuffle(p,pool).slice(0,limit);
+  const shuffled=shuffle(p,pool),seen=new Set(raw.recentWordIds||[]);
+  if(seen.size)for(let i=0;i<Math.min(limit,shuffled.length);i++){
+   if(!seen.has(root.PlayroomRecentDraw.id(shuffled[i].word)))continue;
+   let index=i;
+   for(let attempt=0;attempt<3;attempt++){
+    p.rng=(Math.imul(p.rng,1664525)+1013904223)>>>0;index=i+p.rng%(shuffled.length-i);
+    if(!seen.has(root.PlayroomRecentDraw.id(shuffled[index].word)))break;
+   }
+   [shuffled[i],shuffled[index]]=[shuffled[index],shuffled[i]];
+  }
+  const stock=shuffled.slice(0,limit);
   p.data={...(raw.teamNames?{teamNames:raw.teamNames}:{}),singleTeam,stock,deck:seats(stock.length),deferred:[],teams,teamIds,team,rotations:teams.map(row=>Math.max(0,row.indexOf(o.firstPlayer))),scores:teams.map(()=>0),personalScores:seats(o.playerCount).fill(0),settings,round:1,turnId:1,revision:0,phase:'ready',startedAt:0,deadline:0,log:[],turnStart:0,roundStart:0,passes:0,votes:[],voted:false,host:Number(raw.hostPlayer??o.hostPlayer??0),shared:raw.mode==='pass',voter:0};
   prepareTheme(p);
   return p;

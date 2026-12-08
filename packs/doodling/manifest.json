@@ -1,9 +1,10 @@
 {
   "id": "doodling",
-  "version": "0.1.17",
+  "version": "0.1.19",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
+  "sharedDomain": ["recent-words"],
   "sourceModules": {
     "rules": [
       "domain/game.js"
@@ -50,6 +51,7 @@
   },
   "defaultLanguage": "ru",
   "releases": [
+    { "version": "0.1.18", "changes": [{ "key": "release.silent-ink" }] },
     { "version": "0.1.17", "changes": [{ "key": "release.timed-ink-recovery" }] },
     { "version": "0.1.16", "changes": [{ "key": "release.shared-review-ready" }] },
     { "version": "0.1.15", "changes": [{ "key": "release.shared-oral-answer" }] },

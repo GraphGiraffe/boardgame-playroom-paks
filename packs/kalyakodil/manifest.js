@@ -4,10 +4,13 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["kalyakodil"] = {
   "id": "kalyakodil",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
+  "sharedDomain": [
+    "recent-words"
+  ],
   "sourceModules": {
     "rules": [
       "domain/game.js"

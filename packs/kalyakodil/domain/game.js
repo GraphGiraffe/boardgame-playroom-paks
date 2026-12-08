@@ -3,7 +3,7 @@
 /** @typedef {import('../sdk/contracts').JSONValue} JSONValue */
 /** @typedef {{id:string,text:string,actor:number,first?:boolean}} Guess */
 /** @typedef {{mode:string,answerMode:string,sharedDevice?:boolean,tableChoice?:boolean,singleDeviceVoting?:boolean,difficulty:string,wordTheme:string,wordChanges:number,themeChanges:number,topicHint:boolean,confirmWhileDrawing:boolean,durationSeconds:number,preparationSeconds?:number,overtimeSeconds?:number,roundLimit:number,cycles:number,hostPlayer:number,stopQuorum:number,noErase:boolean,strokeBudget:number,firstBonus:boolean,lengthHint:boolean,guessLimit:number}} Settings */
-/** @typedef {{trainedArtists?:number[],phase:string,inkSurface?:'player'|'table',deadline:number,drawingStart:number,roundId:number,cycle:number,artist:number,remaining:number[],answer:string,answerTheme?:string,promptVisible?:boolean,wordRevision?:number,themeChangesUsed?:number,operations:JSONValue[],guesses:Guess[],attempts?:number[],teams?:number[],teamOrder?:number[],lastArtists?:number[],scores:number[],winner:number,accepted:string,manual:boolean,award:number,ready?:number[],voteClosed?:boolean,acceptedGuessId?:string,alternateVotes?:{player:number,guessId:string}[],alternateWinner?:number,protests:number[],protested:boolean,stopVotes:number[],stopAgainst:number[],voteDeadline:number,stopRequested:boolean,settings:Settings}} Data */
+/** @typedef {{recentWordIds?:number[],drawnWordIds?:number[],trainedArtists?:number[],phase:string,inkSurface?:'player'|'table',deadline:number,drawingStart:number,roundId:number,cycle:number,artist:number,remaining:number[],answer:string,answerTheme?:string,promptVisible?:boolean,wordRevision?:number,themeChangesUsed?:number,operations:JSONValue[],guesses:Guess[],attempts?:number[],teams?:number[],teamOrder?:number[],lastArtists?:number[],scores:number[],winner:number,accepted:string,manual:boolean,award:number,ready?:number[],voteClosed?:boolean,acceptedGuessId?:string,alternateVotes?:{player:number,guessId:string}[],alternateWinner?:number,protests:number[],protested:boolean,stopVotes:number[],stopAgainst:number[],voteDeadline:number,stopRequested:boolean,settings:Settings}} Data */
 /** @typedef {Position & {data:Data}} State */
 const preparationSeconds=15;
 const drawingCountdownMs=3000;
@@ -47,7 +47,10 @@ function validWordOptions(settings){
 /** @param {State} p @param {string} [theme] */
 function assignWord(p,theme){
  const d=p.data,list=wordChoices(d.settings,theme).filter(([word])=>!theme||word.toUpperCase()!==d.answer);
- const [word,category]=list[random(p,list.length)];
+ const seen=new Set([...(d.recentWordIds||[]),...(d.drawnWordIds||[])]);
+ const index=globalThis.PlayroomRecentDraw.pick(()=>random(p,list.length),i=>list[i][0],seen);
+ const [word,category]=list[index];
+ d.drawnWordIds=[...(d.drawnWordIds||[]).slice(-127),globalThis.PlayroomRecentDraw.id(word)];
  d.answer=word.toUpperCase();d.answerTheme=category;
 }
 /** @param {Data} d */
@@ -160,7 +163,7 @@ const definition={
  if(s.wordTheme.split(',').length===1)s.themeChanges=0;
  if(!['anonymous','named','oral'].includes(s.answerMode)||!['rounds','turns'].includes(s.mode)||!validWordOptions(s)||!validTimer(s.preparationSeconds,30)||!validTimer(s.overtimeSeconds,60)||!Number.isInteger(s.durationSeconds)||s.durationSeconds<30||s.durationSeconds>180||s.durationSeconds%10!==0||![0,3,5,10].includes(s.guessLimit)||![0,10,20,30].includes(s.roundLimit)||!Number.isInteger(s.cycles)||s.cycles<2||s.cycles>5||!Number.isInteger(s.hostPlayer)||s.hostPlayer< -1||s.hostPlayer>=o.playerCount||!Number.isInteger(s.stopQuorum)||s.stopQuorum<1||s.stopQuorum>o.playerCount||![0,10,20,30].includes(s.strokeBudget))throw Error('KALY_OPTIONS');
  const now=Number(raw.now??o.now??0);if(!Number.isSafeInteger(now)||now<0)throw Error('KALY_TIME');
- const p=/** @type {State} */({playerCount:o.playerCount,turn:o.firstPlayer,status:'playing',winners:[],rng:o.rng,data:{phase:'prepare',deadline:0,drawingStart:0,roundId:0,cycle:1,artist:o.firstPlayer,remaining:players(o.playerCount),answer:'',operations:[],guesses:[],scores:players(o.playerCount).map(()=>0),winner:-1,accepted:'',manual:false,award:0,protests:[],protested:false,stopVotes:[],stopAgainst:[],voteDeadline:0,stopRequested:false,settings:s}});
+ const p=/** @type {State} */({playerCount:o.playerCount,turn:o.firstPlayer,status:'playing',winners:[],rng:o.rng,data:{recentWordIds:Array.isArray(raw.recentWordIds)?raw.recentWordIds:[],phase:'prepare',deadline:0,drawingStart:0,roundId:0,cycle:1,artist:o.firstPlayer,remaining:players(o.playerCount),answer:'',operations:[],guesses:[],scores:players(o.playerCount).map(()=>0),winner:-1,accepted:'',manual:false,award:0,protests:[],protested:false,stopVotes:[],stopAgainst:[],voteDeadline:0,stopRequested:false,settings:s}});
  if(o.preset==='teams'){
   if(raw.teamNames)p.data.teamNames=raw.teamNames;
   const assigned=raw.teamIndices,seats=raw.seatIndices;

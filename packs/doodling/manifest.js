@@ -4,10 +4,13 @@
   root.PlayroomCatalog ||= {};
   root.PlayroomCatalog["doodling"] = {
   "id": "doodling",
-  "version": "0.1.17",
+  "version": "0.1.19",
   "engineApi": 4,
   "viewApi": 3,
   "stateVersion": 1,
+  "sharedDomain": [
+    "recent-words"
+  ],
   "sourceModules": {
     "rules": [
       "domain/game.js"
@@ -895,16 +898,7 @@
     "clockHandoff": true
   },
   "defaultLanguage": "ru",
-  "releases": [
-    {
-      "version": "0.1.17",
-      "changes": [
-        {
-          "key": "release.timed-ink-recovery"
-        }
-      ]
-    }
-  ],
+  "releases": [],
   "tags": [
     "drawing",
     "association",
